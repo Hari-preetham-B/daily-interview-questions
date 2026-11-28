@@ -24,16 +24,37 @@ Compute the running prefix sum and take it modulo K (adjusting for negatives). K
 
 </details>
 
+---
+
+### 🌙 Evening (2026-11-28) — CSE Core
+
+**Explain the difference between a soft page fault and a hard page fault in Linux. Under what circumstances does each occur, and how does the kernel handle them differently?**
+
+<details>
+<summary>💡 Hint</summary>
+
+Consider whether the missing page is already in memory but not mapped, versus not present on disk at all.
+
+</details>
+
+<details>
+<summary>✅ Answer</summary>
+
+In Linux a soft page fault happens when the page is in RAM but not yet mapped into the process's address space (e.g., the page is present in a shared memory region or a copy-on-write page that hasn’t been allocated to the process yet). The kernel simply updates the process’s page table and continues execution, incurring little overhead. A hard page fault occurs when the page is not in RAM; the kernel must fetch it from disk (or another backing store), possibly allocating physical memory, and then update the page tables before resuming the process. Hard faults involve I/O and may block the process until the page is loaded, whereas soft faults are instantaneous and non-blocking. The kernel tracks and reports these separately in /proc/stat and vmstat to help diagnose performance issues.
+
+</details>
+
 
 ---
 
 ## 📊 Stats
 
-- Total questions logged: **176**
-- DSA: 45 · AI/ML: 43 · CSE Core: 44 · Behavioral: 44
+- Total questions logged: **177**
+- DSA: 45 · AI/ML: 43 · CSE Core: 45 · Behavioral: 44
 
 ## 🗂️ Recent Questions
 
+- **2026-11-28 [PM]** [CSE Core](questions/2026-11-28-pm-cse-core.md): Explain the difference between a soft page fault and a hard page fault in Linux. Under what circumstances does each occur, and how does the kernel handle them differently?
 - **2026-11-28 [AM]** [DSA](questions/2026-11-28-am-dsa.md): Given an integer array nums and an integer K, return the length of the longest contiguous subarray whose sum is divisible by K. If no such subarray exists, return 0.
 - **2026-11-27 [PM]** [AIML](questions/2026-11-27-pm-aiml.md): What is label smoothing in neural network classification, how is it implemented mathematically, and what effects does it have on model confidence, calibration, and generalization?
 - **2026-11-27 [AM]** [Behavioral](questions/2026-11-27-am-behavioral.md): Describe a situation where you introduced a new process or tool to your team that required everyone to change their workflow, but initially met resistance. How did you handle the pushback, ensure adoption, and measure success?
@@ -48,7 +69,6 @@ Compute the running prefix sum and take it modulo K (adjusting for negatives). K
 - **2026-11-22 [AM]** [CSE Core](questions/2026-11-22-am-cse-core.md): Describe the process a DNS resolver follows to translate a hostname into an IP address. Include the role of recursive and iterative queries, root servers, TLD servers, and authoritative servers. Explain how DNS caching improves lookup speed and reduces load on servers.
 - **2026-11-21 [PM]** [Behavioral](questions/2026-11-21-pm-behavioral.md): Tell me about a time when you had to create a contingency plan for a project that was on the brink of failure due to external dependencies. What steps did you take, and what was the outcome?
 - **2026-11-21 [AM]** [AIML](questions/2026-11-21-am-aiml.md): Explain how permutation importance is used to assess feature importance in a trained model, and compare it with SHAP values. In what situations might permutation importance give misleading results, and how can SHAP mitigate those issues?
-- **2026-11-20 [PM]** [CSE Core](questions/2026-11-20-pm-cse-core.md): Describe how a Linux page fault handler decides whether to bring a page from disk into RAM or to kill a process, and explain the role of the 'swappiness' setting in this decision.
 
 Full history in [`data/questions.json`](data/questions.json). All past questions live in [`questions/`](questions/).
 

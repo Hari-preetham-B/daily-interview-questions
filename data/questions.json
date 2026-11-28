@@ -1758,6 +1758,16 @@
       "hint": "Consider prefix sums modulo K and store the first occurrence of each remainder.",
       "answer": "Compute the running prefix sum and take it modulo K (adjusting for negatives). Keep a hash map that records the earliest index where each remainder appears. For each index i, if the same remainder was seen before at index j, the subarray (j+1..i) has a sum divisible by K; update the maximum length with i-j. Initialize the map with remainder 0 at index -1 to handle subarrays starting at the beginning. This algorithm runs in O(n) time and uses O(K) additional space.",
       "generated_at": "2026-11-28T10:41:42.475378+00:00"
+    },
+    {
+      "date": "2026-11-28",
+      "slot": "PM",
+      "category": "CSE Core",
+      "question": "Explain the difference between a soft page fault and a hard page fault in Linux. Under what circumstances does each occur, and how does the kernel handle them differently?",
+      "difficulty": "Medium",
+      "hint": "Consider whether the missing page is already in memory but not mapped, versus not present on disk at all.",
+      "answer": "In Linux a soft page fault happens when the page is in RAM but not yet mapped into the process's address space (e.g., the page is present in a shared memory region or a copy-on-write page that hasn\u2019t been allocated to the process yet). The kernel simply updates the process\u2019s page table and continues execution, incurring little overhead. A hard page fault occurs when the page is not in RAM; the kernel must fetch it from disk (or another backing store), possibly allocating physical memory, and then update the page tables before resuming the process. Hard faults involve I/O and may block the process until the page is loaded, whereas soft faults are instantaneous and non-blocking. The kernel tracks and reports these separately in /proc/stat and vmstat to help diagnose performance issues.",
+      "generated_at": "2026-11-28T21:49:46.724569+00:00"
     }
   ]
 }

@@ -1768,6 +1768,16 @@
       "hint": "Consider whether the missing page is already in memory but not mapped, versus not present on disk at all.",
       "answer": "In Linux a soft page fault happens when the page is in RAM but not yet mapped into the process's address space (e.g., the page is present in a shared memory region or a copy-on-write page that hasn\u2019t been allocated to the process yet). The kernel simply updates the process\u2019s page table and continues execution, incurring little overhead. A hard page fault occurs when the page is not in RAM; the kernel must fetch it from disk (or another backing store), possibly allocating physical memory, and then update the page tables before resuming the process. Hard faults involve I/O and may block the process until the page is loaded, whereas soft faults are instantaneous and non-blocking. The kernel tracks and reports these separately in /proc/stat and vmstat to help diagnose performance issues.",
       "generated_at": "2026-11-28T21:49:46.724569+00:00"
+    },
+    {
+      "date": "2026-11-29",
+      "slot": "AM",
+      "category": "AIML",
+      "question": "Explain how a stacking ensemble works, including how cross-validation is used to generate out-of-fold predictions for the meta-learner. What are the main benefits and potential pitfalls of this approach?",
+      "difficulty": "Medium",
+      "hint": "Consider how you would avoid data leakage when training the second-level model. Think about the role of out-of-fold predictions and why they are needed.",
+      "answer": "A stacking ensemble trains several base models (level\u20110) on the full training set. To create training data for the meta\u2011learner (level\u20111), a k\u2011fold cross\u2011validation is performed: each fold is used as a hold\u2011out set while the other folds train the base models, and predictions on the hold\u2011out fold are recorded. These out\u2011of\u2011fold predictions (often on the training data) form new feature columns, which the meta\u2011learner is trained on, typically with a simpler model. The benefit is that the meta\u2011learner can learn to combine complementary strengths of the base models and often improves generalization. However, pitfalls include increased model complexity, risk of overfitting the meta\u2011learner if the number of features is large relative to data, and the need to carefully prevent data leakage by ensuring that predictions used for meta\u2011training are always made on data unseen by the corresponding base models.",
+      "generated_at": "2026-11-29T10:45:51.308695+00:00"
     }
   ]
 }

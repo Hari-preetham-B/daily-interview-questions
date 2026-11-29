@@ -24,16 +24,37 @@ A stacking ensemble trains several base models (level‑0) on the full training 
 
 </details>
 
+---
+
+### 🌙 Evening (2026-11-29) — Behavioral
+
+**Describe a situation where you had to adjust your team's workflow in response to a sudden change in project requirements, ensuring that deadlines were still met and the team stayed motivated.**
+
+<details>
+<summary>💡 Hint</summary>
+
+Think about communication and flexibility.
+
+</details>
+
+<details>
+<summary>✅ Answer</summary>
+
+When a client unexpectedly added new features to an ongoing project, I first gathered the team to assess the impact on our sprint backlog. We held a short stand‑up with the product owner to clarify priorities and re‑establish the project scope. I then updated the project plan, re‑allocated tasks based on individual strengths, and adjusted the sprint goal to focus on the most critical deliverables. To keep morale high, I acknowledged the extra effort required and celebrated small milestones as we hit them. By maintaining open communication, staying flexible, and continuously aligning on priorities, we delivered the revised product on time and received positive feedback from the client.
+
+</details>
+
 
 ---
 
 ## 📊 Stats
 
-- Total questions logged: **178**
-- DSA: 45 · AI/ML: 44 · CSE Core: 45 · Behavioral: 44
+- Total questions logged: **179**
+- DSA: 45 · AI/ML: 44 · CSE Core: 45 · Behavioral: 45
 
 ## 🗂️ Recent Questions
 
+- **2026-11-29 [PM]** [Behavioral](questions/2026-11-29-pm-behavioral.md): Describe a situation where you had to adjust your team's workflow in response to a sudden change in project requirements, ensuring that deadlines were still met and the team stayed motivated.
 - **2026-11-29 [AM]** [AIML](questions/2026-11-29-am-aiml.md): Explain how a stacking ensemble works, including how cross-validation is used to generate out-of-fold predictions for the meta-learner. What are the main benefits and potential pitfalls of this approach?
 - **2026-11-28 [PM]** [CSE Core](questions/2026-11-28-pm-cse-core.md): Explain the difference between a soft page fault and a hard page fault in Linux. Under what circumstances does each occur, and how does the kernel handle them differently?
 - **2026-11-28 [AM]** [DSA](questions/2026-11-28-am-dsa.md): Given an integer array nums and an integer K, return the length of the longest contiguous subarray whose sum is divisible by K. If no such subarray exists, return 0.
@@ -48,7 +69,6 @@ A stacking ensemble trains several base models (level‑0) on the full training 
 - **2026-11-23 [AM]** [Behavioral](questions/2026-11-23-am-behavioral.md): Tell me about a time when you received critical feedback on your performance or a deliverable. How did you respond, what actions did you take to address the feedback, and what was the result?
 - **2026-11-22 [PM]** [DSA](questions/2026-11-22-pm-dsa.md): Given the root of a binary tree and two nodes p and q, find the lowest common ancestor (LCA) of p and q. Nodes are guaranteed to exist in the tree. Return the reference to the LCA node.
 - **2026-11-22 [AM]** [CSE Core](questions/2026-11-22-am-cse-core.md): Describe the process a DNS resolver follows to translate a hostname into an IP address. Include the role of recursive and iterative queries, root servers, TLD servers, and authoritative servers. Explain how DNS caching improves lookup speed and reduces load on servers.
-- **2026-11-21 [PM]** [Behavioral](questions/2026-11-21-pm-behavioral.md): Tell me about a time when you had to create a contingency plan for a project that was on the brink of failure due to external dependencies. What steps did you take, and what was the outcome?
 
 Full history in [`data/questions.json`](data/questions.json). All past questions live in [`questions/`](questions/).
 

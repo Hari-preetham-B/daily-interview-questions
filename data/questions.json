@@ -1778,6 +1778,16 @@
       "hint": "Consider how you would avoid data leakage when training the second-level model. Think about the role of out-of-fold predictions and why they are needed.",
       "answer": "A stacking ensemble trains several base models (level\u20110) on the full training set. To create training data for the meta\u2011learner (level\u20111), a k\u2011fold cross\u2011validation is performed: each fold is used as a hold\u2011out set while the other folds train the base models, and predictions on the hold\u2011out fold are recorded. These out\u2011of\u2011fold predictions (often on the training data) form new feature columns, which the meta\u2011learner is trained on, typically with a simpler model. The benefit is that the meta\u2011learner can learn to combine complementary strengths of the base models and often improves generalization. However, pitfalls include increased model complexity, risk of overfitting the meta\u2011learner if the number of features is large relative to data, and the need to carefully prevent data leakage by ensuring that predictions used for meta\u2011training are always made on data unseen by the corresponding base models.",
       "generated_at": "2026-11-29T10:45:51.308695+00:00"
+    },
+    {
+      "date": "2026-11-29",
+      "slot": "PM",
+      "category": "Behavioral",
+      "question": "Describe a situation where you had to adjust your team's workflow in response to a sudden change in project requirements, ensuring that deadlines were still met and the team stayed motivated.",
+      "difficulty": "Medium",
+      "hint": "Think about communication and flexibility.",
+      "answer": "When a client unexpectedly added new features to an ongoing project, I first gathered the team to assess the impact on our sprint backlog. We held a short stand\u2011up with the product owner to clarify priorities and re\u2011establish the project scope. I then updated the project plan, re\u2011allocated tasks based on individual strengths, and adjusted the sprint goal to focus on the most critical deliverables. To keep morale high, I acknowledged the extra effort required and celebrated small milestones as we hit them. By maintaining open communication, staying flexible, and continuously aligning on priorities, we delivered the revised product on time and received positive feedback from the client.",
+      "generated_at": "2026-11-29T21:53:01.938178+00:00"
     }
   ]
 }

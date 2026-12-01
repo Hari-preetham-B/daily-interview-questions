@@ -1798,6 +1798,16 @@
       "hint": "Think about how DNS records are signed and how each zone can delegate trust to its child zone.",
       "answer": "DNSSEC (Domain Name System Security Extensions) adds digital signatures to DNS data, allowing resolvers to verify that a response has not been tampered with and originates from the claimed zone. Each zone publishes a DNSKEY record containing a public key, which is used to verify RRSIG records that sign the zone\u2019s data. The parent zone includes a DS (Delegation Signer) record that contains a hash of the child\u2019s DNSKEY, creating a chain of trust from the root to the queried domain. When a resolver receives a signed answer, it follows this chain: it retrieves the DS from the parent, validates it against the child\u2019s DNSKEY, then validates the RRSIG of the answer using the child\u2019s public key. If all signatures chain back to a trusted root, the response is considered authentic.",
       "generated_at": "2026-11-30T11:59:18.709367+00:00"
+    },
+    {
+      "date": "2026-12-01",
+      "slot": "AM",
+      "category": "Behavioral",
+      "question": "Tell me about a time when you had to adapt your communication style to effectively collaborate with a non-technical client who had limited understanding of the project scope. How did you ensure they were on the same page and what was the outcome?",
+      "difficulty": "Medium",
+      "hint": "Think about a situation where you had to translate technical details into everyday terms and how you verified understanding.",
+      "answer": "I worked on a mobile app for a small retail business that had no prior tech experience. I started by mapping out their business goals and then used analogies related to their daily operations to explain our feature roadmap. I created a simple visual diagram that showed the user flow and how each feature would impact sales. Throughout the sprint, I held brief, jargon-free check-ins and sent concise email summaries to confirm alignment. As a result, the client felt confident in our progress, the project stayed on schedule, and we delivered a product that met their needs without any last-minute scope changes.",
+      "generated_at": "2026-12-01T04:50:39.974610+00:00"
     }
   ]
 }

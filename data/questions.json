@@ -1808,6 +1808,16 @@
       "hint": "Think about a situation where you had to translate technical details into everyday terms and how you verified understanding.",
       "answer": "I worked on a mobile app for a small retail business that had no prior tech experience. I started by mapping out their business goals and then used analogies related to their daily operations to explain our feature roadmap. I created a simple visual diagram that showed the user flow and how each feature would impact sales. Throughout the sprint, I held brief, jargon-free check-ins and sent concise email summaries to confirm alignment. As a result, the client felt confident in our progress, the project stayed on schedule, and we delivered a product that met their needs without any last-minute scope changes.",
       "generated_at": "2026-12-01T04:50:39.974610+00:00"
+    },
+    {
+      "date": "2026-12-01",
+      "slot": "PM",
+      "category": "AIML",
+      "question": "You are building a multi\u2011label text classification model where each document can belong to multiple categories. The dataset has severe class imbalance with some labels appearing in only 0.5% of documents. How would you design a loss function that simultaneously handles the multi\u2011label setting and the class imbalance? Provide a mathematical form that combines focal loss with class\u2011balanced weighting, and explain the role of each hyperparameter.",
+      "difficulty": "Medium",
+      "hint": "Think about how to modify binary cross\u2011entropy for each label, then weight each term by the inverse frequency of that label. Consider how the focal loss reduces easy\u2011sample contribution.",
+      "answer": "For each label (j) and sample (i) let the ground\u2011truth be (y_{ij}in{0,1}) and the predicted probability be (hat{p}_{ij}).  Define the class\u2011balanced weight as (alpha_j=\frac{1-\beta}{1-\beta^{f_j}}), where (f_j) is the fraction of positive samples for label (j) and (\betain(0,1)) is a hyper\u2011parameter controlling how aggressively rare classes are up\u2011weighted.  The focal term for each example\u2011label pair is ((1-hat{p}_{ij})^gamma) when (y_{ij}=1) and (hat{p}_{ij}^gamma) when (y_{ij}=0), with (gamma>0) controlling the down\u2011weighting of well\u2011classified examples.  The combined loss for a single sample is therefore:\n\n[\nmathcal{L}_i=sum_{j}alpha_jBigl[ -,y_{ij},(1-hat{p}_{ij})^gammaloghat{p}_{ij} - (1-y_{ij}),hat{p}_{ij}^gammalog(1-hat{p}_{ij})Bigr].\n]\n\nAveraging (mathcal{L}_i) over the batch gives the final objective.  Here, (alpha_j) increases the influence of rare labels, (gamma) focuses learning on hard, mis\u2011classified examples, and (\beta) controls the overall strength of the class\u2011balance weighting.  By tuning (\beta) and (gamma) you can balance precision on minority classes against overall convergence speed.",
+      "generated_at": "2026-12-01T19:40:53.057608+00:00"
     }
   ]
 }

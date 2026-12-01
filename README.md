@@ -24,16 +24,43 @@ I worked on a mobile app for a small retail business that had no prior tech expe
 
 </details>
 
+---
+
+### 🌙 Evening (2026-12-01) — AIML
+
+**You are building a multi‑label text classification model where each document can belong to multiple categories. The dataset has severe class imbalance with some labels appearing in only 0.5% of documents. How would you design a loss function that simultaneously handles the multi‑label setting and the class imbalance? Provide a mathematical form that combines focal loss with class‑balanced weighting, and explain the role of each hyperparameter.**
+
+<details>
+<summary>💡 Hint</summary>
+
+Think about how to modify binary cross‑entropy for each label, then weight each term by the inverse frequency of that label. Consider how the focal loss reduces easy‑sample contribution.
+
+</details>
+
+<details>
+<summary>✅ Answer</summary>
+
+For each label (j) and sample (i) let the ground‑truth be (y_{ij}in{0,1}) and the predicted probability be (hat{p}_{ij}).  Define the class‑balanced weight as (alpha_j=rac{1-eta}{1-eta^{f_j}}), where (f_j) is the fraction of positive samples for label (j) and (etain(0,1)) is a hyper‑parameter controlling how aggressively rare classes are up‑weighted.  The focal term for each example‑label pair is ((1-hat{p}_{ij})^gamma) when (y_{ij}=1) and (hat{p}_{ij}^gamma) when (y_{ij}=0), with (gamma>0) controlling the down‑weighting of well‑classified examples.  The combined loss for a single sample is therefore:
+
+[
+mathcal{L}_i=sum_{j}alpha_jBigl[ -,y_{ij},(1-hat{p}_{ij})^gammaloghat{p}_{ij} - (1-y_{ij}),hat{p}_{ij}^gammalog(1-hat{p}_{ij})Bigr].
+]
+
+Averaging (mathcal{L}_i) over the batch gives the final objective.  Here, (alpha_j) increases the influence of rare labels, (gamma) focuses learning on hard, mis‑classified examples, and (eta) controls the overall strength of the class‑balance weighting.  By tuning (eta) and (gamma) you can balance precision on minority classes against overall convergence speed.
+
+</details>
+
 
 ---
 
 ## 📊 Stats
 
-- Total questions logged: **181**
-- DSA: 45 · AI/ML: 44 · CSE Core: 46 · Behavioral: 46
+- Total questions logged: **182**
+- DSA: 45 · AI/ML: 45 · CSE Core: 46 · Behavioral: 46
 
 ## 🗂️ Recent Questions
 
+- **2026-12-01 [PM]** [AIML](questions/2026-12-01-pm-aiml.md): You are building a multi‑label text classification model where each document can belong to multiple categories. The dataset has severe class imbalance with some labels appearing in only 0.5% of documents. How would you design a loss function that simultaneously handles the multi‑label setting and the class imbalance? Provide a mathematical form that combines focal loss with class‑balanced weighting, and explain the role of each hyperparameter.
 - **2026-12-01 [AM]** [Behavioral](questions/2026-12-01-am-behavioral.md): Tell me about a time when you had to adapt your communication style to effectively collaborate with a non-technical client who had limited understanding of the project scope. How did you ensure they were on the same page and what was the outcome?
 - **2026-11-30 [AM]** [CSE Core](questions/2026-11-30-am-cse-core.md): What is DNSSEC and how does it provide authentication of DNS responses? Briefly describe the key components (DNSKEY, RRSIG, DS records) and the process of validating a DNS answer using a chain of trust.
 - **2026-11-29 [PM]** [Behavioral](questions/2026-11-29-pm-behavioral.md): Describe a situation where you had to adjust your team's workflow in response to a sudden change in project requirements, ensuring that deadlines were still met and the team stayed motivated.
@@ -48,7 +75,6 @@ I worked on a mobile app for a small retail business that had no prior tech expe
 - **2026-11-25 [AM]** [AIML](questions/2026-11-25-am-aiml.md): Suppose you are training a support vector machine (SVM) with an RBF kernel on a medium‑size tabular dataset.  How would you go about selecting an appropriate kernel bandwidth (γ) using cross‑validation, and what is the expected impact of a very small versus a very large γ on the model’s bias‑variance trade‑off?
 - **2026-11-24 [PM]** [CSE Core](questions/2026-11-24-pm-cse-core.md): How does HTTP/2 achieve multiplexing of multiple request/response streams over a single TCP connection, and what mechanisms does it use to avoid head‑of‑line blocking? Explain the role of stream identifiers, frames, and stream priority.
 - **2026-11-24 [AM]** [DSA](questions/2026-11-24-am-dsa.md): Given an undirected graph represented as an adjacency list, write a function that returns the number of articulation points (cut vertices) in the graph. A vertex is an articulation point if removing it and its incident edges increases the number of connected components. The graph has N vertices labeled 0..N-1 and may be disconnected.
-- **2026-11-23 [AM]** [Behavioral](questions/2026-11-23-am-behavioral.md): Tell me about a time when you received critical feedback on your performance or a deliverable. How did you respond, what actions did you take to address the feedback, and what was the result?
 
 Full history in [`data/questions.json`](data/questions.json). All past questions live in [`questions/`](questions/).
 

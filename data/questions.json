@@ -1818,6 +1818,16 @@
       "hint": "Think about how to modify binary cross\u2011entropy for each label, then weight each term by the inverse frequency of that label. Consider how the focal loss reduces easy\u2011sample contribution.",
       "answer": "For each label (j) and sample (i) let the ground\u2011truth be (y_{ij}in{0,1}) and the predicted probability be (hat{p}_{ij}).  Define the class\u2011balanced weight as (alpha_j=\frac{1-\beta}{1-\beta^{f_j}}), where (f_j) is the fraction of positive samples for label (j) and (\betain(0,1)) is a hyper\u2011parameter controlling how aggressively rare classes are up\u2011weighted.  The focal term for each example\u2011label pair is ((1-hat{p}_{ij})^gamma) when (y_{ij}=1) and (hat{p}_{ij}^gamma) when (y_{ij}=0), with (gamma>0) controlling the down\u2011weighting of well\u2011classified examples.  The combined loss for a single sample is therefore:\n\n[\nmathcal{L}_i=sum_{j}alpha_jBigl[ -,y_{ij},(1-hat{p}_{ij})^gammaloghat{p}_{ij} - (1-y_{ij}),hat{p}_{ij}^gammalog(1-hat{p}_{ij})Bigr].\n]\n\nAveraging (mathcal{L}_i) over the batch gives the final objective.  Here, (alpha_j) increases the influence of rare labels, (gamma) focuses learning on hard, mis\u2011classified examples, and (\beta) controls the overall strength of the class\u2011balance weighting.  By tuning (\beta) and (gamma) you can balance precision on minority classes against overall convergence speed.",
       "generated_at": "2026-12-01T19:40:53.057608+00:00"
+    },
+    {
+      "date": "2026-12-02",
+      "slot": "PM",
+      "category": "CSE Core",
+      "question": "Explain the difference between preemptive and cooperative multitasking in an operating system, and give an example of a modern OS that uses each.",
+      "difficulty": "Medium",
+      "hint": "Consider whether the kernel can interrupt a running process or if it relies on the process to yield control.",
+      "answer": "In preemptive multitasking the kernel can forcibly interrupt a running process at any time (usually on a timer interrupt) to give CPU time to another task, ensuring responsive scheduling even if a task misbehaves. In cooperative multitasking a process must voluntarily yield control (e.g., via a system call or blocking operation); if it never yields the whole system can hang. Modern operating systems like Linux, Windows, and macOS use preemptive multitasking, while classic Mac OS\u202f9 and early versions of Windows (pre\u2011Windows\u202f95) employed cooperative multitasking.",
+      "generated_at": "2026-12-02T12:34:20.845211+00:00"
     }
   ]
 }

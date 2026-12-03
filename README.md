@@ -24,16 +24,37 @@ Model calibration refers to the alignment between predicted probabilities and tr
 
 </details>
 
+---
+
+### 🌙 Evening (2026-12-03) — Behavioral
+
+**Describe a scenario where you organized a knowledge‑sharing workshop for your team on a new technology, and how you measured its impact on the team's productivity.**
+
+<details>
+<summary>💡 Hint</summary>
+
+Consider the steps you took to prepare the workshop, the methods you used to engage participants, and any metrics you tracked before and after the session.
+
+</details>
+
+<details>
+<summary>✅ Answer</summary>
+
+I noticed that our team was struggling with a new cloud service that had just been introduced. To address this, I designed a half‑day workshop that combined a short lecture, hands‑on labs, and a Q&A session. I collected baseline data on the time it took developers to deploy a sample application and the number of support tickets related to that service. After the workshop, I repeated the same tasks and found a 30% reduction in deployment time and a 50% drop in related tickets, demonstrating clear productivity gains. The workshop also fostered a collaborative learning culture and led to the creation of a shared cheat‑sheet that became part of our onboarding documentation.
+
+</details>
+
 
 ---
 
 ## 📊 Stats
 
-- Total questions logged: **184**
-- DSA: 45 · AI/ML: 46 · CSE Core: 47 · Behavioral: 46
+- Total questions logged: **185**
+- DSA: 45 · AI/ML: 46 · CSE Core: 47 · Behavioral: 47
 
 ## 🗂️ Recent Questions
 
+- **2026-12-03 [PM]** [Behavioral](questions/2026-12-03-pm-behavioral.md): Describe a scenario where you organized a knowledge‑sharing workshop for your team on a new technology, and how you measured its impact on the team's productivity.
 - **2026-12-03 [AM]** [AIML](questions/2026-12-03-am-aiml.md): What is model calibration in classification tasks, why is it important, and how can temperature scaling be used to improve a neural network’s calibrated probability estimates? Describe how you would evaluate calibration before and after applying temperature scaling.
 - **2026-12-02 [PM]** [CSE Core](questions/2026-12-02-pm-cse-core.md): Explain the difference between preemptive and cooperative multitasking in an operating system, and give an example of a modern OS that uses each.
 - **2026-12-01 [PM]** [AIML](questions/2026-12-01-pm-aiml.md): You are building a multi‑label text classification model where each document can belong to multiple categories. The dataset has severe class imbalance with some labels appearing in only 0.5% of documents. How would you design a loss function that simultaneously handles the multi‑label setting and the class imbalance? Provide a mathematical form that combines focal loss with class‑balanced weighting, and explain the role of each hyperparameter.
@@ -48,7 +69,6 @@ Model calibration refers to the alignment between predicted probabilities and tr
 - **2026-11-26 [PM]** [DSA](questions/2026-11-26-pm-dsa.md): Given an array of non‑negative integers `nums` where each element represents the maximum jump length from that position, return the minimum number of jumps required to reach the last index of the array. If the last index is unreachable, return -1. You must achieve O(n) time and O(1) extra space.
 - **2026-11-26 [AM]** [CSE Core](questions/2026-11-26-am-cse-core.md): Explain how the Linux kernel’s slab allocator manages memory for frequently allocated and freed small objects. What advantages does it provide over the generic kmalloc allocator, and how does it help reduce fragmentation?
 - **2026-11-25 [PM]** [Behavioral](questions/2026-11-25-pm-behavioral.md): Describe a time when you had to advocate for a technical decision that differed from the majority opinion in your team. How did you present your case, what evidence did you use, and what was the result?
-- **2026-11-25 [AM]** [AIML](questions/2026-11-25-am-aiml.md): Suppose you are training a support vector machine (SVM) with an RBF kernel on a medium‑size tabular dataset.  How would you go about selecting an appropriate kernel bandwidth (γ) using cross‑validation, and what is the expected impact of a very small versus a very large γ on the model’s bias‑variance trade‑off?
 
 Full history in [`data/questions.json`](data/questions.json). All past questions live in [`questions/`](questions/).
 

@@ -1838,6 +1838,16 @@
       "hint": "Consider reliability diagrams and expected calibration error; think about a single scalar applied to logits.",
       "answer": "Model calibration refers to the alignment between predicted probabilities and true outcome frequencies; a well\u2011calibrated classifier outputs a 0.8 probability for an event that occurs roughly 80\u202f% of the time. Good calibration is crucial when probabilities are used for decision\u2011making, risk assessment, or downstream tasks such as Bayesian optimization. Calibration can be assessed with reliability diagrams or quantitative metrics like Expected Calibration Error (ECE). Temperature scaling is a post\u2011hoc method that introduces a single scalar T>0 to divide the logits before the softmax, i.e., p_i = softmax(z_i / T); T is learned on a validation set by minimizing the negative log\u2011likelihood. Because T only rescales confidence without changing the predicted class, it can reduce over\u2011confidence and lower ECE while preserving accuracy. To evaluate, compute ECE or plot a reliability diagram on a held\u2011out set before scaling, then repeat after optimizing T and compare the metrics.",
       "generated_at": "2026-12-03T00:47:48.995760+00:00"
+    },
+    {
+      "date": "2026-12-03",
+      "slot": "PM",
+      "category": "Behavioral",
+      "question": "Describe a scenario where you organized a knowledge\u2011sharing workshop for your team on a new technology, and how you measured its impact on the team's productivity.",
+      "difficulty": "Medium",
+      "hint": "Consider the steps you took to prepare the workshop, the methods you used to engage participants, and any metrics you tracked before and after the session.",
+      "answer": "I noticed that our team was struggling with a new cloud service that had just been introduced. To address this, I designed a half\u2011day workshop that combined a short lecture, hands\u2011on labs, and a Q&A session. I collected baseline data on the time it took developers to deploy a sample application and the number of support tickets related to that service. After the workshop, I repeated the same tasks and found a 30% reduction in deployment time and a 50% drop in related tickets, demonstrating clear productivity gains. The workshop also fostered a collaborative learning culture and led to the creation of a shared cheat\u2011sheet that became part of our onboarding documentation.",
+      "generated_at": "2026-12-03T16:44:21.854321+00:00"
     }
   ]
 }

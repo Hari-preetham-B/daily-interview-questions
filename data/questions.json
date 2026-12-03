@@ -1828,6 +1828,16 @@
       "hint": "Consider whether the kernel can interrupt a running process or if it relies on the process to yield control.",
       "answer": "In preemptive multitasking the kernel can forcibly interrupt a running process at any time (usually on a timer interrupt) to give CPU time to another task, ensuring responsive scheduling even if a task misbehaves. In cooperative multitasking a process must voluntarily yield control (e.g., via a system call or blocking operation); if it never yields the whole system can hang. Modern operating systems like Linux, Windows, and macOS use preemptive multitasking, while classic Mac OS\u202f9 and early versions of Windows (pre\u2011Windows\u202f95) employed cooperative multitasking.",
       "generated_at": "2026-12-02T12:34:20.845211+00:00"
+    },
+    {
+      "date": "2026-12-03",
+      "slot": "AM",
+      "category": "AIML",
+      "question": "What is model calibration in classification tasks, why is it important, and how can temperature scaling be used to improve a neural network\u2019s calibrated probability estimates? Describe how you would evaluate calibration before and after applying temperature scaling.",
+      "difficulty": "Medium",
+      "hint": "Consider reliability diagrams and expected calibration error; think about a single scalar applied to logits.",
+      "answer": "Model calibration refers to the alignment between predicted probabilities and true outcome frequencies; a well\u2011calibrated classifier outputs a 0.8 probability for an event that occurs roughly 80\u202f% of the time. Good calibration is crucial when probabilities are used for decision\u2011making, risk assessment, or downstream tasks such as Bayesian optimization. Calibration can be assessed with reliability diagrams or quantitative metrics like Expected Calibration Error (ECE). Temperature scaling is a post\u2011hoc method that introduces a single scalar T>0 to divide the logits before the softmax, i.e., p_i = softmax(z_i / T); T is learned on a validation set by minimizing the negative log\u2011likelihood. Because T only rescales confidence without changing the predicted class, it can reduce over\u2011confidence and lower ECE while preserving accuracy. To evaluate, compute ECE or plot a reliability diagram on a held\u2011out set before scaling, then repeat after optimizing T and compare the metrics.",
+      "generated_at": "2026-12-03T00:47:48.995760+00:00"
     }
   ]
 }

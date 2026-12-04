@@ -1848,6 +1848,16 @@
       "hint": "Consider the steps you took to prepare the workshop, the methods you used to engage participants, and any metrics you tracked before and after the session.",
       "answer": "I noticed that our team was struggling with a new cloud service that had just been introduced. To address this, I designed a half\u2011day workshop that combined a short lecture, hands\u2011on labs, and a Q&A session. I collected baseline data on the time it took developers to deploy a sample application and the number of support tickets related to that service. After the workshop, I repeated the same tasks and found a 30% reduction in deployment time and a 50% drop in related tickets, demonstrating clear productivity gains. The workshop also fostered a collaborative learning culture and led to the creation of a shared cheat\u2011sheet that became part of our onboarding documentation.",
       "generated_at": "2026-12-03T16:44:21.854321+00:00"
+    },
+    {
+      "date": "2026-12-04",
+      "slot": "AM",
+      "category": "CSE Core",
+      "question": "Describe the two\u2011phase commit (2PC) protocol used in distributed transaction processing. What are its main steps, and what are the key drawbacks that can affect system availability?",
+      "difficulty": "Medium",
+      "hint": "Think about how a coordinator communicates with participants and the commit/abort decisions.",
+      "answer": "In 2PC a coordinator first sends a PREPARE message to all participating nodes, asking them to lock resources and vote to commit or abort. Each participant replies with a VOTE_COMMIT or VOTE_ABORT. If all vote to commit, the coordinator sends a COMMIT command; otherwise it sends ABORT. The main drawbacks are that a single coordinator failure or a network partition can leave participants in a locked state, blocking progress and reducing availability. Additionally, the protocol is blocking: if the coordinator crashes after voting, participants cannot proceed until recovery.",
+      "generated_at": "2026-12-04T03:24:40.114166+00:00"
     }
   ]
 }

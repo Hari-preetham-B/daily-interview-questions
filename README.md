@@ -24,16 +24,37 @@ In 2PC a coordinator first sends a PREPARE message to all participating nodes, a
 
 </details>
 
+---
+
+### 🌙 Evening (2026-12-04) — DSA
+
+**Given an array of integers, find the length of the longest increasing subsequence (not necessarily contiguous). For example, for the array [10,9,2,5,3,7,101,18], the longest increasing subsequence has length 4 (e.g., [2,3,7,101]).**
+
+<details>
+<summary>💡 Hint</summary>
+
+Consider a DP approach where you store the length of the LIS ending at each position. For each element, look back at all smaller elements and extend the best subsequence found so far. You can also optimize to O(n log n) using a tail array and binary search.
+
+</details>
+
+<details>
+<summary>✅ Answer</summary>
+
+One simple solution is dynamic programming in O(n^2) time. Let dp[i] be the length of the longest increasing subsequence that ends at index i. Initialize dp[i] = 1 for all i. For each i from 0 to n-1, iterate j from 0 to i-1: if nums[j] < nums[i], then dp[i] = max(dp[i], dp[j] + 1). After filling dp, the answer is max(dp). This runs in O(n^2) time and O(n) space. A faster O(n log n) approach keeps an array tail where tail[len] is the smallest possible tail value of an increasing subsequence of length len. For each number x in the array, perform a binary search on tail to find the first element >= x, replace it with x (or append if x is greater than all tails). The length of tail at the end is the LIS length. Both approaches are correct and commonly used in interviews. 
+
+</details>
+
 
 ---
 
 ## 📊 Stats
 
-- Total questions logged: **186**
-- DSA: 45 · AI/ML: 46 · CSE Core: 48 · Behavioral: 47
+- Total questions logged: **187**
+- DSA: 46 · AI/ML: 46 · CSE Core: 48 · Behavioral: 47
 
 ## 🗂️ Recent Questions
 
+- **2026-12-04 [PM]** [DSA](questions/2026-12-04-pm-dsa.md): Given an array of integers, find the length of the longest increasing subsequence (not necessarily contiguous). For example, for the array [10,9,2,5,3,7,101,18], the longest increasing subsequence has length 4 (e.g., [2,3,7,101]).
 - **2026-12-04 [AM]** [CSE Core](questions/2026-12-04-am-cse-core.md): Describe the two‑phase commit (2PC) protocol used in distributed transaction processing. What are its main steps, and what are the key drawbacks that can affect system availability?
 - **2026-12-03 [PM]** [Behavioral](questions/2026-12-03-pm-behavioral.md): Describe a scenario where you organized a knowledge‑sharing workshop for your team on a new technology, and how you measured its impact on the team's productivity.
 - **2026-12-03 [AM]** [AIML](questions/2026-12-03-am-aiml.md): What is model calibration in classification tasks, why is it important, and how can temperature scaling be used to improve a neural network’s calibrated probability estimates? Describe how you would evaluate calibration before and after applying temperature scaling.
@@ -48,7 +69,6 @@ In 2PC a coordinator first sends a PREPARE message to all participating nodes, a
 - **2026-11-27 [PM]** [AIML](questions/2026-11-27-pm-aiml.md): What is label smoothing in neural network classification, how is it implemented mathematically, and what effects does it have on model confidence, calibration, and generalization?
 - **2026-11-27 [AM]** [Behavioral](questions/2026-11-27-am-behavioral.md): Describe a situation where you introduced a new process or tool to your team that required everyone to change their workflow, but initially met resistance. How did you handle the pushback, ensure adoption, and measure success?
 - **2026-11-26 [PM]** [DSA](questions/2026-11-26-pm-dsa.md): Given an array of non‑negative integers `nums` where each element represents the maximum jump length from that position, return the minimum number of jumps required to reach the last index of the array. If the last index is unreachable, return -1. You must achieve O(n) time and O(1) extra space.
-- **2026-11-26 [AM]** [CSE Core](questions/2026-11-26-am-cse-core.md): Explain how the Linux kernel’s slab allocator manages memory for frequently allocated and freed small objects. What advantages does it provide over the generic kmalloc allocator, and how does it help reduce fragmentation?
 
 Full history in [`data/questions.json`](data/questions.json). All past questions live in [`questions/`](questions/).
 

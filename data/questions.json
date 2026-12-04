@@ -1858,6 +1858,16 @@
       "hint": "Think about how a coordinator communicates with participants and the commit/abort decisions.",
       "answer": "In 2PC a coordinator first sends a PREPARE message to all participating nodes, asking them to lock resources and vote to commit or abort. Each participant replies with a VOTE_COMMIT or VOTE_ABORT. If all vote to commit, the coordinator sends a COMMIT command; otherwise it sends ABORT. The main drawbacks are that a single coordinator failure or a network partition can leave participants in a locked state, blocking progress and reducing availability. Additionally, the protocol is blocking: if the coordinator crashes after voting, participants cannot proceed until recovery.",
       "generated_at": "2026-12-04T03:24:40.114166+00:00"
+    },
+    {
+      "date": "2026-12-04",
+      "slot": "PM",
+      "category": "DSA",
+      "question": "Given an array of integers, find the length of the longest increasing subsequence (not necessarily contiguous). For example, for the array [10,9,2,5,3,7,101,18], the longest increasing subsequence has length 4 (e.g., [2,3,7,101]).",
+      "difficulty": "Medium",
+      "hint": "Consider a DP approach where you store the length of the LIS ending at each position. For each element, look back at all smaller elements and extend the best subsequence found so far. You can also optimize to O(n log n) using a tail array and binary search.",
+      "answer": "One simple solution is dynamic programming in O(n^2) time. Let dp[i] be the length of the longest increasing subsequence that ends at index i. Initialize dp[i] = 1 for all i. For each i from 0 to n-1, iterate j from 0 to i-1: if nums[j] < nums[i], then dp[i] = max(dp[i], dp[j] + 1). After filling dp, the answer is max(dp). This runs in O(n^2) time and O(n) space. A faster O(n log n) approach keeps an array tail where tail[len] is the smallest possible tail value of an increasing subsequence of length len. For each number x in the array, perform a binary search on tail to find the first element >= x, replace it with x (or append if x is greater than all tails). The length of tail at the end is the LIS length. Both approaches are correct and commonly used in interviews. ",
+      "generated_at": "2026-12-04T22:05:14.801058+00:00"
     }
   ]
 }

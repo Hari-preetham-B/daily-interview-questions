@@ -1868,6 +1868,16 @@
       "hint": "Consider a DP approach where you store the length of the LIS ending at each position. For each element, look back at all smaller elements and extend the best subsequence found so far. You can also optimize to O(n log n) using a tail array and binary search.",
       "answer": "One simple solution is dynamic programming in O(n^2) time. Let dp[i] be the length of the longest increasing subsequence that ends at index i. Initialize dp[i] = 1 for all i. For each i from 0 to n-1, iterate j from 0 to i-1: if nums[j] < nums[i], then dp[i] = max(dp[i], dp[j] + 1). After filling dp, the answer is max(dp). This runs in O(n^2) time and O(n) space. A faster O(n log n) approach keeps an array tail where tail[len] is the smallest possible tail value of an increasing subsequence of length len. For each number x in the array, perform a binary search on tail to find the first element >= x, replace it with x (or append if x is greater than all tails). The length of tail at the end is the LIS length. Both approaches are correct and commonly used in interviews. ",
       "generated_at": "2026-12-04T22:05:14.801058+00:00"
+    },
+    {
+      "date": "2026-12-05",
+      "slot": "AM",
+      "category": "Behavioral",
+      "question": "Tell me about a time when you had to manage a project that involved team members spread across different time zones. How did you coordinate tasks, maintain communication, and ensure the project stayed on track?",
+      "difficulty": "Medium",
+      "hint": "Think about tools and strategies you used to align schedules and keep everyone informed.",
+      "answer": "During a summer internship, I was part of a cross\u2011continental team developing a feature for a web application. Team members were in Seattle, London, and Bangalore, making synchronous collaboration difficult. I set up a shared Kanban board in Trello, scheduled rotating stand\u2011up times to cover overlapping hours, and used Slack for real\u2011time updates. I also created a shared document outlining decision points and deadlines so everyone was clear on expectations. As a result, we met the sprint goal on time and the team reported higher satisfaction with communication.",
+      "generated_at": "2026-12-05T10:58:45.906960+00:00"
     }
   ]
 }

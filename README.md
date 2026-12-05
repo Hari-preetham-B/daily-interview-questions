@@ -24,16 +24,37 @@ During a summer internship, I was part of a cross‑continental team developing 
 
 </details>
 
+---
+
+### 🌙 Evening (2026-12-05) — AIML
+
+**Compare Generative Adversarial Networks (GANs) and Variational Autoencoders (VAEs) as deep generative models. Describe their training objectives, how they generate new samples, and discuss one major advantage and one limitation of each.**
+
+<details>
+<summary>💡 Hint</summary>
+
+Think about the adversarial game in GANs versus the variational lower‑bound in VAEs, and how each model uses a latent variable to produce data.
+
+</details>
+
+<details>
+<summary>✅ Answer</summary>
+
+GANs consist of a generator G and a discriminator D trained in a minimax game where G tries to produce samples that D cannot distinguish from real data; the objective is max_D E[log D(x)]+max_G E[log(1‑D(G(z)))]. VAEs encode data x into a latent distribution q(z|x) and decode by sampling z∼q, optimizing a variational lower‑bound that includes a reconstruction term and a KL‑divergence term between q(z|x) and a prior p(z). To generate new data, a GAN draws a random noise vector z and feeds it to G, while a VAE samples z from the prior p(z) and passes it through the decoder. An advantage of GANs is their ability to produce very sharp, high‑fidelity images, but they often suffer from training instability and mode collapse. VAEs provide an explicit likelihood estimate and a smooth latent space useful for interpolation, yet their samples tend to be blurrier because of the pixel‑wise reconstruction loss.
+
+</details>
+
 
 ---
 
 ## 📊 Stats
 
-- Total questions logged: **188**
-- DSA: 46 · AI/ML: 46 · CSE Core: 48 · Behavioral: 48
+- Total questions logged: **189**
+- DSA: 46 · AI/ML: 47 · CSE Core: 48 · Behavioral: 48
 
 ## 🗂️ Recent Questions
 
+- **2026-12-05 [PM]** [AIML](questions/2026-12-05-pm-aiml.md): Compare Generative Adversarial Networks (GANs) and Variational Autoencoders (VAEs) as deep generative models. Describe their training objectives, how they generate new samples, and discuss one major advantage and one limitation of each.
 - **2026-12-05 [AM]** [Behavioral](questions/2026-12-05-am-behavioral.md): Tell me about a time when you had to manage a project that involved team members spread across different time zones. How did you coordinate tasks, maintain communication, and ensure the project stayed on track?
 - **2026-12-04 [PM]** [DSA](questions/2026-12-04-pm-dsa.md): Given an array of integers, find the length of the longest increasing subsequence (not necessarily contiguous). For example, for the array [10,9,2,5,3,7,101,18], the longest increasing subsequence has length 4 (e.g., [2,3,7,101]).
 - **2026-12-04 [AM]** [CSE Core](questions/2026-12-04-am-cse-core.md): Describe the two‑phase commit (2PC) protocol used in distributed transaction processing. What are its main steps, and what are the key drawbacks that can affect system availability?
@@ -48,7 +69,6 @@ During a summer internship, I was part of a cross‑continental team developing 
 - **2026-11-28 [PM]** [CSE Core](questions/2026-11-28-pm-cse-core.md): Explain the difference between a soft page fault and a hard page fault in Linux. Under what circumstances does each occur, and how does the kernel handle them differently?
 - **2026-11-28 [AM]** [DSA](questions/2026-11-28-am-dsa.md): Given an integer array nums and an integer K, return the length of the longest contiguous subarray whose sum is divisible by K. If no such subarray exists, return 0.
 - **2026-11-27 [PM]** [AIML](questions/2026-11-27-pm-aiml.md): What is label smoothing in neural network classification, how is it implemented mathematically, and what effects does it have on model confidence, calibration, and generalization?
-- **2026-11-27 [AM]** [Behavioral](questions/2026-11-27-am-behavioral.md): Describe a situation where you introduced a new process or tool to your team that required everyone to change their workflow, but initially met resistance. How did you handle the pushback, ensure adoption, and measure success?
 
 Full history in [`data/questions.json`](data/questions.json). All past questions live in [`questions/`](questions/).
 

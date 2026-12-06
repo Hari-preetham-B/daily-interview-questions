@@ -1898,6 +1898,16 @@
       "hint": "Track how many numbers in the current window have odd frequencies; a palindrome can have at most one odd-count element.",
       "answer": "Maintain a hash map of element counts for the current window and a variable oddCount that counts how many elements have odd frequency. Expand the window by moving the right pointer and update counts and oddCount. When oddCount exceeds 1, shrink the window from the left, updating counts and oddCount until oddCount \u2264 1. After each expansion, update the maximum length found. This runs in O(n) time and O(k) extra space, where k is the number of distinct values in the array.",
       "generated_at": "2026-12-06T10:39:42.622063+00:00"
+    },
+    {
+      "date": "2026-12-06",
+      "slot": "PM",
+      "category": "CSE Core",
+      "question": "Explain how the Linux kernel\u2019s Completely Fair Scheduler (CFS) determines the scheduling priority of a task, and how it uses the notion of virtual runtime to achieve fairness?",
+      "difficulty": "Medium",
+      "hint": "Think about how CFS maintains a virtual run time counter for each task and what happens when tasks share CPU time.",
+      "answer": "CFS assigns each task a weight based on its nice value. Every time a task runs, the kernel increases its virtual runtime (vruntime) by the actual elapsed time multiplied by the inverse of its weight. The scheduler keeps a red\u2011black tree of tasks ordered by vruntime, always picking the task with the smallest vruntime to run next. This ensures that lighter\u2011weight (higher\u2011priority) tasks are scheduled more often, while heavier tasks only get CPU time proportional to their weight. When a task finishes, its vruntime remains, so future scheduling continues to respect accumulated run time, maintaining long\u2011term fairness across all tasks.\n",
+      "generated_at": "2026-12-06T21:59:47.104314+00:00"
     }
   ]
 }

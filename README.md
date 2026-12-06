@@ -24,16 +24,38 @@ Maintain a hash map of element counts for the current window and a variable oddC
 
 </details>
 
+---
+
+### 🌙 Evening (2026-12-06) — CSE Core
+
+**Explain how the Linux kernel’s Completely Fair Scheduler (CFS) determines the scheduling priority of a task, and how it uses the notion of virtual runtime to achieve fairness?**
+
+<details>
+<summary>💡 Hint</summary>
+
+Think about how CFS maintains a virtual run time counter for each task and what happens when tasks share CPU time.
+
+</details>
+
+<details>
+<summary>✅ Answer</summary>
+
+CFS assigns each task a weight based on its nice value. Every time a task runs, the kernel increases its virtual runtime (vruntime) by the actual elapsed time multiplied by the inverse of its weight. The scheduler keeps a red‑black tree of tasks ordered by vruntime, always picking the task with the smallest vruntime to run next. This ensures that lighter‑weight (higher‑priority) tasks are scheduled more often, while heavier tasks only get CPU time proportional to their weight. When a task finishes, its vruntime remains, so future scheduling continues to respect accumulated run time, maintaining long‑term fairness across all tasks.
+
+
+</details>
+
 
 ---
 
 ## 📊 Stats
 
-- Total questions logged: **190**
-- DSA: 47 · AI/ML: 47 · CSE Core: 48 · Behavioral: 48
+- Total questions logged: **191**
+- DSA: 47 · AI/ML: 47 · CSE Core: 49 · Behavioral: 48
 
 ## 🗂️ Recent Questions
 
+- **2026-12-06 [PM]** [CSE Core](questions/2026-12-06-pm-cse-core.md): Explain how the Linux kernel’s Completely Fair Scheduler (CFS) determines the scheduling priority of a task, and how it uses the notion of virtual runtime to achieve fairness?
 - **2026-12-06 [AM]** [DSA](questions/2026-12-06-am-dsa.md): Given an array of integers, determine the maximum length of a contiguous subarray that can be rearranged to form a palindrome. Return that length.
 - **2026-12-05 [PM]** [AIML](questions/2026-12-05-pm-aiml.md): Compare Generative Adversarial Networks (GANs) and Variational Autoencoders (VAEs) as deep generative models. Describe their training objectives, how they generate new samples, and discuss one major advantage and one limitation of each.
 - **2026-12-05 [AM]** [Behavioral](questions/2026-12-05-am-behavioral.md): Tell me about a time when you had to manage a project that involved team members spread across different time zones. How did you coordinate tasks, maintain communication, and ensure the project stayed on track?
@@ -48,7 +70,6 @@ Maintain a hash map of element counts for the current window and a variable oddC
 - **2026-11-29 [PM]** [Behavioral](questions/2026-11-29-pm-behavioral.md): Describe a situation where you had to adjust your team's workflow in response to a sudden change in project requirements, ensuring that deadlines were still met and the team stayed motivated.
 - **2026-11-29 [AM]** [AIML](questions/2026-11-29-am-aiml.md): Explain how a stacking ensemble works, including how cross-validation is used to generate out-of-fold predictions for the meta-learner. What are the main benefits and potential pitfalls of this approach?
 - **2026-11-28 [PM]** [CSE Core](questions/2026-11-28-pm-cse-core.md): Explain the difference between a soft page fault and a hard page fault in Linux. Under what circumstances does each occur, and how does the kernel handle them differently?
-- **2026-11-28 [AM]** [DSA](questions/2026-11-28-am-dsa.md): Given an integer array nums and an integer K, return the length of the longest contiguous subarray whose sum is divisible by K. If no such subarray exists, return 0.
 
 Full history in [`data/questions.json`](data/questions.json). All past questions live in [`questions/`](questions/).
 

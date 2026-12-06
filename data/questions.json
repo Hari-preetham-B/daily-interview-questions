@@ -1888,6 +1888,16 @@
       "hint": "Think about the adversarial game in GANs versus the variational lower\u2011bound in VAEs, and how each model uses a latent variable to produce data.",
       "answer": "GANs consist of a generator G and a discriminator D trained in a minimax game where G tries to produce samples that D cannot distinguish from real data; the objective is max_D\u202fE[log\u202fD(x)]+max_G\u202fE[log(1\u2011D(G(z)))]. VAEs encode data x into a latent distribution q(z|x) and decode by sampling z\u223cq, optimizing a variational lower\u2011bound that includes a reconstruction term and a KL\u2011divergence term between q(z|x) and a prior p(z). To generate new data, a GAN draws a random noise vector z and feeds it to G, while a VAE samples z from the prior p(z) and passes it through the decoder. An advantage of GANs is their ability to produce very sharp, high\u2011fidelity images, but they often suffer from training instability and mode collapse. VAEs provide an explicit likelihood estimate and a smooth latent space useful for interpolation, yet their samples tend to be blurrier because of the pixel\u2011wise reconstruction loss.",
       "generated_at": "2026-12-05T21:57:50.503635+00:00"
+    },
+    {
+      "date": "2026-12-06",
+      "slot": "AM",
+      "category": "DSA",
+      "question": "Given an array of integers, determine the maximum length of a contiguous subarray that can be rearranged to form a palindrome. Return that length.",
+      "difficulty": "Medium",
+      "hint": "Track how many numbers in the current window have odd frequencies; a palindrome can have at most one odd-count element.",
+      "answer": "Maintain a hash map of element counts for the current window and a variable oddCount that counts how many elements have odd frequency. Expand the window by moving the right pointer and update counts and oddCount. When oddCount exceeds 1, shrink the window from the left, updating counts and oddCount until oddCount \u2264 1. After each expansion, update the maximum length found. This runs in O(n) time and O(k) extra space, where k is the number of distinct values in the array.",
+      "generated_at": "2026-12-06T10:39:42.622063+00:00"
     }
   ]
 }

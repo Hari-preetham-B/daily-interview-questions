@@ -1908,6 +1908,16 @@
       "hint": "Think about how CFS maintains a virtual run time counter for each task and what happens when tasks share CPU time.",
       "answer": "CFS assigns each task a weight based on its nice value. Every time a task runs, the kernel increases its virtual runtime (vruntime) by the actual elapsed time multiplied by the inverse of its weight. The scheduler keeps a red\u2011black tree of tasks ordered by vruntime, always picking the task with the smallest vruntime to run next. This ensures that lighter\u2011weight (higher\u2011priority) tasks are scheduled more often, while heavier tasks only get CPU time proportional to their weight. When a task finishes, its vruntime remains, so future scheduling continues to respect accumulated run time, maintaining long\u2011term fairness across all tasks.\n",
       "generated_at": "2026-12-06T21:59:47.104314+00:00"
+    },
+    {
+      "date": "2026-12-07",
+      "slot": "AM",
+      "category": "AIML",
+      "question": "Describe knowledge distillation in deep learning. What is the purpose of the temperature parameter in the softmax function during distillation, and how does changing it influence the student model\u2019s learning? Provide an example of how you would choose a temperature value in practice.",
+      "difficulty": "Medium",
+      "hint": "Consider how a higher temperature smooths the teacher\u2019s output distribution, revealing relative similarities between classes.",
+      "answer": "Knowledge distillation trains a smaller \u201cstudent\u201d network to mimic the output probabilities of a larger, well\u2011trained \u201cteacher\u201d network. The softmax temperature T scales the logits before the softmax: p_i=exp(z_i/T)/\u2211_j exp(z_j/T). A larger T produces a softer probability distribution that preserves more information about class similarities, which the student can learn from. Conversely, a very small T makes the distribution peak at the teacher\u2019s predicted class, reducing the extra information. In practice, one might start with T\u22485\u201310, evaluate validation performance, and adjust if the student underfits (use higher T) or overfits (use lower T).",
+      "generated_at": "2026-12-07T11:51:52.610879+00:00"
     }
   ]
 }

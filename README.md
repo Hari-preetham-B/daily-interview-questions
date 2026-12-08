@@ -24,16 +24,37 @@ Optimistic locking assumes that conflicts are rare and lets transactions proceed
 
 </details>
 
+---
+
+### 🌙 Evening (2026-12-08) — DSA
+
+**Given an array containing only 0s and 1s, find the length of the longest contiguous subarray that contains an equal number of 0s and 1s.**
+
+<details>
+<summary>💡 Hint</summary>
+
+Replace each 0 with -1; then the problem reduces to finding the longest subarray whose sum is 0 using a hashmap of first occurrences of prefix sums.
+
+</details>
+
+<details>
+<summary>✅ Answer</summary>
+
+Initialize a hashmap with sum 0 at index -1. Iterate the array, treating 0 as -1 and 1 as +1, maintaining a running sum. If the sum has been seen before, the subarray between the previous index+1 and current index has sum 0, so update the maximum length. Otherwise store the current index for this sum. This runs in O(n) time and O(n) extra space. The final maximum length is the answer.
+
+</details>
+
 
 ---
 
 ## 📊 Stats
 
-- Total questions logged: **193**
-- DSA: 47 · AI/ML: 48 · CSE Core: 50 · Behavioral: 48
+- Total questions logged: **194**
+- DSA: 48 · AI/ML: 48 · CSE Core: 50 · Behavioral: 48
 
 ## 🗂️ Recent Questions
 
+- **2026-12-08 [PM]** [DSA](questions/2026-12-08-pm-dsa.md): Given an array containing only 0s and 1s, find the length of the longest contiguous subarray that contains an equal number of 0s and 1s.
 - **2026-12-08 [AM]** [CSE Core](questions/2026-12-08-am-cse-core.md): In a database system, how do optimistic locking and pessimistic locking differ in managing concurrent transactions? Discuss scenarios where each would be preferable and the trade‑offs involved.
 - **2026-12-07 [AM]** [AIML](questions/2026-12-07-am-aiml.md): Describe knowledge distillation in deep learning. What is the purpose of the temperature parameter in the softmax function during distillation, and how does changing it influence the student model’s learning? Provide an example of how you would choose a temperature value in practice.
 - **2026-12-06 [PM]** [CSE Core](questions/2026-12-06-pm-cse-core.md): Explain how the Linux kernel’s Completely Fair Scheduler (CFS) determines the scheduling priority of a task, and how it uses the notion of virtual runtime to achieve fairness?
@@ -48,7 +69,6 @@ Optimistic locking assumes that conflicts are rare and lets transactions proceed
 - **2026-12-01 [PM]** [AIML](questions/2026-12-01-pm-aiml.md): You are building a multi‑label text classification model where each document can belong to multiple categories. The dataset has severe class imbalance with some labels appearing in only 0.5% of documents. How would you design a loss function that simultaneously handles the multi‑label setting and the class imbalance? Provide a mathematical form that combines focal loss with class‑balanced weighting, and explain the role of each hyperparameter.
 - **2026-12-01 [AM]** [Behavioral](questions/2026-12-01-am-behavioral.md): Tell me about a time when you had to adapt your communication style to effectively collaborate with a non-technical client who had limited understanding of the project scope. How did you ensure they were on the same page and what was the outcome?
 - **2026-11-30 [AM]** [CSE Core](questions/2026-11-30-am-cse-core.md): What is DNSSEC and how does it provide authentication of DNS responses? Briefly describe the key components (DNSKEY, RRSIG, DS records) and the process of validating a DNS answer using a chain of trust.
-- **2026-11-29 [PM]** [Behavioral](questions/2026-11-29-pm-behavioral.md): Describe a situation where you had to adjust your team's workflow in response to a sudden change in project requirements, ensuring that deadlines were still met and the team stayed motivated.
 
 Full history in [`data/questions.json`](data/questions.json). All past questions live in [`questions/`](questions/).
 

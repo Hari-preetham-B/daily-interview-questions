@@ -1928,6 +1928,16 @@
       "hint": "Think about when you detect conflicts versus when you prevent them, and how that affects transaction throughput and resource usage.",
       "answer": "Optimistic locking assumes that conflicts are rare and lets transactions proceed without acquiring locks; it records the original values read and, on commit, checks whether those values have changed. If a conflict is detected, the transaction rolls back and may retry. This reduces lock contention and is efficient for read\u2011heavy workloads with infrequent updates. Pessimistic locking, by contrast, acquires locks (shared or exclusive) on data items as they are accessed, preventing other transactions from modifying them until the lock is released. This guarantees isolation but can lead to higher contention, deadlocks, and reduced concurrency, making it suitable for write\u2011intensive workloads where conflicts are common. The trade\u2011off is between higher concurrency and lower overhead (optimistic) versus stronger isolation and simpler rollback logic (pessimistic).",
       "generated_at": "2026-12-08T03:41:42.665831+00:00"
+    },
+    {
+      "date": "2026-12-08",
+      "slot": "PM",
+      "category": "DSA",
+      "question": "Given an array containing only 0s and 1s, find the length of the longest contiguous subarray that contains an equal number of 0s and 1s.",
+      "difficulty": "Medium",
+      "hint": "Replace each 0 with -1; then the problem reduces to finding the longest subarray whose sum is 0 using a hashmap of first occurrences of prefix sums.",
+      "answer": "Initialize a hashmap with sum 0 at index -1. Iterate the array, treating 0 as -1 and 1 as +1, maintaining a running sum. If the sum has been seen before, the subarray between the previous index+1 and current index has sum 0, so update the maximum length. Otherwise store the current index for this sum. This runs in O(n) time and O(n) extra space. The final maximum length is the answer.",
+      "generated_at": "2026-12-08T13:31:01.654973+00:00"
     }
   ]
 }

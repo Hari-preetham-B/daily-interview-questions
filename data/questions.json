@@ -1918,6 +1918,16 @@
       "hint": "Consider how a higher temperature smooths the teacher\u2019s output distribution, revealing relative similarities between classes.",
       "answer": "Knowledge distillation trains a smaller \u201cstudent\u201d network to mimic the output probabilities of a larger, well\u2011trained \u201cteacher\u201d network. The softmax temperature T scales the logits before the softmax: p_i=exp(z_i/T)/\u2211_j exp(z_j/T). A larger T produces a softer probability distribution that preserves more information about class similarities, which the student can learn from. Conversely, a very small T makes the distribution peak at the teacher\u2019s predicted class, reducing the extra information. In practice, one might start with T\u22485\u201310, evaluate validation performance, and adjust if the student underfits (use higher T) or overfits (use lower T).",
       "generated_at": "2026-12-07T11:51:52.610879+00:00"
+    },
+    {
+      "date": "2026-12-08",
+      "slot": "AM",
+      "category": "CSE Core",
+      "question": "In a database system, how do optimistic locking and pessimistic locking differ in managing concurrent transactions? Discuss scenarios where each would be preferable and the trade\u2011offs involved.",
+      "difficulty": "Medium",
+      "hint": "Think about when you detect conflicts versus when you prevent them, and how that affects transaction throughput and resource usage.",
+      "answer": "Optimistic locking assumes that conflicts are rare and lets transactions proceed without acquiring locks; it records the original values read and, on commit, checks whether those values have changed. If a conflict is detected, the transaction rolls back and may retry. This reduces lock contention and is efficient for read\u2011heavy workloads with infrequent updates. Pessimistic locking, by contrast, acquires locks (shared or exclusive) on data items as they are accessed, preventing other transactions from modifying them until the lock is released. This guarantees isolation but can lead to higher contention, deadlocks, and reduced concurrency, making it suitable for write\u2011intensive workloads where conflicts are common. The trade\u2011off is between higher concurrency and lower overhead (optimistic) versus stronger isolation and simpler rollback logic (pessimistic).",
+      "generated_at": "2026-12-08T03:41:42.665831+00:00"
     }
   ]
 }

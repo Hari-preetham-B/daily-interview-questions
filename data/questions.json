@@ -1948,6 +1948,16 @@
       "hint": "Consider the balance between empathy, data, and accountability in your approach.",
       "answer": "During the final week of a two\u2011week sprint, I observed that a senior backend engineer was consistently missing stand\u2011up updates and seemed disengaged during pair\u2011programming sessions. I scheduled a brief one\u2011on\u2011one to ask open\u2011ended questions about workload, personal challenges, and any blockers they were facing. The engineer revealed they were juggling a family emergency and felt overwhelmed by the sprint\u2019s velocity expectations. I collaborated with the product owner to adjust the remaining backlog items, redistributed some of the engineer\u2019s tasks to teammates, and set up a support channel for real\u2011time assistance. This approach restored the engineer\u2019s confidence, maintained sprint commitments, and improved overall team morale.",
       "generated_at": "2026-12-09T00:53:00.483865+00:00"
+    },
+    {
+      "date": "2026-12-09",
+      "slot": "PM",
+      "category": "AIML",
+      "question": "Explain the concept of dropout in neural networks, how it is applied during training versus inference, and why activations are typically scaled at test time. Include its effect on overfitting and the intuition behind the scaling factor.",
+      "difficulty": "Medium",
+      "hint": "Consider what happens to a unit\u2019s output when it is randomly dropped during training and how the network compensates for the missing units when making predictions later.",
+      "answer": "Dropout randomly sets a fraction p of a layer\u2019s activations to zero during each training forward pass, which forces the network to learn redundant representations and reduces co\u2011adaptation of neurons, acting as a regularizer that mitigates overfitting. During training the remaining active units are left unchanged, but at inference time all units are used; to keep the expected activation magnitude consistent, each activation is multiplied by (1\u2011p) (or equivalently, during training the surviving activations are scaled by 1/(1\u2011p), known as inverted dropout). This scaling ensures that the distribution of activations seen by downstream layers remains similar between training and test phases, allowing the model to make stable predictions without needing a separate adjustment step.",
+      "generated_at": "2026-12-09T15:11:53.497502+00:00"
     }
   ]
 }

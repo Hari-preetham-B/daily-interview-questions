@@ -24,16 +24,37 @@ During the final week of a two‑week sprint, I observed that a senior backend e
 
 </details>
 
+---
+
+### 🌙 Evening (2026-12-09) — AIML
+
+**Explain the concept of dropout in neural networks, how it is applied during training versus inference, and why activations are typically scaled at test time. Include its effect on overfitting and the intuition behind the scaling factor.**
+
+<details>
+<summary>💡 Hint</summary>
+
+Consider what happens to a unit’s output when it is randomly dropped during training and how the network compensates for the missing units when making predictions later.
+
+</details>
+
+<details>
+<summary>✅ Answer</summary>
+
+Dropout randomly sets a fraction p of a layer’s activations to zero during each training forward pass, which forces the network to learn redundant representations and reduces co‑adaptation of neurons, acting as a regularizer that mitigates overfitting. During training the remaining active units are left unchanged, but at inference time all units are used; to keep the expected activation magnitude consistent, each activation is multiplied by (1‑p) (or equivalently, during training the surviving activations are scaled by 1/(1‑p), known as inverted dropout). This scaling ensures that the distribution of activations seen by downstream layers remains similar between training and test phases, allowing the model to make stable predictions without needing a separate adjustment step.
+
+</details>
+
 
 ---
 
 ## 📊 Stats
 
-- Total questions logged: **195**
-- DSA: 48 · AI/ML: 48 · CSE Core: 50 · Behavioral: 49
+- Total questions logged: **196**
+- DSA: 48 · AI/ML: 49 · CSE Core: 50 · Behavioral: 49
 
 ## 🗂️ Recent Questions
 
+- **2026-12-09 [PM]** [AIML](questions/2026-12-09-pm-aiml.md): Explain the concept of dropout in neural networks, how it is applied during training versus inference, and why activations are typically scaled at test time. Include its effect on overfitting and the intuition behind the scaling factor.
 - **2026-12-09 [AM]** [Behavioral](questions/2026-12-09-am-behavioral.md): Describe a situation where you noticed a teammate’s engagement level drop during a critical sprint, how you investigated the root cause, and what actions you took to re‑engage them while keeping the sprint on track.
 - **2026-12-08 [PM]** [DSA](questions/2026-12-08-pm-dsa.md): Given an array containing only 0s and 1s, find the length of the longest contiguous subarray that contains an equal number of 0s and 1s.
 - **2026-12-08 [AM]** [CSE Core](questions/2026-12-08-am-cse-core.md): In a database system, how do optimistic locking and pessimistic locking differ in managing concurrent transactions? Discuss scenarios where each would be preferable and the trade‑offs involved.
@@ -48,7 +69,6 @@ During the final week of a two‑week sprint, I observed that a senior backend e
 - **2026-12-03 [AM]** [AIML](questions/2026-12-03-am-aiml.md): What is model calibration in classification tasks, why is it important, and how can temperature scaling be used to improve a neural network’s calibrated probability estimates? Describe how you would evaluate calibration before and after applying temperature scaling.
 - **2026-12-02 [PM]** [CSE Core](questions/2026-12-02-pm-cse-core.md): Explain the difference between preemptive and cooperative multitasking in an operating system, and give an example of a modern OS that uses each.
 - **2026-12-01 [PM]** [AIML](questions/2026-12-01-pm-aiml.md): You are building a multi‑label text classification model where each document can belong to multiple categories. The dataset has severe class imbalance with some labels appearing in only 0.5% of documents. How would you design a loss function that simultaneously handles the multi‑label setting and the class imbalance? Provide a mathematical form that combines focal loss with class‑balanced weighting, and explain the role of each hyperparameter.
-- **2026-12-01 [AM]** [Behavioral](questions/2026-12-01-am-behavioral.md): Tell me about a time when you had to adapt your communication style to effectively collaborate with a non-technical client who had limited understanding of the project scope. How did you ensure they were on the same page and what was the outcome?
 
 Full history in [`data/questions.json`](data/questions.json). All past questions live in [`questions/`](questions/).
 

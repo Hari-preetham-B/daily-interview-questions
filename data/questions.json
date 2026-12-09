@@ -1938,6 +1938,16 @@
       "hint": "Replace each 0 with -1; then the problem reduces to finding the longest subarray whose sum is 0 using a hashmap of first occurrences of prefix sums.",
       "answer": "Initialize a hashmap with sum 0 at index -1. Iterate the array, treating 0 as -1 and 1 as +1, maintaining a running sum. If the sum has been seen before, the subarray between the previous index+1 and current index has sum 0, so update the maximum length. Otherwise store the current index for this sum. This runs in O(n) time and O(n) extra space. The final maximum length is the answer.",
       "generated_at": "2026-12-08T13:31:01.654973+00:00"
+    },
+    {
+      "date": "2026-12-09",
+      "slot": "AM",
+      "category": "Behavioral",
+      "question": "Describe a situation where you noticed a teammate\u2019s engagement level drop during a critical sprint, how you investigated the root cause, and what actions you took to re\u2011engage them while keeping the sprint on track.",
+      "difficulty": "Medium",
+      "hint": "Consider the balance between empathy, data, and accountability in your approach.",
+      "answer": "During the final week of a two\u2011week sprint, I observed that a senior backend engineer was consistently missing stand\u2011up updates and seemed disengaged during pair\u2011programming sessions. I scheduled a brief one\u2011on\u2011one to ask open\u2011ended questions about workload, personal challenges, and any blockers they were facing. The engineer revealed they were juggling a family emergency and felt overwhelmed by the sprint\u2019s velocity expectations. I collaborated with the product owner to adjust the remaining backlog items, redistributed some of the engineer\u2019s tasks to teammates, and set up a support channel for real\u2011time assistance. This approach restored the engineer\u2019s confidence, maintained sprint commitments, and improved overall team morale.",
+      "generated_at": "2026-12-09T00:53:00.483865+00:00"
     }
   ]
 }

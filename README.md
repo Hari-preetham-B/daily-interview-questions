@@ -53,16 +53,37 @@ The DFS visits each node once; at each node we merge two arrays of size ≤ k,
 
 </details>
 
+---
+
+### 🌙 Evening (2026-12-10) — CSE Core
+
+**Explain the concept of the 'write-back' and 'write-through' cache policies in the context of a two-level cache hierarchy. Discuss the trade‑offs in terms of consistency, performance, and complexity.**
+
+<details>
+<summary>💡 Hint</summary>
+
+Consider how a write operation is handled with respect to the next cache level or main memory and the effect on hit latency.
+
+</details>
+
+<details>
+<summary>✅ Answer</summary>
+
+In a write‑through cache, every write to the cache is immediately forwarded to the next level (or main memory). This guarantees that the data in all levels is always coherent, but it increases write latency and traffic, which can hurt performance, especially under heavy write workloads. In a write‑back cache, writes are only updated in the cache and marked dirty; the data is written to the next level only when the block is evicted. This reduces write traffic and improves performance, but it introduces a consistency problem—other processors or devices might see stale data until the dirty block is flushed, so additional coherence protocols or explicit flushes are needed. Thus write‑through prioritizes consistency and simplicity, while write‑back prioritizes performance at the cost of added complexity in maintaining coherence.
+
+</details>
+
 
 ---
 
 ## 📊 Stats
 
-- Total questions logged: **197**
-- DSA: 49 · AI/ML: 49 · CSE Core: 50 · Behavioral: 49
+- Total questions logged: **198**
+- DSA: 49 · AI/ML: 49 · CSE Core: 51 · Behavioral: 49
 
 ## 🗂️ Recent Questions
 
+- **2026-12-10 [PM]** [CSE Core](questions/2026-12-10-pm-cse-core.md): Explain the concept of the 'write-back' and 'write-through' cache policies in the context of a two-level cache hierarchy. Discuss the trade‑offs in terms of consistency, performance, and complexity.
 - **2026-12-10 [AM]** [DSA](questions/2026-12-10-am-dsa.md): You are given the root of a binary tree and an integer k. Count the number of unordered pairs of distinct nodes (u,v) such that the unique path between u and v contains exactly k edges. For example, in a tree with edges 1-2, 1-3 and k=1, the pairs are (1,2) and (1,3).
 - **2026-12-09 [PM]** [AIML](questions/2026-12-09-pm-aiml.md): Explain the concept of dropout in neural networks, how it is applied during training versus inference, and why activations are typically scaled at test time. Include its effect on overfitting and the intuition behind the scaling factor.
 - **2026-12-09 [AM]** [Behavioral](questions/2026-12-09-am-behavioral.md): Describe a situation where you noticed a teammate’s engagement level drop during a critical sprint, how you investigated the root cause, and what actions you took to re‑engage them while keeping the sprint on track.
@@ -77,7 +98,6 @@ The DFS visits each node once; at each node we merge two arrays of size ≤ k,
 - **2026-12-04 [AM]** [CSE Core](questions/2026-12-04-am-cse-core.md): Describe the two‑phase commit (2PC) protocol used in distributed transaction processing. What are its main steps, and what are the key drawbacks that can affect system availability?
 - **2026-12-03 [PM]** [Behavioral](questions/2026-12-03-pm-behavioral.md): Describe a scenario where you organized a knowledge‑sharing workshop for your team on a new technology, and how you measured its impact on the team's productivity.
 - **2026-12-03 [AM]** [AIML](questions/2026-12-03-am-aiml.md): What is model calibration in classification tasks, why is it important, and how can temperature scaling be used to improve a neural network’s calibrated probability estimates? Describe how you would evaluate calibration before and after applying temperature scaling.
-- **2026-12-02 [PM]** [CSE Core](questions/2026-12-02-pm-cse-core.md): Explain the difference between preemptive and cooperative multitasking in an operating system, and give an example of a modern OS that uses each.
 
 Full history in [`data/questions.json`](data/questions.json). All past questions live in [`questions/`](questions/).
 

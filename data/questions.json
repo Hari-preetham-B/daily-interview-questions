@@ -1968,6 +1968,16 @@
       "hint": "Traverse the tree bottom\u2011up. For each node, keep an array where index d stores how many nodes in its subtree are at distance d from it. Combine left and right arrays to count pairs that cross the current node.",
       "answer": "The solution uses a post\u2011order DFS that returns a list `cnt` where `cnt[d]` is the number of nodes in the current subtree at distance `d` from the current node.\n\npython\nfrom collections import defaultdict\n\nclass Solution:\n    def countPairs(self, root, k):\n        self.res = 0\n        def dfs(node):\n            if not node:\n                return [0]\n            left = dfs(node.left)\n            right = dfs(node.right)\n            # Count pairs whose LCA is this node\n            for i in range(len(left)):\n                if k-1-i < len(right):\n                    self.res += left[i] * right[k-1-i]\n            # Build cnt array for this node\n            cnt = [1]  # node itself at distance 0\n            for d in range(1, k+1):\n                val = 0\n                if d < len(left): val += left[d-1]\n                if d < len(right): val += right[d-1]\n                cnt.append(val)\n            return cnt\n        dfs(root)\n        return self.res\n\n\nThe DFS visits each node once; at each node we merge two arrays of size \u2264\u202fk, so the total time is O(n\u00b7k) and the auxiliary space is O(k). This counts all unordered pairs with a path length exactly k. ",
       "generated_at": "2026-12-10T05:09:20.812180+00:00"
+    },
+    {
+      "date": "2026-12-10",
+      "slot": "PM",
+      "category": "CSE Core",
+      "question": "Explain the concept of the 'write-back' and 'write-through' cache policies in the context of a two-level cache hierarchy. Discuss the trade\u2011offs in terms of consistency, performance, and complexity.",
+      "difficulty": "Medium",
+      "hint": "Consider how a write operation is handled with respect to the next cache level or main memory and the effect on hit latency.",
+      "answer": "In a write\u2011through cache, every write to the cache is immediately forwarded to the next level (or main memory). This guarantees that the data in all levels is always coherent, but it increases write latency and traffic, which can hurt performance, especially under heavy write workloads. In a write\u2011back cache, writes are only updated in the cache and marked dirty; the data is written to the next level only when the block is evicted. This reduces write traffic and improves performance, but it introduces a consistency problem\u2014other processors or devices might see stale data until the dirty block is flushed, so additional coherence protocols or explicit flushes are needed. Thus write\u2011through prioritizes consistency and simplicity, while write\u2011back prioritizes performance at the cost of added complexity in maintaining coherence.",
+      "generated_at": "2026-12-10T17:03:51.312446+00:00"
     }
   ]
 }

@@ -24,16 +24,37 @@ The ROC curve plots the True Positive Rate (TPR) against the False Positive Rate
 
 </details>
 
+---
+
+### 🌙 Evening (2026-12-11) — Behavioral
+
+**Describe a situation where you had to transition a project from a monolithic codebase to a microservices architecture while under a tight deadline, and how you managed the risks and communicated with the team.**
+
+<details>
+<summary>💡 Hint</summary>
+
+Consider how you prioritized components, communicated changes, and mitigated potential disruptions.
+
+</details>
+
+<details>
+<summary>✅ Answer</summary>
+
+In my internship, I was tasked with refactoring a legacy e‑commerce application into microservices before a major product launch. I first identified the most decoupled modules (payment, inventory) and built small, unit‑tested services for them, using a feature‑flag approach to keep the monolith running. I established a shared contract (OpenAPI spec) and a CI/CD pipeline so each team could deploy independently. I held daily stand‑ups to surface integration issues and documented rollback procedures in case of failures. By splitting the migration into two sprints and keeping the monolith functional, we avoided any downtime and met the launch deadline.
+
+</details>
+
 
 ---
 
 ## 📊 Stats
 
-- Total questions logged: **199**
-- DSA: 49 · AI/ML: 50 · CSE Core: 51 · Behavioral: 49
+- Total questions logged: **200**
+- DSA: 49 · AI/ML: 50 · CSE Core: 51 · Behavioral: 50
 
 ## 🗂️ Recent Questions
 
+- **2026-12-11 [PM]** [Behavioral](questions/2026-12-11-pm-behavioral.md): Describe a situation where you had to transition a project from a monolithic codebase to a microservices architecture while under a tight deadline, and how you managed the risks and communicated with the team.
 - **2026-12-11 [AM]** [AIML](questions/2026-12-11-am-aiml.md): Explain how the Receiver Operating Characteristic (ROC) curve is constructed for a binary classifier and why the Area Under the Curve (AUC) is a useful performance metric, especially in imbalanced datasets. Include a brief description of how you would compute the ROC points from model scores.
 - **2026-12-10 [PM]** [CSE Core](questions/2026-12-10-pm-cse-core.md): Explain the concept of the 'write-back' and 'write-through' cache policies in the context of a two-level cache hierarchy. Discuss the trade‑offs in terms of consistency, performance, and complexity.
 - **2026-12-10 [AM]** [DSA](questions/2026-12-10-am-dsa.md): You are given the root of a binary tree and an integer k. Count the number of unordered pairs of distinct nodes (u,v) such that the unique path between u and v contains exactly k edges. For example, in a tree with edges 1-2, 1-3 and k=1, the pairs are (1,2) and (1,3).
@@ -48,7 +69,6 @@ The ROC curve plots the True Positive Rate (TPR) against the False Positive Rate
 - **2026-12-05 [AM]** [Behavioral](questions/2026-12-05-am-behavioral.md): Tell me about a time when you had to manage a project that involved team members spread across different time zones. How did you coordinate tasks, maintain communication, and ensure the project stayed on track?
 - **2026-12-04 [PM]** [DSA](questions/2026-12-04-pm-dsa.md): Given an array of integers, find the length of the longest increasing subsequence (not necessarily contiguous). For example, for the array [10,9,2,5,3,7,101,18], the longest increasing subsequence has length 4 (e.g., [2,3,7,101]).
 - **2026-12-04 [AM]** [CSE Core](questions/2026-12-04-am-cse-core.md): Describe the two‑phase commit (2PC) protocol used in distributed transaction processing. What are its main steps, and what are the key drawbacks that can affect system availability?
-- **2026-12-03 [PM]** [Behavioral](questions/2026-12-03-pm-behavioral.md): Describe a scenario where you organized a knowledge‑sharing workshop for your team on a new technology, and how you measured its impact on the team's productivity.
 
 Full history in [`data/questions.json`](data/questions.json). All past questions live in [`questions/`](questions/).
 

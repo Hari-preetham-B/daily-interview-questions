@@ -1978,6 +1978,16 @@
       "hint": "Consider how a write operation is handled with respect to the next cache level or main memory and the effect on hit latency.",
       "answer": "In a write\u2011through cache, every write to the cache is immediately forwarded to the next level (or main memory). This guarantees that the data in all levels is always coherent, but it increases write latency and traffic, which can hurt performance, especially under heavy write workloads. In a write\u2011back cache, writes are only updated in the cache and marked dirty; the data is written to the next level only when the block is evicted. This reduces write traffic and improves performance, but it introduces a consistency problem\u2014other processors or devices might see stale data until the dirty block is flushed, so additional coherence protocols or explicit flushes are needed. Thus write\u2011through prioritizes consistency and simplicity, while write\u2011back prioritizes performance at the cost of added complexity in maintaining coherence.",
       "generated_at": "2026-12-10T17:03:51.312446+00:00"
+    },
+    {
+      "date": "2026-12-11",
+      "slot": "AM",
+      "category": "AIML",
+      "question": "Explain how the Receiver Operating Characteristic (ROC) curve is constructed for a binary classifier and why the Area Under the Curve (AUC) is a useful performance metric, especially in imbalanced datasets. Include a brief description of how you would compute the ROC points from model scores.",
+      "difficulty": "Medium",
+      "hint": "Think about varying the decision threshold on the classifier\u2019s probability outputs and counting true/false positives at each step.",
+      "answer": "The ROC curve plots the True Positive Rate (TPR) against the False Positive Rate (FPR) as the classification threshold is varied from 1 to 0. For each threshold, TPR = TP/(TP+FN) and FPR = FP/(FP+TN) are computed using the predicted probabilities compared to the ground\u2011truth labels. By sorting the scores and moving the threshold, you obtain a series of (FPR,TPR) points that trace the ROC curve. The AUC summarizes this curve as the probability that a randomly chosen positive instance receives a higher score than a randomly chosen negative one; it is threshold\u2011independent and therefore robust to class imbalance, where accuracy can be misleading. In practice, you can compute AUC using the trapezoidal rule over the ordered ROC points or by leveraging library functions such as sklearn.metrics.roc_auc_score.",
+      "generated_at": "2026-12-11T07:13:07.279523+00:00"
     }
   ]
 }

@@ -1998,6 +1998,16 @@
       "hint": "Consider how you prioritized components, communicated changes, and mitigated potential disruptions.",
       "answer": "In my internship, I was tasked with refactoring a legacy e\u2011commerce application into microservices before a major product launch. I first identified the most decoupled modules (payment, inventory) and built small, unit\u2011tested services for them, using a feature\u2011flag approach to keep the monolith running. I established a shared contract (OpenAPI spec) and a CI/CD pipeline so each team could deploy independently. I held daily stand\u2011ups to surface integration issues and documented rollback procedures in case of failures. By splitting the migration into two sprints and keeping the monolith functional, we avoided any downtime and met the launch deadline.",
       "generated_at": "2026-12-11T18:28:27.467556+00:00"
+    },
+    {
+      "date": "2026-12-12",
+      "slot": "AM",
+      "category": "CSE Core",
+      "question": "Explain the concept of multilevel queue scheduling and how it differs from multilevel feedback queue scheduling in operating systems.",
+      "difficulty": "Medium",
+      "hint": "Consider whether processes can change queues during execution and how priorities are assigned.",
+      "answer": "Multilevel queue scheduling partitions processes into several separate queues based on fixed criteria (e.g., foreground vs. background) and assigns each queue its own scheduling algorithm; processes stay in their initial queue for their lifetime. In contrast, multilevel feedback queue scheduling allows a process to move between queues dynamically, typically promoting I/O\u2011bound or interactive jobs to higher\u2011priority queues and demoting CPU\u2011bound jobs to lower\u2011priority ones, providing a form of feedback based on observed behavior. This feedback mechanism helps improve overall responsiveness and CPU utilization, whereas the static multilevel queue can lead to starvation if lower\u2011priority queues receive insufficient CPU time.",
+      "generated_at": "2026-12-12T07:09:31.055168+00:00"
     }
   ]
 }

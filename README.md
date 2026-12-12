@@ -24,16 +24,57 @@ Multilevel queue scheduling partitions processes into several separate queues ba
 
 </details>
 
+---
+
+### 🌙 Evening (2026-12-12) — DSA
+
+**You are given an integer array nums that was originally sorted in ascending order and then rotated at an unknown pivot. Write a function that returns the index of a given target value, or -1 if the target is not present. The algorithm must run in O(log n) time.**
+
+<details>
+<summary>💡 Hint</summary>
+
+Use a modified binary search: at each step, determine which half (left or right of mid) is properly sorted by comparing nums[mid] with nums[left] (or nums[right]), then decide if the target can lie in that sorted half.
+
+</details>
+
+<details>
+<summary>✅ Answer</summary>
+
+The key is to keep the binary‑search invariant while handling the rotation. At each iteration compute mid = (left+right)//2. If nums[mid] == target return mid. If nums[left] <= nums[mid], the left half is sorted; if target lies between nums[left] and nums[mid]‑1, move right = mid‑1 else left = mid+1. Otherwise the right half is sorted; if target lies between nums[mid]+1 and nums[right], move left = mid+1 else right = mid‑1. Continue until left > right, then return -1. 
+python
+def search_rotated(nums, target):
+    left, right = 0, len(nums)-1
+    while left <= right:
+        mid = (left + right) // 2
+        if nums[mid] == target:
+            return mid
+        # left half is sorted
+        if nums[left] <= nums[mid]:
+            if nums[left] <= target < nums[mid]:
+                right = mid - 1
+            else:
+                left = mid + 1
+        else:  # right half is sorted
+            if nums[mid] < target <= nums[right]:
+                left = mid + 1
+            else:
+                right = mid - 1
+    return -1
+
+
+</details>
+
 
 ---
 
 ## 📊 Stats
 
-- Total questions logged: **201**
-- DSA: 49 · AI/ML: 50 · CSE Core: 52 · Behavioral: 50
+- Total questions logged: **202**
+- DSA: 50 · AI/ML: 50 · CSE Core: 52 · Behavioral: 50
 
 ## 🗂️ Recent Questions
 
+- **2026-12-12 [PM]** [DSA](questions/2026-12-12-pm-dsa.md): You are given an integer array nums that was originally sorted in ascending order and then rotated at an unknown pivot. Write a function that returns the index of a given target value, or -1 if the target is not present. The algorithm must run in O(log n) time.
 - **2026-12-12 [AM]** [CSE Core](questions/2026-12-12-am-cse-core.md): Explain the concept of multilevel queue scheduling and how it differs from multilevel feedback queue scheduling in operating systems.
 - **2026-12-11 [PM]** [Behavioral](questions/2026-12-11-pm-behavioral.md): Describe a situation where you had to transition a project from a monolithic codebase to a microservices architecture while under a tight deadline, and how you managed the risks and communicated with the team.
 - **2026-12-11 [AM]** [AIML](questions/2026-12-11-am-aiml.md): Explain how the Receiver Operating Characteristic (ROC) curve is constructed for a binary classifier and why the Area Under the Curve (AUC) is a useful performance metric, especially in imbalanced datasets. Include a brief description of how you would compute the ROC points from model scores.
@@ -48,7 +89,6 @@ Multilevel queue scheduling partitions processes into several separate queues ba
 - **2026-12-06 [AM]** [DSA](questions/2026-12-06-am-dsa.md): Given an array of integers, determine the maximum length of a contiguous subarray that can be rearranged to form a palindrome. Return that length.
 - **2026-12-05 [PM]** [AIML](questions/2026-12-05-pm-aiml.md): Compare Generative Adversarial Networks (GANs) and Variational Autoencoders (VAEs) as deep generative models. Describe their training objectives, how they generate new samples, and discuss one major advantage and one limitation of each.
 - **2026-12-05 [AM]** [Behavioral](questions/2026-12-05-am-behavioral.md): Tell me about a time when you had to manage a project that involved team members spread across different time zones. How did you coordinate tasks, maintain communication, and ensure the project stayed on track?
-- **2026-12-04 [PM]** [DSA](questions/2026-12-04-pm-dsa.md): Given an array of integers, find the length of the longest increasing subsequence (not necessarily contiguous). For example, for the array [10,9,2,5,3,7,101,18], the longest increasing subsequence has length 4 (e.g., [2,3,7,101]).
 
 Full history in [`data/questions.json`](data/questions.json). All past questions live in [`questions/`](questions/).
 

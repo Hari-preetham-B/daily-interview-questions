@@ -24,16 +24,37 @@ In a recent project I was developing a user‑registration flow, my teammate pre
 
 </details>
 
+---
+
+### 🌙 Evening (2026-12-13) — AIML
+
+**Describe the scaled dot‑product attention mechanism used in Transformer models. Explain how queries, keys, and values interact, why the dot products are scaled, and what advantage multi‑head attention provides over a single attention head.**
+
+<details>
+<summary>💡 Hint</summary>
+
+Recall the formulas for computing attention scores using Q·Kᵀ, the role of the dimension of the key vectors, and how splitting the representation into multiple heads affects expressiveness and computational cost.
+
+</details>
+
+<details>
+<summary>✅ Answer</summary>
+
+Scaled dot‑product attention takes a set of queries Q, keys K, and values V. It computes raw scores as the dot product between each query and all keys (QKᵀ), then scales them by 1/√d_k where d_k is the key dimension to prevent large gradients when d_k is large. The scaled scores pass through a softmax to obtain attention weights, which are multiplied by V to produce the weighted sum for each query. Multi‑head attention projects Q, K, V into h separate subspaces, applies the scaled dot‑product attention in each subspace in parallel, and concatenates the results, allowing the model to capture information from different representation subspaces and improving learning capacity without a linear increase in computational cost.
+
+</details>
+
 
 ---
 
 ## 📊 Stats
 
-- Total questions logged: **203**
-- DSA: 50 · AI/ML: 50 · CSE Core: 52 · Behavioral: 51
+- Total questions logged: **204**
+- DSA: 50 · AI/ML: 51 · CSE Core: 52 · Behavioral: 51
 
 ## 🗂️ Recent Questions
 
+- **2026-12-13 [PM]** [AIML](questions/2026-12-13-pm-aiml.md): Describe the scaled dot‑product attention mechanism used in Transformer models. Explain how queries, keys, and values interact, why the dot products are scaled, and what advantage multi‑head attention provides over a single attention head.
 - **2026-12-13 [AM]** [Behavioral](questions/2026-12-13-am-behavioral.md): Tell me about a situation where you and another teammate disagreed on the best testing strategy for a feature you were working on. How did you resolve the conflict and ensure the final approach met project requirements?
 - **2026-12-12 [PM]** [DSA](questions/2026-12-12-pm-dsa.md): You are given an integer array nums that was originally sorted in ascending order and then rotated at an unknown pivot. Write a function that returns the index of a given target value, or -1 if the target is not present. The algorithm must run in O(log n) time.
 - **2026-12-12 [AM]** [CSE Core](questions/2026-12-12-am-cse-core.md): Explain the concept of multilevel queue scheduling and how it differs from multilevel feedback queue scheduling in operating systems.
@@ -48,7 +69,6 @@ In a recent project I was developing a user‑registration flow, my teammate pre
 - **2026-12-07 [AM]** [AIML](questions/2026-12-07-am-aiml.md): Describe knowledge distillation in deep learning. What is the purpose of the temperature parameter in the softmax function during distillation, and how does changing it influence the student model’s learning? Provide an example of how you would choose a temperature value in practice.
 - **2026-12-06 [PM]** [CSE Core](questions/2026-12-06-pm-cse-core.md): Explain how the Linux kernel’s Completely Fair Scheduler (CFS) determines the scheduling priority of a task, and how it uses the notion of virtual runtime to achieve fairness?
 - **2026-12-06 [AM]** [DSA](questions/2026-12-06-am-dsa.md): Given an array of integers, determine the maximum length of a contiguous subarray that can be rearranged to form a palindrome. Return that length.
-- **2026-12-05 [PM]** [AIML](questions/2026-12-05-pm-aiml.md): Compare Generative Adversarial Networks (GANs) and Variational Autoencoders (VAEs) as deep generative models. Describe their training objectives, how they generate new samples, and discuss one major advantage and one limitation of each.
 
 Full history in [`data/questions.json`](data/questions.json). All past questions live in [`questions/`](questions/).
 

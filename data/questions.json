@@ -2028,6 +2028,16 @@
       "hint": "Think about how you listened, gathered data, and negotiated a compromise.",
       "answer": "In a recent project I was developing a user\u2011registration flow, my teammate preferred unit tests only while I argued for end\u2011to\u2011end tests to catch integration issues. I first listened to their concerns about test speed, then shared data from our sprint retrospectives showing that a few integration failures cost us days to fix. I suggested a hybrid approach: keep most logic in unit tests but add a small suite of end\u2011to\u2011end tests for critical paths. We agreed on a test budget, documented the plan, and after release the new tests caught a session\u2011token bug early, preventing a production outage.",
       "generated_at": "2026-12-13T05:40:30.838664+00:00"
+    },
+    {
+      "date": "2026-12-13",
+      "slot": "PM",
+      "category": "AIML",
+      "question": "Describe the scaled dot\u2011product attention mechanism used in Transformer models. Explain how queries, keys, and values interact, why the dot products are scaled, and what advantage multi\u2011head attention provides over a single attention head.",
+      "difficulty": "Medium",
+      "hint": "Recall the formulas for computing attention scores using Q\u00b7K\u1d40, the role of the dimension of the key vectors, and how splitting the representation into multiple heads affects expressiveness and computational cost.",
+      "answer": "Scaled dot\u2011product attention takes a set of queries Q, keys K, and values V. It computes raw scores as the dot product between each query and all keys (QK\u1d40), then scales them by 1/\u221ad_k where d_k is the key dimension to prevent large gradients when d_k is large. The scaled scores pass through a softmax to obtain attention weights, which are multiplied by V to produce the weighted sum for each query. Multi\u2011head attention projects Q, K, V into h separate subspaces, applies the scaled dot\u2011product attention in each subspace in parallel, and concatenates the results, allowing the model to capture information from different representation subspaces and improving learning capacity without a linear increase in computational cost.",
+      "generated_at": "2026-12-13T16:21:25.697611+00:00"
     }
   ]
 }

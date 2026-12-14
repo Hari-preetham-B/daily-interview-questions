@@ -2048,6 +2048,16 @@
       "hint": "Use a stack to store indices of unmatched '(' and a sentinel index for the start of a potential valid region; update the maximum length whenever a matching ')' is found.",
       "answer": "We can solve it in O(n) time using a stack. Initialize the stack with -1 as a sentinel. Iterate i from 0 to s.length-1: if s[i]=='(' push i; else pop the stack; if the stack becomes empty push i as the new sentinel, otherwise compute len = i - stack.peek() and update maxLen. After the loop, maxLen is the length of the longest valid parentheses substring.",
       "generated_at": "2026-12-14T05:12:05.973848+00:00"
+    },
+    {
+      "date": "2026-12-14",
+      "slot": "PM",
+      "category": "CSE Core",
+      "question": "Explain how Path MTU Discovery (PMTUD) works in IP networks, including the roles of ICMP messages and how hosts avoid fragmentation when sending packets larger than the path's MTU.",
+      "difficulty": "Medium",
+      "hint": "Think about the sender sending a packet and how an ICMP message tells it the limit of the path.",
+      "answer": "Path MTU Discovery is a technique used in IP networks to determine the largest packet size that can traverse a path from source to destination without fragmentation. The sender starts by sending a packet of a large size with the DF (Don\u2019t Fragment) flag set. If any router along the path cannot forward the packet because it exceeds the router\u2019s MTU, the router drops the packet and sends back an ICMP \"Destination Unreachable \u2013 Fragmentation Needed\" message that includes the next\u2011higher MTU it can handle. The sender receives this ICMP and reduces the packet size (or uses a smaller MTU value) and retries. This process repeats until a packet can pass all hops without fragmentation. Once the path MTU is learned, all subsequent packets are sent at or below that size, ensuring no fragmentation occurs. If an ICMP message is never received, the sender may fall back to a conservative MTU or use TCP's own fragmentation handling.",
+      "generated_at": "2026-12-14T17:47:30.505379+00:00"
     }
   ]
 }

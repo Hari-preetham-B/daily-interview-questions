@@ -24,16 +24,37 @@ We can solve it in O(n) time using a stack. Initialize the stack with -1 as a se
 
 </details>
 
+---
+
+### 🌙 Evening (2026-12-14) — CSE Core
+
+**Explain how Path MTU Discovery (PMTUD) works in IP networks, including the roles of ICMP messages and how hosts avoid fragmentation when sending packets larger than the path's MTU.**
+
+<details>
+<summary>💡 Hint</summary>
+
+Think about the sender sending a packet and how an ICMP message tells it the limit of the path.
+
+</details>
+
+<details>
+<summary>✅ Answer</summary>
+
+Path MTU Discovery is a technique used in IP networks to determine the largest packet size that can traverse a path from source to destination without fragmentation. The sender starts by sending a packet of a large size with the DF (Don’t Fragment) flag set. If any router along the path cannot forward the packet because it exceeds the router’s MTU, the router drops the packet and sends back an ICMP "Destination Unreachable – Fragmentation Needed" message that includes the next‑higher MTU it can handle. The sender receives this ICMP and reduces the packet size (or uses a smaller MTU value) and retries. This process repeats until a packet can pass all hops without fragmentation. Once the path MTU is learned, all subsequent packets are sent at or below that size, ensuring no fragmentation occurs. If an ICMP message is never received, the sender may fall back to a conservative MTU or use TCP's own fragmentation handling.
+
+</details>
+
 
 ---
 
 ## 📊 Stats
 
-- Total questions logged: **205**
-- DSA: 51 · AI/ML: 51 · CSE Core: 52 · Behavioral: 51
+- Total questions logged: **206**
+- DSA: 51 · AI/ML: 51 · CSE Core: 53 · Behavioral: 51
 
 ## 🗂️ Recent Questions
 
+- **2026-12-14 [PM]** [CSE Core](questions/2026-12-14-pm-cse-core.md): Explain how Path MTU Discovery (PMTUD) works in IP networks, including the roles of ICMP messages and how hosts avoid fragmentation when sending packets larger than the path's MTU.
 - **2026-12-14 [AM]** [DSA](questions/2026-12-14-am-dsa.md): Given a string s containing only '(' and ')', return the length of the longest substring that forms a valid (well‑balanced) set of parentheses. For example, s = ")()())" the longest valid substring is "()()" with length 4.
 - **2026-12-13 [PM]** [AIML](questions/2026-12-13-pm-aiml.md): Describe the scaled dot‑product attention mechanism used in Transformer models. Explain how queries, keys, and values interact, why the dot products are scaled, and what advantage multi‑head attention provides over a single attention head.
 - **2026-12-13 [AM]** [Behavioral](questions/2026-12-13-am-behavioral.md): Tell me about a situation where you and another teammate disagreed on the best testing strategy for a feature you were working on. How did you resolve the conflict and ensure the final approach met project requirements?
@@ -48,7 +69,6 @@ We can solve it in O(n) time using a stack. Initialize the stack with -1 as a se
 - **2026-12-08 [PM]** [DSA](questions/2026-12-08-pm-dsa.md): Given an array containing only 0s and 1s, find the length of the longest contiguous subarray that contains an equal number of 0s and 1s.
 - **2026-12-08 [AM]** [CSE Core](questions/2026-12-08-am-cse-core.md): In a database system, how do optimistic locking and pessimistic locking differ in managing concurrent transactions? Discuss scenarios where each would be preferable and the trade‑offs involved.
 - **2026-12-07 [AM]** [AIML](questions/2026-12-07-am-aiml.md): Describe knowledge distillation in deep learning. What is the purpose of the temperature parameter in the softmax function during distillation, and how does changing it influence the student model’s learning? Provide an example of how you would choose a temperature value in practice.
-- **2026-12-06 [PM]** [CSE Core](questions/2026-12-06-pm-cse-core.md): Explain how the Linux kernel’s Completely Fair Scheduler (CFS) determines the scheduling priority of a task, and how it uses the notion of virtual runtime to achieve fairness?
 
 Full history in [`data/questions.json`](data/questions.json). All past questions live in [`questions/`](questions/).
 

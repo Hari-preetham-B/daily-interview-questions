@@ -2058,6 +2058,16 @@
       "hint": "Think about the sender sending a packet and how an ICMP message tells it the limit of the path.",
       "answer": "Path MTU Discovery is a technique used in IP networks to determine the largest packet size that can traverse a path from source to destination without fragmentation. The sender starts by sending a packet of a large size with the DF (Don\u2019t Fragment) flag set. If any router along the path cannot forward the packet because it exceeds the router\u2019s MTU, the router drops the packet and sends back an ICMP \"Destination Unreachable \u2013 Fragmentation Needed\" message that includes the next\u2011higher MTU it can handle. The sender receives this ICMP and reduces the packet size (or uses a smaller MTU value) and retries. This process repeats until a packet can pass all hops without fragmentation. Once the path MTU is learned, all subsequent packets are sent at or below that size, ensuring no fragmentation occurs. If an ICMP message is never received, the sender may fall back to a conservative MTU or use TCP's own fragmentation handling.",
       "generated_at": "2026-12-14T17:47:30.505379+00:00"
+    },
+    {
+      "date": "2026-12-15",
+      "slot": "AM",
+      "category": "AIML",
+      "question": "Explain how you can use the confusion matrix of a binary classifier to compute the Matthews Correlation Coefficient (MCC). Why is MCC considered a balanced metric even when the classes are highly imbalanced, and how would you interpret its value?",
+      "difficulty": "Medium",
+      "hint": "Think of MCC as a correlation between the observed and predicted binary classifications, expressed using TP, TN, FP, and FN.",
+      "answer": "The Matthews Correlation Coefficient (MCC) is defined as \nMCC = \\frac{TP\\,TN - FP\\,FN}{\\sqrt{(TP+FP)(TP+FN)(TN+FP)(TN+FN)}}.\nIt is essentially the Pearson correlation coefficient between the actual and predicted binary labels. MCC ranges from -1 (perfect anti\u2011correlation) to +1 (perfect prediction), with 0 indicating random guessing. Because the denominator includes all four entries of the confusion matrix, MCC balances the contribution of both classes. Even when one class dominates, a high MCC can only be achieved if the minority class is also correctly classified, preventing inflated scores that arise from majority\u2011class accuracy alone. For example, MCC \u2248 0.9 indicates strong predictive ability, whereas MCC \u2248 0.1 suggests the model is barely better than random chance despite high accuracy on a skewed dataset.",
+      "generated_at": "2026-12-15T11:35:02.381928+00:00"
     }
   ]
 }

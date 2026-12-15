@@ -2068,6 +2068,16 @@
       "hint": "Think of MCC as a correlation between the observed and predicted binary classifications, expressed using TP, TN, FP, and FN.",
       "answer": "The Matthews Correlation Coefficient (MCC) is defined as \nMCC = \\frac{TP\\,TN - FP\\,FN}{\\sqrt{(TP+FP)(TP+FN)(TN+FP)(TN+FN)}}.\nIt is essentially the Pearson correlation coefficient between the actual and predicted binary labels. MCC ranges from -1 (perfect anti\u2011correlation) to +1 (perfect prediction), with 0 indicating random guessing. Because the denominator includes all four entries of the confusion matrix, MCC balances the contribution of both classes. Even when one class dominates, a high MCC can only be achieved if the minority class is also correctly classified, preventing inflated scores that arise from majority\u2011class accuracy alone. For example, MCC \u2248 0.9 indicates strong predictive ability, whereas MCC \u2248 0.1 suggests the model is barely better than random chance despite high accuracy on a skewed dataset.",
       "generated_at": "2026-12-15T11:35:02.381928+00:00"
+    },
+    {
+      "date": "2026-12-15",
+      "slot": "PM",
+      "category": "Behavioral",
+      "question": "Tell me about a time when you had to adjust your work priorities after receiving unexpected high\u2011priority feedback from a client, and how you communicated the impact to your team and stakeholders.",
+      "difficulty": "Medium",
+      "hint": "Consider the process of reassessing priorities and how you kept everyone informed of changes and trade\u2011offs.",
+      "answer": "I was working on a mobile app feature when a key client raised a critical usability issue that needed immediate attention. I first evaluated the impact on the release schedule, then drafted a revised plan that moved the feature to the next sprint while reallocating resources from a lower\u2011priority bug\u2011fixing task. I communicated this shift in a quick stand\u2011up with the development team, and sent a concise email to stakeholders explaining the rationale, expected delay, and the mitigations we would implement. The client appreciated the transparency, and the team stayed focused on the updated priorities. The feature was delivered on time with improved user satisfaction. ",
+      "generated_at": "2026-12-15T21:56:32.472413+00:00"
     }
   ]
 }

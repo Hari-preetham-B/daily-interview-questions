@@ -26,16 +26,37 @@ It is essentially the Pearson correlation coefficient between the actual and pre
 
 </details>
 
+---
+
+### 🌙 Evening (2026-12-15) — Behavioral
+
+**Tell me about a time when you had to adjust your work priorities after receiving unexpected high‑priority feedback from a client, and how you communicated the impact to your team and stakeholders.**
+
+<details>
+<summary>💡 Hint</summary>
+
+Consider the process of reassessing priorities and how you kept everyone informed of changes and trade‑offs.
+
+</details>
+
+<details>
+<summary>✅ Answer</summary>
+
+I was working on a mobile app feature when a key client raised a critical usability issue that needed immediate attention. I first evaluated the impact on the release schedule, then drafted a revised plan that moved the feature to the next sprint while reallocating resources from a lower‑priority bug‑fixing task. I communicated this shift in a quick stand‑up with the development team, and sent a concise email to stakeholders explaining the rationale, expected delay, and the mitigations we would implement. The client appreciated the transparency, and the team stayed focused on the updated priorities. The feature was delivered on time with improved user satisfaction. 
+
+</details>
+
 
 ---
 
 ## 📊 Stats
 
-- Total questions logged: **207**
-- DSA: 51 · AI/ML: 52 · CSE Core: 53 · Behavioral: 51
+- Total questions logged: **208**
+- DSA: 51 · AI/ML: 52 · CSE Core: 53 · Behavioral: 52
 
 ## 🗂️ Recent Questions
 
+- **2026-12-15 [PM]** [Behavioral](questions/2026-12-15-pm-behavioral.md): Tell me about a time when you had to adjust your work priorities after receiving unexpected high‑priority feedback from a client, and how you communicated the impact to your team and stakeholders.
 - **2026-12-15 [AM]** [AIML](questions/2026-12-15-am-aiml.md): Explain how you can use the confusion matrix of a binary classifier to compute the Matthews Correlation Coefficient (MCC). Why is MCC considered a balanced metric even when the classes are highly imbalanced, and how would you interpret its value?
 - **2026-12-14 [PM]** [CSE Core](questions/2026-12-14-pm-cse-core.md): Explain how Path MTU Discovery (PMTUD) works in IP networks, including the roles of ICMP messages and how hosts avoid fragmentation when sending packets larger than the path's MTU.
 - **2026-12-14 [AM]** [DSA](questions/2026-12-14-am-dsa.md): Given a string s containing only '(' and ')', return the length of the longest substring that forms a valid (well‑balanced) set of parentheses. For example, s = ")()())" the longest valid substring is "()()" with length 4.
@@ -50,7 +71,6 @@ It is essentially the Pearson correlation coefficient between the actual and pre
 - **2026-12-09 [PM]** [AIML](questions/2026-12-09-pm-aiml.md): Explain the concept of dropout in neural networks, how it is applied during training versus inference, and why activations are typically scaled at test time. Include its effect on overfitting and the intuition behind the scaling factor.
 - **2026-12-09 [AM]** [Behavioral](questions/2026-12-09-am-behavioral.md): Describe a situation where you noticed a teammate’s engagement level drop during a critical sprint, how you investigated the root cause, and what actions you took to re‑engage them while keeping the sprint on track.
 - **2026-12-08 [PM]** [DSA](questions/2026-12-08-pm-dsa.md): Given an array containing only 0s and 1s, find the length of the longest contiguous subarray that contains an equal number of 0s and 1s.
-- **2026-12-08 [AM]** [CSE Core](questions/2026-12-08-am-cse-core.md): In a database system, how do optimistic locking and pessimistic locking differ in managing concurrent transactions? Discuss scenarios where each would be preferable and the trade‑offs involved.
 
 Full history in [`data/questions.json`](data/questions.json). All past questions live in [`questions/`](questions/).
 

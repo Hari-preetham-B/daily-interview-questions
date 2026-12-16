@@ -2078,6 +2078,16 @@
       "hint": "Consider the process of reassessing priorities and how you kept everyone informed of changes and trade\u2011offs.",
       "answer": "I was working on a mobile app feature when a key client raised a critical usability issue that needed immediate attention. I first evaluated the impact on the release schedule, then drafted a revised plan that moved the feature to the next sprint while reallocating resources from a lower\u2011priority bug\u2011fixing task. I communicated this shift in a quick stand\u2011up with the development team, and sent a concise email to stakeholders explaining the rationale, expected delay, and the mitigations we would implement. The client appreciated the transparency, and the team stayed focused on the updated priorities. The feature was delivered on time with improved user satisfaction. ",
       "generated_at": "2026-12-15T21:56:32.472413+00:00"
+    },
+    {
+      "date": "2026-12-16",
+      "slot": "AM",
+      "category": "CSE Core",
+      "question": "In object-oriented design, what are the key differences between inheritance and composition, and when would you choose composition over inheritance to model a relationship? Provide a concrete example to illustrate your choice.",
+      "difficulty": "Medium",
+      "hint": "Consider how changes in the base type propagate to subclasses versus how a component can be swapped out without affecting the containing class.",
+      "answer": "Inheritance establishes an \"is-a\" relationship: the subclass automatically inherits the interface and implementation of its superclass, which is convenient for polymorphism but couples the subclass tightly to the superclass. Composition establishes a \"has-a\" relationship: the containing class holds a reference to a component object and delegates operations to it, allowing the component to be swapped or modified independently of the container. You choose composition when you need to vary behavior at runtime, when the relationship is not a true subtype relationship, or when you want to avoid the fragile base class problem. For example, a Car class can be composed of an Engine object; swapping a PetrolEngine for an ElectricEngine changes the car\u2019s behavior without requiring inheritance hierarchies for each engine type, keeping Car implementation independent of engine specifics.",
+      "generated_at": "2026-12-16T07:05:08.206703+00:00"
     }
   ]
 }

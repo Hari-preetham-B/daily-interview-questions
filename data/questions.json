@@ -2088,6 +2088,16 @@
       "hint": "Consider how changes in the base type propagate to subclasses versus how a component can be swapped out without affecting the containing class.",
       "answer": "Inheritance establishes an \"is-a\" relationship: the subclass automatically inherits the interface and implementation of its superclass, which is convenient for polymorphism but couples the subclass tightly to the superclass. Composition establishes a \"has-a\" relationship: the containing class holds a reference to a component object and delegates operations to it, allowing the component to be swapped or modified independently of the container. You choose composition when you need to vary behavior at runtime, when the relationship is not a true subtype relationship, or when you want to avoid the fragile base class problem. For example, a Car class can be composed of an Engine object; swapping a PetrolEngine for an ElectricEngine changes the car\u2019s behavior without requiring inheritance hierarchies for each engine type, keeping Car implementation independent of engine specifics.",
       "generated_at": "2026-12-16T07:05:08.206703+00:00"
+    },
+    {
+      "date": "2026-12-16",
+      "slot": "PM",
+      "category": "DSA",
+      "question": "In a binary tree where each node contains an integer value, find the maximum possible sum of any path. A path is defined as a sequence of nodes where each pair of consecutive nodes is connected by an edge, and the path may start and end at any nodes in the tree. The path must contain at least one node and cannot visit a node more than once. Return the maximum path sum.",
+      "difficulty": "Medium",
+      "hint": "Consider the contribution of a node to the best path that passes through it and how it combines left and right sub\u2011trees. Think about recursion and what value you need to return from each node to its parent.",
+      "answer": "The optimal solution uses a post\u2011order traversal. For each node, compute two values:\n1. maxPathThroughNode \u2013 the maximum sum of a path that starts at this node and extends down to either left or right child (but not both).\n2. maxGlobal \u2013 the maximum sum found anywhere in the subtree, which could be the node itself, maxPathThroughNode, or a path that goes from left child, through the node, to right child.\nRecursively compute these for left and right, then:\n    leftBest = max(0, left.maxPathThroughNode)\n    rightBest = max(0, right.maxPathThroughNode)\n    maxPathThroughNode = node.val + max(leftBest, rightBest)\n    maxGlobal = max(left.maxGlobal, right.maxGlobal, node.val + leftBest + rightBest)\nReturn maxPathThroughNode to parent, and keep a global variable for maxGlobal. The answer is the global maximum. This runs in O(n) time and O(h) space for recursion depth.",
+      "generated_at": "2026-12-16T13:38:05.065673+00:00"
     }
   ]
 }

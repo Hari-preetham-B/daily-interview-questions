@@ -24,16 +24,45 @@ Inheritance establishes an "is-a" relationship: the subclass automatically inher
 
 </details>
 
+---
+
+### 🌙 Evening (2026-12-16) — DSA
+
+**In a binary tree where each node contains an integer value, find the maximum possible sum of any path. A path is defined as a sequence of nodes where each pair of consecutive nodes is connected by an edge, and the path may start and end at any nodes in the tree. The path must contain at least one node and cannot visit a node more than once. Return the maximum path sum.**
+
+<details>
+<summary>💡 Hint</summary>
+
+Consider the contribution of a node to the best path that passes through it and how it combines left and right sub‑trees. Think about recursion and what value you need to return from each node to its parent.
+
+</details>
+
+<details>
+<summary>✅ Answer</summary>
+
+The optimal solution uses a post‑order traversal. For each node, compute two values:
+1. maxPathThroughNode – the maximum sum of a path that starts at this node and extends down to either left or right child (but not both).
+2. maxGlobal – the maximum sum found anywhere in the subtree, which could be the node itself, maxPathThroughNode, or a path that goes from left child, through the node, to right child.
+Recursively compute these for left and right, then:
+    leftBest = max(0, left.maxPathThroughNode)
+    rightBest = max(0, right.maxPathThroughNode)
+    maxPathThroughNode = node.val + max(leftBest, rightBest)
+    maxGlobal = max(left.maxGlobal, right.maxGlobal, node.val + leftBest + rightBest)
+Return maxPathThroughNode to parent, and keep a global variable for maxGlobal. The answer is the global maximum. This runs in O(n) time and O(h) space for recursion depth.
+
+</details>
+
 
 ---
 
 ## 📊 Stats
 
-- Total questions logged: **209**
-- DSA: 51 · AI/ML: 52 · CSE Core: 54 · Behavioral: 52
+- Total questions logged: **210**
+- DSA: 52 · AI/ML: 52 · CSE Core: 54 · Behavioral: 52
 
 ## 🗂️ Recent Questions
 
+- **2026-12-16 [PM]** [DSA](questions/2026-12-16-pm-dsa.md): In a binary tree where each node contains an integer value, find the maximum possible sum of any path. A path is defined as a sequence of nodes where each pair of consecutive nodes is connected by an edge, and the path may start and end at any nodes in the tree. The path must contain at least one node and cannot visit a node more than once. Return the maximum path sum.
 - **2026-12-16 [AM]** [CSE Core](questions/2026-12-16-am-cse-core.md): In object-oriented design, what are the key differences between inheritance and composition, and when would you choose composition over inheritance to model a relationship? Provide a concrete example to illustrate your choice.
 - **2026-12-15 [PM]** [Behavioral](questions/2026-12-15-pm-behavioral.md): Tell me about a time when you had to adjust your work priorities after receiving unexpected high‑priority feedback from a client, and how you communicated the impact to your team and stakeholders.
 - **2026-12-15 [AM]** [AIML](questions/2026-12-15-am-aiml.md): Explain how you can use the confusion matrix of a binary classifier to compute the Matthews Correlation Coefficient (MCC). Why is MCC considered a balanced metric even when the classes are highly imbalanced, and how would you interpret its value?
@@ -48,7 +77,6 @@ Inheritance establishes an "is-a" relationship: the subclass automatically inher
 - **2026-12-10 [PM]** [CSE Core](questions/2026-12-10-pm-cse-core.md): Explain the concept of the 'write-back' and 'write-through' cache policies in the context of a two-level cache hierarchy. Discuss the trade‑offs in terms of consistency, performance, and complexity.
 - **2026-12-10 [AM]** [DSA](questions/2026-12-10-am-dsa.md): You are given the root of a binary tree and an integer k. Count the number of unordered pairs of distinct nodes (u,v) such that the unique path between u and v contains exactly k edges. For example, in a tree with edges 1-2, 1-3 and k=1, the pairs are (1,2) and (1,3).
 - **2026-12-09 [PM]** [AIML](questions/2026-12-09-pm-aiml.md): Explain the concept of dropout in neural networks, how it is applied during training versus inference, and why activations are typically scaled at test time. Include its effect on overfitting and the intuition behind the scaling factor.
-- **2026-12-09 [AM]** [Behavioral](questions/2026-12-09-am-behavioral.md): Describe a situation where you noticed a teammate’s engagement level drop during a critical sprint, how you investigated the root cause, and what actions you took to re‑engage them while keeping the sprint on track.
 
 Full history in [`data/questions.json`](data/questions.json). All past questions live in [`questions/`](questions/).
 

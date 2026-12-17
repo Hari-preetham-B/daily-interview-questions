@@ -2098,6 +2098,16 @@
       "hint": "Consider the contribution of a node to the best path that passes through it and how it combines left and right sub\u2011trees. Think about recursion and what value you need to return from each node to its parent.",
       "answer": "The optimal solution uses a post\u2011order traversal. For each node, compute two values:\n1. maxPathThroughNode \u2013 the maximum sum of a path that starts at this node and extends down to either left or right child (but not both).\n2. maxGlobal \u2013 the maximum sum found anywhere in the subtree, which could be the node itself, maxPathThroughNode, or a path that goes from left child, through the node, to right child.\nRecursively compute these for left and right, then:\n    leftBest = max(0, left.maxPathThroughNode)\n    rightBest = max(0, right.maxPathThroughNode)\n    maxPathThroughNode = node.val + max(leftBest, rightBest)\n    maxGlobal = max(left.maxGlobal, right.maxGlobal, node.val + leftBest + rightBest)\nReturn maxPathThroughNode to parent, and keep a global variable for maxGlobal. The answer is the global maximum. This runs in O(n) time and O(h) space for recursion depth.",
       "generated_at": "2026-12-16T13:38:05.065673+00:00"
+    },
+    {
+      "date": "2026-12-17",
+      "slot": "AM",
+      "category": "Behavioral",
+      "question": "Describe a situation where you had to set a realistic goal for a project with ambiguous requirements, and how you communicated the uncertainty to stakeholders while maintaining momentum.",
+      "difficulty": "Medium",
+      "hint": "Think about how you clarified expectations and kept the team moving forward despite lack of clarity.",
+      "answer": "When a new client brief came in, the requirements were high\u2011level and lacked specific metrics. I organized a workshop with the stakeholders to surface key business objectives and used a structured questioning approach to extract constraints and success criteria. I then drafted a phased roadmap with clear deliverables for each milestone, explicitly marking assumptions and risk areas. Throughout the sprint, I held short stand\u2011ups to capture any evolving insights and updated the stakeholders via concise progress reports, ensuring transparency. This iterative communication kept the team focused, allowed adjustments on the fly, and ultimately delivered a product that met the core objectives while remaining adaptable to change.",
+      "generated_at": "2026-12-17T08:41:03.845527+00:00"
     }
   ]
 }

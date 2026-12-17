@@ -2108,6 +2108,16 @@
       "hint": "Think about how you clarified expectations and kept the team moving forward despite lack of clarity.",
       "answer": "When a new client brief came in, the requirements were high\u2011level and lacked specific metrics. I organized a workshop with the stakeholders to surface key business objectives and used a structured questioning approach to extract constraints and success criteria. I then drafted a phased roadmap with clear deliverables for each milestone, explicitly marking assumptions and risk areas. Throughout the sprint, I held short stand\u2011ups to capture any evolving insights and updated the stakeholders via concise progress reports, ensuring transparency. This iterative communication kept the team focused, allowed adjustments on the fly, and ultimately delivered a product that met the core objectives while remaining adaptable to change.",
       "generated_at": "2026-12-17T08:41:03.845527+00:00"
+    },
+    {
+      "date": "2026-12-17",
+      "slot": "PM",
+      "category": "AIML",
+      "question": "How would you compute the Expected Calibration Error (ECE) for a probabilistic classifier, and how can ECE be used to detect overconfidence in the model\u2019s predictions?",
+      "difficulty": "Medium",
+      "hint": "Think about grouping predictions into bins based on their predicted probability and then comparing the average confidence with the actual accuracy in each bin.",
+      "answer": "ECE is calculated by partitioning the predicted probabilities into a set of bins (e.g., 0\u20130.1, 0.1\u20130.2, \u2026). For each bin, compute the average predicted confidence and the empirical accuracy (fraction of correct predictions). The absolute difference between these two values is weighted by the proportion of samples in the bin, and the ECE is the sum of all weighted differences. A high ECE indicates that the model\u2019s predicted probabilities do not align with observed frequencies, revealing overconfidence or underconfidence. By monitoring ECE, you can identify when a model is poorly calibrated and decide to apply calibration techniques such as temperature scaling or Platt scaling.",
+      "generated_at": "2026-12-17T19:10:46.449017+00:00"
     }
   ]
 }

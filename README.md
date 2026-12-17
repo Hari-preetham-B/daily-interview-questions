@@ -24,16 +24,37 @@ When a new client brief came in, the requirements were high‑level and lacked s
 
 </details>
 
+---
+
+### 🌙 Evening (2026-12-17) — AIML
+
+**How would you compute the Expected Calibration Error (ECE) for a probabilistic classifier, and how can ECE be used to detect overconfidence in the model’s predictions?**
+
+<details>
+<summary>💡 Hint</summary>
+
+Think about grouping predictions into bins based on their predicted probability and then comparing the average confidence with the actual accuracy in each bin.
+
+</details>
+
+<details>
+<summary>✅ Answer</summary>
+
+ECE is calculated by partitioning the predicted probabilities into a set of bins (e.g., 0–0.1, 0.1–0.2, …). For each bin, compute the average predicted confidence and the empirical accuracy (fraction of correct predictions). The absolute difference between these two values is weighted by the proportion of samples in the bin, and the ECE is the sum of all weighted differences. A high ECE indicates that the model’s predicted probabilities do not align with observed frequencies, revealing overconfidence or underconfidence. By monitoring ECE, you can identify when a model is poorly calibrated and decide to apply calibration techniques such as temperature scaling or Platt scaling.
+
+</details>
+
 
 ---
 
 ## 📊 Stats
 
-- Total questions logged: **211**
-- DSA: 52 · AI/ML: 52 · CSE Core: 54 · Behavioral: 53
+- Total questions logged: **212**
+- DSA: 52 · AI/ML: 53 · CSE Core: 54 · Behavioral: 53
 
 ## 🗂️ Recent Questions
 
+- **2026-12-17 [PM]** [AIML](questions/2026-12-17-pm-aiml.md): How would you compute the Expected Calibration Error (ECE) for a probabilistic classifier, and how can ECE be used to detect overconfidence in the model’s predictions?
 - **2026-12-17 [AM]** [Behavioral](questions/2026-12-17-am-behavioral.md): Describe a situation where you had to set a realistic goal for a project with ambiguous requirements, and how you communicated the uncertainty to stakeholders while maintaining momentum.
 - **2026-12-16 [PM]** [DSA](questions/2026-12-16-pm-dsa.md): In a binary tree where each node contains an integer value, find the maximum possible sum of any path. A path is defined as a sequence of nodes where each pair of consecutive nodes is connected by an edge, and the path may start and end at any nodes in the tree. The path must contain at least one node and cannot visit a node more than once. Return the maximum path sum.
 - **2026-12-16 [AM]** [CSE Core](questions/2026-12-16-am-cse-core.md): In object-oriented design, what are the key differences between inheritance and composition, and when would you choose composition over inheritance to model a relationship? Provide a concrete example to illustrate your choice.
@@ -48,7 +69,6 @@ When a new client brief came in, the requirements were high‑level and lacked s
 - **2026-12-11 [PM]** [Behavioral](questions/2026-12-11-pm-behavioral.md): Describe a situation where you had to transition a project from a monolithic codebase to a microservices architecture while under a tight deadline, and how you managed the risks and communicated with the team.
 - **2026-12-11 [AM]** [AIML](questions/2026-12-11-am-aiml.md): Explain how the Receiver Operating Characteristic (ROC) curve is constructed for a binary classifier and why the Area Under the Curve (AUC) is a useful performance metric, especially in imbalanced datasets. Include a brief description of how you would compute the ROC points from model scores.
 - **2026-12-10 [PM]** [CSE Core](questions/2026-12-10-pm-cse-core.md): Explain the concept of the 'write-back' and 'write-through' cache policies in the context of a two-level cache hierarchy. Discuss the trade‑offs in terms of consistency, performance, and complexity.
-- **2026-12-10 [AM]** [DSA](questions/2026-12-10-am-dsa.md): You are given the root of a binary tree and an integer k. Count the number of unordered pairs of distinct nodes (u,v) such that the unique path between u and v contains exactly k edges. For example, in a tree with edges 1-2, 1-3 and k=1, the pairs are (1,2) and (1,3).
 
 Full history in [`data/questions.json`](data/questions.json). All past questions live in [`questions/`](questions/).
 

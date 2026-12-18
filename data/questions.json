@@ -2118,6 +2118,16 @@
       "hint": "Think about grouping predictions into bins based on their predicted probability and then comparing the average confidence with the actual accuracy in each bin.",
       "answer": "ECE is calculated by partitioning the predicted probabilities into a set of bins (e.g., 0\u20130.1, 0.1\u20130.2, \u2026). For each bin, compute the average predicted confidence and the empirical accuracy (fraction of correct predictions). The absolute difference between these two values is weighted by the proportion of samples in the bin, and the ECE is the sum of all weighted differences. A high ECE indicates that the model\u2019s predicted probabilities do not align with observed frequencies, revealing overconfidence or underconfidence. By monitoring ECE, you can identify when a model is poorly calibrated and decide to apply calibration techniques such as temperature scaling or Platt scaling.",
       "generated_at": "2026-12-17T19:10:46.449017+00:00"
+    },
+    {
+      "date": "2026-12-18",
+      "slot": "AM",
+      "category": "DSA",
+      "question": "Given a singly linked list where each node contains an integer value and a reference to the next node, determine whether the list contains a cycle. If a cycle exists, return the node at which the cycle begins; otherwise, return null.",
+      "difficulty": "Medium",
+      "hint": "Consider using two pointers that move through the list at different speeds to detect a loop.",
+      "answer": "Use Floyd\u2019s Tortoise and Hare algorithm: initialize two pointers, slow and fast, both at the head. Move slow by one step and fast by two steps until they meet or fast reaches null. If they meet, reset one pointer to the head and move both one step at a time; the point at which they meet again is the entry of the cycle. If fast reaches null, the list has no cycle and return null.",
+      "generated_at": "2026-12-18T08:35:22.382646+00:00"
     }
   ]
 }

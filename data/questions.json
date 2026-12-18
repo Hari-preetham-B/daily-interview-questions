@@ -2128,6 +2128,16 @@
       "hint": "Consider using two pointers that move through the list at different speeds to detect a loop.",
       "answer": "Use Floyd\u2019s Tortoise and Hare algorithm: initialize two pointers, slow and fast, both at the head. Move slow by one step and fast by two steps until they meet or fast reaches null. If they meet, reset one pointer to the head and move both one step at a time; the point at which they meet again is the entry of the cycle. If fast reaches null, the list has no cycle and return null.",
       "generated_at": "2026-12-18T08:35:22.382646+00:00"
+    },
+    {
+      "date": "2026-12-18",
+      "slot": "PM",
+      "category": "CSE Core",
+      "question": "Explain how the Clock (Second\u2011Chance) page replacement algorithm works and why it generally performs better than a pure FIFO approach.",
+      "difficulty": "Medium",
+      "hint": "Consider a circular buffer of frames with a reference bit that can give a page a 'second chance' before eviction.",
+      "answer": "The Clock algorithm arranges physical frames in a circular list, maintaining a pointer (the clock hand) and a reference bit for each frame. When a page fault occurs, the algorithm checks the frame pointed to: if its reference bit is 0, that page is evicted; if the bit is 1, the algorithm clears the bit and advances the pointer, giving the page a second chance. This process repeats until a frame with a cleared reference bit is found. By considering recent usage via the reference bit, Clock approximates LRU behavior while using only a single bit per frame, leading to fewer unnecessary evictions than FIFO, which discards pages solely based on arrival order regardless of recent accesses.",
+      "generated_at": "2026-12-18T19:08:35.770459+00:00"
     }
   ]
 }

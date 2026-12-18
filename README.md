@@ -24,16 +24,37 @@ Use Floyd’s Tortoise and Hare algorithm: initialize two pointers, slow and fas
 
 </details>
 
+---
+
+### 🌙 Evening (2026-12-18) — CSE Core
+
+**Explain how the Clock (Second‑Chance) page replacement algorithm works and why it generally performs better than a pure FIFO approach.**
+
+<details>
+<summary>💡 Hint</summary>
+
+Consider a circular buffer of frames with a reference bit that can give a page a 'second chance' before eviction.
+
+</details>
+
+<details>
+<summary>✅ Answer</summary>
+
+The Clock algorithm arranges physical frames in a circular list, maintaining a pointer (the clock hand) and a reference bit for each frame. When a page fault occurs, the algorithm checks the frame pointed to: if its reference bit is 0, that page is evicted; if the bit is 1, the algorithm clears the bit and advances the pointer, giving the page a second chance. This process repeats until a frame with a cleared reference bit is found. By considering recent usage via the reference bit, Clock approximates LRU behavior while using only a single bit per frame, leading to fewer unnecessary evictions than FIFO, which discards pages solely based on arrival order regardless of recent accesses.
+
+</details>
+
 
 ---
 
 ## 📊 Stats
 
-- Total questions logged: **213**
-- DSA: 53 · AI/ML: 53 · CSE Core: 54 · Behavioral: 53
+- Total questions logged: **214**
+- DSA: 53 · AI/ML: 53 · CSE Core: 55 · Behavioral: 53
 
 ## 🗂️ Recent Questions
 
+- **2026-12-18 [PM]** [CSE Core](questions/2026-12-18-pm-cse-core.md): Explain how the Clock (Second‑Chance) page replacement algorithm works and why it generally performs better than a pure FIFO approach.
 - **2026-12-18 [AM]** [DSA](questions/2026-12-18-am-dsa.md): Given a singly linked list where each node contains an integer value and a reference to the next node, determine whether the list contains a cycle. If a cycle exists, return the node at which the cycle begins; otherwise, return null.
 - **2026-12-17 [PM]** [AIML](questions/2026-12-17-pm-aiml.md): How would you compute the Expected Calibration Error (ECE) for a probabilistic classifier, and how can ECE be used to detect overconfidence in the model’s predictions?
 - **2026-12-17 [AM]** [Behavioral](questions/2026-12-17-am-behavioral.md): Describe a situation where you had to set a realistic goal for a project with ambiguous requirements, and how you communicated the uncertainty to stakeholders while maintaining momentum.
@@ -48,7 +69,6 @@ Use Floyd’s Tortoise and Hare algorithm: initialize two pointers, slow and fas
 - **2026-12-12 [PM]** [DSA](questions/2026-12-12-pm-dsa.md): You are given an integer array nums that was originally sorted in ascending order and then rotated at an unknown pivot. Write a function that returns the index of a given target value, or -1 if the target is not present. The algorithm must run in O(log n) time.
 - **2026-12-12 [AM]** [CSE Core](questions/2026-12-12-am-cse-core.md): Explain the concept of multilevel queue scheduling and how it differs from multilevel feedback queue scheduling in operating systems.
 - **2026-12-11 [PM]** [Behavioral](questions/2026-12-11-pm-behavioral.md): Describe a situation where you had to transition a project from a monolithic codebase to a microservices architecture while under a tight deadline, and how you managed the risks and communicated with the team.
-- **2026-12-11 [AM]** [AIML](questions/2026-12-11-am-aiml.md): Explain how the Receiver Operating Characteristic (ROC) curve is constructed for a binary classifier and why the Area Under the Curve (AUC) is a useful performance metric, especially in imbalanced datasets. Include a brief description of how you would compute the ROC points from model scores.
 
 Full history in [`data/questions.json`](data/questions.json). All past questions live in [`questions/`](questions/).
 

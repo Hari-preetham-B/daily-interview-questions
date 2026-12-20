@@ -2158,6 +2158,16 @@
       "hint": "Think about the order in which changes are recorded and applied to disk, and how the log can be used to replay or roll back changes.",
       "answer": "Write\u2011Ahead Logging requires that every change made by a transaction is first written to a log file before the database pages are updated on disk. The log is a sequential, append\u2011only file that records the transaction ID, operation type, affected page identifiers, and the new data. During a commit, the transaction\u2019s log record is flushed to stable storage and a commit marker is written; only then is the transaction considered durable. If the system crashes, the recovery process scans the log, replays all committed but unapplied changes (forward recovery), and undoes any incomplete transactions by applying compensating records (reverse recovery). This guarantees atomicity (all or nothing) and durability (committed changes survive crashes) without needing to lock pages until the very end of the transaction. The log is separate from the database because it is optimized for sequential writes and can be flushed independently of the potentially random\u2011access database pages, reducing I/O overhead during normal operation.",
       "generated_at": "2026-12-20T08:31:17.163390+00:00"
+    },
+    {
+      "date": "2026-12-20",
+      "slot": "PM",
+      "category": "DSA",
+      "question": "Given a 2D grid of characters where each cell is either '1' (land) or '0' (water), count the number of distinct islands. An island is a group of adjacent '1's connected horizontally or vertically. The grid dimensions are m\u202f\u00d7\u202fn. Aim for O(m\u00b7n) time and O(1) additional space (you may modify the input grid).",
+      "difficulty": "Medium",
+      "hint": "Traverse the grid; when you encounter a '1', launch a DFS/BFS to flood\u2011fill all connected lands, marking them as visited (e.g., change them to '0'), then increment the island count.",
+      "answer": "We scan each cell; when a '1' is found we increment a counter and start a DFS that recursively visits its four neighbours. Each visited land cell is turned into '0' to avoid revisiting. The DFS runs in O(size of island) time, so total time is O(m\u00b7n). Space is O(1) if we modify the grid, otherwise recursion depth may be O(m\u00b7n) in the worst case.\n\npython\ndef numIslands(grid):\n    if not grid:\n        return 0\n    rows, cols = len(grid), len(grid[0])\n    def dfs(r, c):\n        if r < 0 or r >= rows or c < 0 or c >= cols or grid[r][c] != '1':\n            return\n        grid[r][c] = '0'  # mark visited\n        dfs(r+1, c); dfs(r-1, c); dfs(r, c+1); dfs(r, c-1)\n    count = 0\n    for i in range(rows):\n        for j in range(cols):\n            if grid[i][j] == '1':\n                count += 1\n                dfs(i, j)\n    return count\n",
+      "generated_at": "2026-12-20T18:41:29.512383+00:00"
     }
   ]
 }

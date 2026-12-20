@@ -24,16 +24,56 @@ Write‑Ahead Logging requires that every change made by a transaction is first 
 
 </details>
 
+---
+
+### 🌙 Evening (2026-12-20) — DSA
+
+**Given a 2D grid of characters where each cell is either '1' (land) or '0' (water), count the number of distinct islands. An island is a group of adjacent '1's connected horizontally or vertically. The grid dimensions are m × n. Aim for O(m·n) time and O(1) additional space (you may modify the input grid).**
+
+<details>
+<summary>💡 Hint</summary>
+
+Traverse the grid; when you encounter a '1', launch a DFS/BFS to flood‑fill all connected lands, marking them as visited (e.g., change them to '0'), then increment the island count.
+
+</details>
+
+<details>
+<summary>✅ Answer</summary>
+
+We scan each cell; when a '1' is found we increment a counter and start a DFS that recursively visits its four neighbours. Each visited land cell is turned into '0' to avoid revisiting. The DFS runs in O(size of island) time, so total time is O(m·n). Space is O(1) if we modify the grid, otherwise recursion depth may be O(m·n) in the worst case.
+
+python
+def numIslands(grid):
+    if not grid:
+        return 0
+    rows, cols = len(grid), len(grid[0])
+    def dfs(r, c):
+        if r < 0 or r >= rows or c < 0 or c >= cols or grid[r][c] != '1':
+            return
+        grid[r][c] = '0'  # mark visited
+        dfs(r+1, c); dfs(r-1, c); dfs(r, c+1); dfs(r, c-1)
+    count = 0
+    for i in range(rows):
+        for j in range(cols):
+            if grid[i][j] == '1':
+                count += 1
+                dfs(i, j)
+    return count
+
+
+</details>
+
 
 ---
 
 ## 📊 Stats
 
-- Total questions logged: **216**
-- DSA: 53 · AI/ML: 53 · CSE Core: 56 · Behavioral: 54
+- Total questions logged: **217**
+- DSA: 54 · AI/ML: 53 · CSE Core: 56 · Behavioral: 54
 
 ## 🗂️ Recent Questions
 
+- **2026-12-20 [PM]** [DSA](questions/2026-12-20-pm-dsa.md): Given a 2D grid of characters where each cell is either '1' (land) or '0' (water), count the number of distinct islands. An island is a group of adjacent '1's connected horizontally or vertically. The grid dimensions are m × n. Aim for O(m·n) time and O(1) additional space (you may modify the input grid).
 - **2026-12-20 [AM]** [CSE Core](questions/2026-12-20-am-cse-core.md): Describe the Write‑Ahead Logging (WAL) protocol used in relational database systems to ensure durability and atomicity. How does the log differ from the database, and what steps are involved during a transaction commit and recovery?
 - **2026-12-19 [PM]** [Behavioral](questions/2026-12-19-pm-behavioral.md): Describe a situation where you had to balance your personal learning objectives (e.g., mastering a new technology) with the immediate deliverables required by your project. How did you prioritize, and what was the result?
 - **2026-12-18 [PM]** [CSE Core](questions/2026-12-18-pm-cse-core.md): Explain how the Clock (Second‑Chance) page replacement algorithm works and why it generally performs better than a pure FIFO approach.
@@ -48,7 +88,6 @@ Write‑Ahead Logging requires that every change made by a transaction is first 
 - **2026-12-14 [AM]** [DSA](questions/2026-12-14-am-dsa.md): Given a string s containing only '(' and ')', return the length of the longest substring that forms a valid (well‑balanced) set of parentheses. For example, s = ")()())" the longest valid substring is "()()" with length 4.
 - **2026-12-13 [PM]** [AIML](questions/2026-12-13-pm-aiml.md): Describe the scaled dot‑product attention mechanism used in Transformer models. Explain how queries, keys, and values interact, why the dot products are scaled, and what advantage multi‑head attention provides over a single attention head.
 - **2026-12-13 [AM]** [Behavioral](questions/2026-12-13-am-behavioral.md): Tell me about a situation where you and another teammate disagreed on the best testing strategy for a feature you were working on. How did you resolve the conflict and ensure the final approach met project requirements?
-- **2026-12-12 [PM]** [DSA](questions/2026-12-12-pm-dsa.md): You are given an integer array nums that was originally sorted in ascending order and then rotated at an unknown pivot. Write a function that returns the index of a given target value, or -1 if the target is not present. The algorithm must run in O(log n) time.
 
 Full history in [`data/questions.json`](data/questions.json). All past questions live in [`questions/`](questions/).
 

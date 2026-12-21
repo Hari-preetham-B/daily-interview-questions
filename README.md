@@ -24,16 +24,37 @@ During a mid‑night outage of our user‑facing API, I immediately called a sta
 
 </details>
 
+---
+
+### 🌙 Evening (2026-12-21) — AIML
+
+**In Transformer models, how is positional information incorporated into the input embeddings to allow the network to capture token order, and what are two common strategies for positional encoding? Discuss the pros and cons of each approach.**
+
+<details>
+<summary>💡 Hint</summary>
+
+Think about how the model can distinguish between "the cat sat" and "sat the cat" if it only sees token embeddings.
+
+</details>
+
+<details>
+<summary>✅ Answer</summary>
+
+Transformers are permutation‑invariant, so token order must be injected into the input representations. One common strategy is *absolute* positional encoding, where a fixed vector (often sinusoidal or learned) is added to each token embedding based on its index. This allows the model to learn relative positions implicitly and works well with standard attention, but the model must learn to interpret the encoding and can struggle with very long sequences or unseen positions. A second strategy is *relative* positional encoding, where the attention mechanism directly incorporates the distance between query and key positions (e.g., via added bias terms or learned relative position embeddings). Relative encoding gives the model explicit knowledge of token distances, improving generalization to longer contexts and better handling of shifting patterns, but it requires modifying the attention computation and can increase implementation complexity.
+
+</details>
+
 
 ---
 
 ## 📊 Stats
 
-- Total questions logged: **218**
-- DSA: 54 · AI/ML: 53 · CSE Core: 56 · Behavioral: 55
+- Total questions logged: **219**
+- DSA: 54 · AI/ML: 54 · CSE Core: 56 · Behavioral: 55
 
 ## 🗂️ Recent Questions
 
+- **2026-12-21 [PM]** [AIML](questions/2026-12-21-pm-aiml.md): In Transformer models, how is positional information incorporated into the input embeddings to allow the network to capture token order, and what are two common strategies for positional encoding? Discuss the pros and cons of each approach.
 - **2026-12-21 [AM]** [Behavioral](questions/2026-12-21-am-behavioral.md): Can you describe a time when you had to lead your team through an unexpected outage in a production system, outlining how you coordinated the incident response, communicated with stakeholders, and implemented lessons learned to prevent recurrence?
 - **2026-12-20 [PM]** [DSA](questions/2026-12-20-pm-dsa.md): Given a 2D grid of characters where each cell is either '1' (land) or '0' (water), count the number of distinct islands. An island is a group of adjacent '1's connected horizontally or vertically. The grid dimensions are m × n. Aim for O(m·n) time and O(1) additional space (you may modify the input grid).
 - **2026-12-20 [AM]** [CSE Core](questions/2026-12-20-am-cse-core.md): Describe the Write‑Ahead Logging (WAL) protocol used in relational database systems to ensure durability and atomicity. How does the log differ from the database, and what steps are involved during a transaction commit and recovery?
@@ -48,7 +69,6 @@ During a mid‑night outage of our user‑facing API, I immediately called a sta
 - **2026-12-15 [AM]** [AIML](questions/2026-12-15-am-aiml.md): Explain how you can use the confusion matrix of a binary classifier to compute the Matthews Correlation Coefficient (MCC). Why is MCC considered a balanced metric even when the classes are highly imbalanced, and how would you interpret its value?
 - **2026-12-14 [PM]** [CSE Core](questions/2026-12-14-pm-cse-core.md): Explain how Path MTU Discovery (PMTUD) works in IP networks, including the roles of ICMP messages and how hosts avoid fragmentation when sending packets larger than the path's MTU.
 - **2026-12-14 [AM]** [DSA](questions/2026-12-14-am-dsa.md): Given a string s containing only '(' and ')', return the length of the longest substring that forms a valid (well‑balanced) set of parentheses. For example, s = ")()())" the longest valid substring is "()()" with length 4.
-- **2026-12-13 [PM]** [AIML](questions/2026-12-13-pm-aiml.md): Describe the scaled dot‑product attention mechanism used in Transformer models. Explain how queries, keys, and values interact, why the dot products are scaled, and what advantage multi‑head attention provides over a single attention head.
 
 Full history in [`data/questions.json`](data/questions.json). All past questions live in [`questions/`](questions/).
 

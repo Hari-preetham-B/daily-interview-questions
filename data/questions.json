@@ -2198,6 +2198,16 @@
       "hint": "Use Kosaraju\u2019s or Tarjan\u2019s algorithm to find all SCCs. Track the size of each component and keep the maximum.",
       "answer": "A straightforward way is to implement Kosaraju\u2019s algorithm:\n1. Perform a DFS on the original graph, pushing vertices onto a stack in order of completion.\n2. Build the transpose of the graph (reverse all edges).\n3. Pop vertices from the stack; for each unvisited vertex perform DFS on the transposed graph to collect all vertices reachable from it. These vertices form one SCC.\n4. While traversing an SCC, count its vertices and update a variable holding the maximum size seen.\nThe algorithm runs in O(V+E) time and uses O(V+E) space for the adjacency lists, the stack, and visited arrays. This gives the desired size of the largest SCC.",
       "generated_at": "2026-12-22T09:18:37.357449+00:00"
+    },
+    {
+      "date": "2026-12-22",
+      "slot": "PM",
+      "category": "CSE Core",
+      "question": "What is the difference between logical and physical replication in relational databases, and in which scenarios would each be preferred?",
+      "difficulty": "Medium",
+      "hint": "Consider how data changes are propagated and whether the replication can be schema\u2011agnostic or requires the same physical storage layout.",
+      "answer": "Logical replication copies data at the level of rows or tables, transmitting changes as SQL statements or logical logs. It allows replication between heterogeneous database versions and enables selective table or row replication. Physical replication, on the other hand, copies the entire database file system or data files, requiring identical storage engines and configurations. It is faster for large volumes of data and provides point\u2011in\u2011time consistency, but is less flexible. Logical replication is preferred for cross\u2011platform or version upgrades, or when only a subset of tables needs to be replicated, while physical replication is used for disaster recovery, load balancing, or when identical replicas are required.",
+      "generated_at": "2026-12-22T20:28:54.313530+00:00"
     }
   ]
 }

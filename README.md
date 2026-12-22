@@ -29,16 +29,37 @@ The algorithm runs in O(V+E) time and uses O(V+E) space for the adjacency lists,
 
 </details>
 
+---
+
+### 🌙 Evening (2026-12-22) — CSE Core
+
+**What is the difference between logical and physical replication in relational databases, and in which scenarios would each be preferred?**
+
+<details>
+<summary>💡 Hint</summary>
+
+Consider how data changes are propagated and whether the replication can be schema‑agnostic or requires the same physical storage layout.
+
+</details>
+
+<details>
+<summary>✅ Answer</summary>
+
+Logical replication copies data at the level of rows or tables, transmitting changes as SQL statements or logical logs. It allows replication between heterogeneous database versions and enables selective table or row replication. Physical replication, on the other hand, copies the entire database file system or data files, requiring identical storage engines and configurations. It is faster for large volumes of data and provides point‑in‑time consistency, but is less flexible. Logical replication is preferred for cross‑platform or version upgrades, or when only a subset of tables needs to be replicated, while physical replication is used for disaster recovery, load balancing, or when identical replicas are required.
+
+</details>
+
 
 ---
 
 ## 📊 Stats
 
-- Total questions logged: **220**
-- DSA: 55 · AI/ML: 54 · CSE Core: 56 · Behavioral: 55
+- Total questions logged: **221**
+- DSA: 55 · AI/ML: 54 · CSE Core: 57 · Behavioral: 55
 
 ## 🗂️ Recent Questions
 
+- **2026-12-22 [PM]** [CSE Core](questions/2026-12-22-pm-cse-core.md): What is the difference between logical and physical replication in relational databases, and in which scenarios would each be preferred?
 - **2026-12-22 [AM]** [DSA](questions/2026-12-22-am-dsa.md): You are given a directed graph with N vertices labeled 0..N-1, represented as an adjacency list `adj`. Compute the size (number of vertices) of the largest strongly connected component (SCC) in the graph. The graph may contain self-loops and multiple edges. Return 0 if the graph is empty.
 - **2026-12-21 [PM]** [AIML](questions/2026-12-21-pm-aiml.md): In Transformer models, how is positional information incorporated into the input embeddings to allow the network to capture token order, and what are two common strategies for positional encoding? Discuss the pros and cons of each approach.
 - **2026-12-21 [AM]** [Behavioral](questions/2026-12-21-am-behavioral.md): Can you describe a time when you had to lead your team through an unexpected outage in a production system, outlining how you coordinated the incident response, communicated with stakeholders, and implemented lessons learned to prevent recurrence?
@@ -53,7 +74,6 @@ The algorithm runs in O(V+E) time and uses O(V+E) space for the adjacency lists,
 - **2026-12-16 [AM]** [CSE Core](questions/2026-12-16-am-cse-core.md): In object-oriented design, what are the key differences between inheritance and composition, and when would you choose composition over inheritance to model a relationship? Provide a concrete example to illustrate your choice.
 - **2026-12-15 [PM]** [Behavioral](questions/2026-12-15-pm-behavioral.md): Tell me about a time when you had to adjust your work priorities after receiving unexpected high‑priority feedback from a client, and how you communicated the impact to your team and stakeholders.
 - **2026-12-15 [AM]** [AIML](questions/2026-12-15-am-aiml.md): Explain how you can use the confusion matrix of a binary classifier to compute the Matthews Correlation Coefficient (MCC). Why is MCC considered a balanced metric even when the classes are highly imbalanced, and how would you interpret its value?
-- **2026-12-14 [PM]** [CSE Core](questions/2026-12-14-pm-cse-core.md): Explain how Path MTU Discovery (PMTUD) works in IP networks, including the roles of ICMP messages and how hosts avoid fragmentation when sending packets larger than the path's MTU.
 
 Full history in [`data/questions.json`](data/questions.json). All past questions live in [`questions/`](questions/).
 

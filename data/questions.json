@@ -2188,6 +2188,16 @@
       "hint": "Think about how the model can distinguish between \"the cat sat\" and \"sat the cat\" if it only sees token embeddings.",
       "answer": "Transformers are permutation\u2011invariant, so token order must be injected into the input representations. One common strategy is *absolute* positional encoding, where a fixed vector (often sinusoidal or learned) is added to each token embedding based on its index. This allows the model to learn relative positions implicitly and works well with standard attention, but the model must learn to interpret the encoding and can struggle with very long sequences or unseen positions. A second strategy is *relative* positional encoding, where the attention mechanism directly incorporates the distance between query and key positions (e.g., via added bias terms or learned relative position embeddings). Relative encoding gives the model explicit knowledge of token distances, improving generalization to longer contexts and better handling of shifting patterns, but it requires modifying the attention computation and can increase implementation complexity.",
       "generated_at": "2026-12-21T22:10:31.515966+00:00"
+    },
+    {
+      "date": "2026-12-22",
+      "slot": "AM",
+      "category": "DSA",
+      "question": "You are given a directed graph with N vertices labeled 0..N-1, represented as an adjacency list `adj`. Compute the size (number of vertices) of the largest strongly connected component (SCC) in the graph. The graph may contain self-loops and multiple edges. Return 0 if the graph is empty.",
+      "difficulty": "Medium",
+      "hint": "Use Kosaraju\u2019s or Tarjan\u2019s algorithm to find all SCCs. Track the size of each component and keep the maximum.",
+      "answer": "A straightforward way is to implement Kosaraju\u2019s algorithm:\n1. Perform a DFS on the original graph, pushing vertices onto a stack in order of completion.\n2. Build the transpose of the graph (reverse all edges).\n3. Pop vertices from the stack; for each unvisited vertex perform DFS on the transposed graph to collect all vertices reachable from it. These vertices form one SCC.\n4. While traversing an SCC, count its vertices and update a variable holding the maximum size seen.\nThe algorithm runs in O(V+E) time and uses O(V+E) space for the adjacency lists, the stack, and visited arrays. This gives the desired size of the largest SCC.",
+      "generated_at": "2026-12-22T09:18:37.357449+00:00"
     }
   ]
 }

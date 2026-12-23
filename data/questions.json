@@ -2208,6 +2208,16 @@
       "hint": "Consider how data changes are propagated and whether the replication can be schema\u2011agnostic or requires the same physical storage layout.",
       "answer": "Logical replication copies data at the level of rows or tables, transmitting changes as SQL statements or logical logs. It allows replication between heterogeneous database versions and enables selective table or row replication. Physical replication, on the other hand, copies the entire database file system or data files, requiring identical storage engines and configurations. It is faster for large volumes of data and provides point\u2011in\u2011time consistency, but is less flexible. Logical replication is preferred for cross\u2011platform or version upgrades, or when only a subset of tables needs to be replicated, while physical replication is used for disaster recovery, load balancing, or when identical replicas are required.",
       "generated_at": "2026-12-22T20:28:54.313530+00:00"
+    },
+    {
+      "date": "2026-12-23",
+      "slot": "AM",
+      "category": "AIML",
+      "question": "How can mutual information be used for feature selection in a classification problem? Provide the formula for computing mutual information between a feature and the target, and give a short example of how it would guide the ranking of features.",
+      "difficulty": "Medium",
+      "hint": "Consider how knowing a feature value reduces the uncertainty about the class label, and recall the definition involving joint and marginal probabilities.",
+      "answer": "Mutual information measures the amount of information shared between a feature X and a target Y. It is defined as MI(X;Y)=\u2211_{x\u2208X}\u2211_{y\u2208Y}P(x,y)log\\frac{P(x,y)}{P(x)P(y)}. To compute it from data, estimate the joint distribution P(x,y) (e.g., by counting occurrences for discrete variables) and the marginals P(x),P(y), then plug into the formula. Features with higher MI values are more informative about the target and are ranked higher for selection. For continuous features, discretization or density estimation can be used to approximate the probabilities.",
+      "generated_at": "2026-12-23T08:57:06.637482+00:00"
     }
   ]
 }

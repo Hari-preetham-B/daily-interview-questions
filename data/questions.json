@@ -2218,6 +2218,16 @@
       "hint": "Consider how knowing a feature value reduces the uncertainty about the class label, and recall the definition involving joint and marginal probabilities.",
       "answer": "Mutual information measures the amount of information shared between a feature X and a target Y. It is defined as MI(X;Y)=\u2211_{x\u2208X}\u2211_{y\u2208Y}P(x,y)log\\frac{P(x,y)}{P(x)P(y)}. To compute it from data, estimate the joint distribution P(x,y) (e.g., by counting occurrences for discrete variables) and the marginals P(x),P(y), then plug into the formula. Features with higher MI values are more informative about the target and are ranked higher for selection. For continuous features, discretization or density estimation can be used to approximate the probabilities.",
       "generated_at": "2026-12-23T08:57:06.637482+00:00"
+    },
+    {
+      "date": "2026-12-23",
+      "slot": "PM",
+      "category": "Behavioral",
+      "question": "Describe a time when you noticed a teammate consistently missed deadlines and failed to attend scheduled meetings, and you had to address the situation to keep the project on track without damaging team morale.",
+      "difficulty": "Medium",
+      "hint": "Consider how you would gather evidence, communicate expectations, and offer support, while maintaining a collaborative tone.",
+      "answer": "First, I documented the missed deadlines and absences to have concrete examples. I then scheduled a private, non\u2011confrontational conversation to express concern and ask if there were underlying issues. I listened actively and offered assistance\u2014whether it was re\u2011allocating tasks, providing additional resources, or flexible deadlines. Together we set clear, measurable goals and a follow\u2011up plan. I checked in regularly, celebrated small wins, and if improvement didn\u2019t materialize, I escalated the issue to the manager while keeping the focus on project objectives rather than personal criticism.",
+      "generated_at": "2026-12-23T20:03:31.089791+00:00"
     }
   ]
 }

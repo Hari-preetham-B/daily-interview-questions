@@ -24,16 +24,37 @@ Mutual information measures the amount of information shared between a feature X
 
 </details>
 
+---
+
+### 🌙 Evening (2026-12-23) — Behavioral
+
+**Describe a time when you noticed a teammate consistently missed deadlines and failed to attend scheduled meetings, and you had to address the situation to keep the project on track without damaging team morale.**
+
+<details>
+<summary>💡 Hint</summary>
+
+Consider how you would gather evidence, communicate expectations, and offer support, while maintaining a collaborative tone.
+
+</details>
+
+<details>
+<summary>✅ Answer</summary>
+
+First, I documented the missed deadlines and absences to have concrete examples. I then scheduled a private, non‑confrontational conversation to express concern and ask if there were underlying issues. I listened actively and offered assistance—whether it was re‑allocating tasks, providing additional resources, or flexible deadlines. Together we set clear, measurable goals and a follow‑up plan. I checked in regularly, celebrated small wins, and if improvement didn’t materialize, I escalated the issue to the manager while keeping the focus on project objectives rather than personal criticism.
+
+</details>
+
 
 ---
 
 ## 📊 Stats
 
-- Total questions logged: **222**
-- DSA: 55 · AI/ML: 55 · CSE Core: 57 · Behavioral: 55
+- Total questions logged: **223**
+- DSA: 55 · AI/ML: 55 · CSE Core: 57 · Behavioral: 56
 
 ## 🗂️ Recent Questions
 
+- **2026-12-23 [PM]** [Behavioral](questions/2026-12-23-pm-behavioral.md): Describe a time when you noticed a teammate consistently missed deadlines and failed to attend scheduled meetings, and you had to address the situation to keep the project on track without damaging team morale.
 - **2026-12-23 [AM]** [AIML](questions/2026-12-23-am-aiml.md): How can mutual information be used for feature selection in a classification problem? Provide the formula for computing mutual information between a feature and the target, and give a short example of how it would guide the ranking of features.
 - **2026-12-22 [PM]** [CSE Core](questions/2026-12-22-pm-cse-core.md): What is the difference between logical and physical replication in relational databases, and in which scenarios would each be preferred?
 - **2026-12-22 [AM]** [DSA](questions/2026-12-22-am-dsa.md): You are given a directed graph with N vertices labeled 0..N-1, represented as an adjacency list `adj`. Compute the size (number of vertices) of the largest strongly connected component (SCC) in the graph. The graph may contain self-loops and multiple edges. Return 0 if the graph is empty.
@@ -48,7 +69,6 @@ Mutual information measures the amount of information shared between a feature X
 - **2026-12-17 [AM]** [Behavioral](questions/2026-12-17-am-behavioral.md): Describe a situation where you had to set a realistic goal for a project with ambiguous requirements, and how you communicated the uncertainty to stakeholders while maintaining momentum.
 - **2026-12-16 [PM]** [DSA](questions/2026-12-16-pm-dsa.md): In a binary tree where each node contains an integer value, find the maximum possible sum of any path. A path is defined as a sequence of nodes where each pair of consecutive nodes is connected by an edge, and the path may start and end at any nodes in the tree. The path must contain at least one node and cannot visit a node more than once. Return the maximum path sum.
 - **2026-12-16 [AM]** [CSE Core](questions/2026-12-16-am-cse-core.md): In object-oriented design, what are the key differences between inheritance and composition, and when would you choose composition over inheritance to model a relationship? Provide a concrete example to illustrate your choice.
-- **2026-12-15 [PM]** [Behavioral](questions/2026-12-15-pm-behavioral.md): Tell me about a time when you had to adjust your work priorities after receiving unexpected high‑priority feedback from a client, and how you communicated the impact to your team and stakeholders.
 
 Full history in [`data/questions.json`](data/questions.json). All past questions live in [`questions/`](questions/).
 

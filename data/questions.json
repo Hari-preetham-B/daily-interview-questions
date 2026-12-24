@@ -2228,6 +2228,16 @@
       "hint": "Consider how you would gather evidence, communicate expectations, and offer support, while maintaining a collaborative tone.",
       "answer": "First, I documented the missed deadlines and absences to have concrete examples. I then scheduled a private, non\u2011confrontational conversation to express concern and ask if there were underlying issues. I listened actively and offered assistance\u2014whether it was re\u2011allocating tasks, providing additional resources, or flexible deadlines. Together we set clear, measurable goals and a follow\u2011up plan. I checked in regularly, celebrated small wins, and if improvement didn\u2019t materialize, I escalated the issue to the manager while keeping the focus on project objectives rather than personal criticism.",
       "generated_at": "2026-12-23T20:03:31.089791+00:00"
+    },
+    {
+      "date": "2026-12-24",
+      "slot": "AM",
+      "category": "CSE Core",
+      "question": "Explain the CAP theorem in the context of distributed databases. Identify one real-world database system that prioritizes Consistency over Availability and another that prioritizes Availability over Consistency. Briefly discuss the trade-offs each design makes.",
+      "difficulty": "Medium",
+      "hint": "Consider how each system handles network partitions and the impact on user experience.",
+      "answer": "The CAP theorem states that a distributed system can satisfy at most two of the following three guarantees: Consistency (all nodes see the same data at the same time), Availability (every request receives a response), and Partition tolerance (the system continues to operate despite network partitions). Spanner (Google\u2019s globally distributed database) prioritizes Consistency and Partition tolerance; it sacrifices Availability during partitions by blocking writes or reads to maintain a single source of truth. In contrast, Cassandra and Dynamo prioritize Availability and Partition tolerance; they allow writes to proceed during partitions, accepting eventual consistency where replicas converge over time. The trade\u2011off for consistency\u2011first systems is higher latency or downtime during failures, whereas availability\u2011first systems may deliver stale data but remain responsive.\n",
+      "generated_at": "2026-12-24T09:05:38.764269+00:00"
     }
   ]
 }

@@ -2238,6 +2238,16 @@
       "hint": "Consider how each system handles network partitions and the impact on user experience.",
       "answer": "The CAP theorem states that a distributed system can satisfy at most two of the following three guarantees: Consistency (all nodes see the same data at the same time), Availability (every request receives a response), and Partition tolerance (the system continues to operate despite network partitions). Spanner (Google\u2019s globally distributed database) prioritizes Consistency and Partition tolerance; it sacrifices Availability during partitions by blocking writes or reads to maintain a single source of truth. In contrast, Cassandra and Dynamo prioritize Availability and Partition tolerance; they allow writes to proceed during partitions, accepting eventual consistency where replicas converge over time. The trade\u2011off for consistency\u2011first systems is higher latency or downtime during failures, whereas availability\u2011first systems may deliver stale data but remain responsive.\n",
       "generated_at": "2026-12-24T09:05:38.764269+00:00"
+    },
+    {
+      "date": "2026-12-24",
+      "slot": "PM",
+      "category": "DSA",
+      "question": "Given an integer array nums and an integer k, find the length of the longest contiguous subarray such that the difference between the maximum and minimum element in that subarray is at most k. Return 0 if no such subarray exists.",
+      "difficulty": "Medium",
+      "hint": "Use a sliding window and maintain the maximum and minimum of the current window efficiently.",
+      "answer": "Maintain two deques: one deque (maxDeque) keeps indices of elements in decreasing order (front is current max), and another deque (minDeque) keeps indices in increasing order (front is current min). Expand the right end of the window, updating the deques. While the difference between nums[maxDeque.front()] and nums[minDeque.front()] exceeds k, shrink the window from the left and remove indices that leave the window from the deques. Track the maximum window length seen. This runs in O(n) time and O(n) extra space, but the deques always hold at most n elements, leading to linear time overall.",
+      "generated_at": "2026-12-24T20:06:42.156015+00:00"
     }
   ]
 }

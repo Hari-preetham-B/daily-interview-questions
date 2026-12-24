@@ -25,16 +25,37 @@ The CAP theorem states that a distributed system can satisfy at most two of the 
 
 </details>
 
+---
+
+### 🌙 Evening (2026-12-24) — DSA
+
+**Given an integer array nums and an integer k, find the length of the longest contiguous subarray such that the difference between the maximum and minimum element in that subarray is at most k. Return 0 if no such subarray exists.**
+
+<details>
+<summary>💡 Hint</summary>
+
+Use a sliding window and maintain the maximum and minimum of the current window efficiently.
+
+</details>
+
+<details>
+<summary>✅ Answer</summary>
+
+Maintain two deques: one deque (maxDeque) keeps indices of elements in decreasing order (front is current max), and another deque (minDeque) keeps indices in increasing order (front is current min). Expand the right end of the window, updating the deques. While the difference between nums[maxDeque.front()] and nums[minDeque.front()] exceeds k, shrink the window from the left and remove indices that leave the window from the deques. Track the maximum window length seen. This runs in O(n) time and O(n) extra space, but the deques always hold at most n elements, leading to linear time overall.
+
+</details>
+
 
 ---
 
 ## 📊 Stats
 
-- Total questions logged: **224**
-- DSA: 55 · AI/ML: 55 · CSE Core: 58 · Behavioral: 56
+- Total questions logged: **225**
+- DSA: 56 · AI/ML: 55 · CSE Core: 58 · Behavioral: 56
 
 ## 🗂️ Recent Questions
 
+- **2026-12-24 [PM]** [DSA](questions/2026-12-24-pm-dsa.md): Given an integer array nums and an integer k, find the length of the longest contiguous subarray such that the difference between the maximum and minimum element in that subarray is at most k. Return 0 if no such subarray exists.
 - **2026-12-24 [AM]** [CSE Core](questions/2026-12-24-am-cse-core.md): Explain the CAP theorem in the context of distributed databases. Identify one real-world database system that prioritizes Consistency over Availability and another that prioritizes Availability over Consistency. Briefly discuss the trade-offs each design makes.
 - **2026-12-23 [PM]** [Behavioral](questions/2026-12-23-pm-behavioral.md): Describe a time when you noticed a teammate consistently missed deadlines and failed to attend scheduled meetings, and you had to address the situation to keep the project on track without damaging team morale.
 - **2026-12-23 [AM]** [AIML](questions/2026-12-23-am-aiml.md): How can mutual information be used for feature selection in a classification problem? Provide the formula for computing mutual information between a feature and the target, and give a short example of how it would guide the ranking of features.
@@ -49,7 +70,6 @@ The CAP theorem states that a distributed system can satisfy at most two of the 
 - **2026-12-18 [AM]** [DSA](questions/2026-12-18-am-dsa.md): Given a singly linked list where each node contains an integer value and a reference to the next node, determine whether the list contains a cycle. If a cycle exists, return the node at which the cycle begins; otherwise, return null.
 - **2026-12-17 [PM]** [AIML](questions/2026-12-17-pm-aiml.md): How would you compute the Expected Calibration Error (ECE) for a probabilistic classifier, and how can ECE be used to detect overconfidence in the model’s predictions?
 - **2026-12-17 [AM]** [Behavioral](questions/2026-12-17-am-behavioral.md): Describe a situation where you had to set a realistic goal for a project with ambiguous requirements, and how you communicated the uncertainty to stakeholders while maintaining momentum.
-- **2026-12-16 [PM]** [DSA](questions/2026-12-16-pm-dsa.md): In a binary tree where each node contains an integer value, find the maximum possible sum of any path. A path is defined as a sequence of nodes where each pair of consecutive nodes is connected by an edge, and the path may start and end at any nodes in the tree. The path must contain at least one node and cannot visit a node more than once. Return the maximum path sum.
 
 Full history in [`data/questions.json`](data/questions.json). All past questions live in [`questions/`](questions/).
 

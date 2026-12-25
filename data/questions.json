@@ -2258,6 +2258,16 @@
       "hint": "Consider how you balanced the mentorship activities with existing project deadlines and how you communicated the program\u2019s benefits to the senior staff.",
       "answer": "I noticed that several junior developers were consistently missing coding standards and producing bugs that required rework. I proposed a mentorship program where each junior was paired with a senior for weekly code reviews and a shared learning session on best practices. I presented the plan to the team, emphasizing that the senior\u2019s involvement would reduce the overall defect rate and free up time for new feature work. The program was piloted for three months, with metrics such as reduced bug count, faster code review turnaround, and improved junior confidence tracked through surveys and sprint retrospectives. The results showed a 30% drop in post\u2011release bugs, and senior engineers reported better knowledge transfer, leading to a permanent adoption of the program. ",
       "generated_at": "2026-12-25T09:17:23.206331+00:00"
+    },
+    {
+      "date": "2026-12-25",
+      "slot": "PM",
+      "category": "AIML",
+      "question": "You are building a binary classifier for loan approval. How would you assess whether the model treats different demographic groups (e.g., gender) fairly? Define demographic parity, equal opportunity, and disparate impact. Provide a Python snippet that calculates these metrics given true labels, predictions, and a protected attribute vector.",
+      "difficulty": "Medium",
+      "hint": "Think about positive prediction rates within each group and how they should compare.",
+      "answer": "Demographic parity measures the difference in positive prediction rates between groups. Equal opportunity looks at the true positive rates for each group. Disparate impact is the ratio of positive rates for the protected group to the majority group, typically requiring it be >0.8. In the following Python snippet, `y_true`, `y_pred`, and `protected` are NumPy arrays; the functions compute the three metrics and print them. The code uses scikit-learn's `confusion_matrix` for convenience.\n\nimport numpy as np\nfrom sklearn.metrics import confusion_matrix\n\ndef demographic_parity(y_pred, protected, protected_value=1):\n    pos_rate = np.mean(y_pred[protected==protected_value])\n    return pos_rate\n\ndef equal_opportunity(y_true, y_pred, protected, protected_value=1):\n    tp = np.sum((y_true==1) & (y_pred==1) & (protected==protected_value))\n    fn = np.sum((y_true==1) & (y_pred==0) & (protected==protected_value))\n    return tp/(tp+fn)\n\ndef disparate_impact(y_pred, protected, protected_value=1):\n    rate_p = np.mean(y_pred[protected==protected_value])\n    rate_np = np.mean(y_pred[protected!=protected_value])\n    return rate_p/rate_np\n\nprint(\"Demographic parity:\", demographic_parity(y_pred, protected))\nprint(\"Equal opportunity:\", equal_opportunity(y_true, y_pred, protected))\nprint(\"Disparate impact:\", disparate_impact(y_pred, protected))",
+      "generated_at": "2026-12-25T19:59:20.971119+00:00"
     }
   ]
 }

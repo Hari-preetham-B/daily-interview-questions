@@ -24,16 +24,58 @@ I noticed that several junior developers were consistently missing coding standa
 
 </details>
 
+---
+
+### 🌙 Evening (2026-12-25) — AIML
+
+**You are building a binary classifier for loan approval. How would you assess whether the model treats different demographic groups (e.g., gender) fairly? Define demographic parity, equal opportunity, and disparate impact. Provide a Python snippet that calculates these metrics given true labels, predictions, and a protected attribute vector.**
+
+<details>
+<summary>💡 Hint</summary>
+
+Think about positive prediction rates within each group and how they should compare.
+
+</details>
+
+<details>
+<summary>✅ Answer</summary>
+
+Demographic parity measures the difference in positive prediction rates between groups. Equal opportunity looks at the true positive rates for each group. Disparate impact is the ratio of positive rates for the protected group to the majority group, typically requiring it be >0.8. In the following Python snippet, `y_true`, `y_pred`, and `protected` are NumPy arrays; the functions compute the three metrics and print them. The code uses scikit-learn's `confusion_matrix` for convenience.
+
+import numpy as np
+from sklearn.metrics import confusion_matrix
+
+def demographic_parity(y_pred, protected, protected_value=1):
+    pos_rate = np.mean(y_pred[protected==protected_value])
+    return pos_rate
+
+def equal_opportunity(y_true, y_pred, protected, protected_value=1):
+    tp = np.sum((y_true==1) & (y_pred==1) & (protected==protected_value))
+    fn = np.sum((y_true==1) & (y_pred==0) & (protected==protected_value))
+    return tp/(tp+fn)
+
+def disparate_impact(y_pred, protected, protected_value=1):
+    rate_p = np.mean(y_pred[protected==protected_value])
+    rate_np = np.mean(y_pred[protected!=protected_value])
+    return rate_p/rate_np
+
+print("Demographic parity:", demographic_parity(y_pred, protected))
+print("Equal opportunity:", equal_opportunity(y_true, y_pred, protected))
+print("Disparate impact:", disparate_impact(y_pred, protected))
+
+</details>
+
 
 ---
 
 ## 📊 Stats
 
-- Total questions logged: **226**
-- DSA: 56 · AI/ML: 55 · CSE Core: 58 · Behavioral: 57
+- Total questions logged: **227**
+- DSA: 56 · AI/ML: 56 · CSE Core: 58 · Behavioral: 57
 
 ## 🗂️ Recent Questions
 
+- **2026-12-25 [PM]** [AIML](questions/2026-12-25-pm-aiml.md): You are building a binary classifier for loan approval. How would you assess whether the model treats different demographic groups (e.g., gender) fairly? Define demographic parity, equal opportunity, and disparate impact. Provide a Python snippet that calculates these metrics given true labels, predictions, and a protected attribute vector.
 - **2026-12-25 [AM]** [Behavioral](questions/2026-12-25-am-behavioral.md): Describe a situation where you identified that junior members in your team were struggling with code quality and decided to implement a mentorship program. How did you structure the program, ensure buy-in from senior engineers, and measure its effectiveness over time?
 - **2026-12-24 [PM]** [DSA](questions/2026-12-24-pm-dsa.md): Given an integer array nums and an integer k, find the length of the longest contiguous subarray such that the difference between the maximum and minimum element in that subarray is at most k. Return 0 if no such subarray exists.
 - **2026-12-24 [AM]** [CSE Core](questions/2026-12-24-am-cse-core.md): Explain the CAP theorem in the context of distributed databases. Identify one real-world database system that prioritizes Consistency over Availability and another that prioritizes Availability over Consistency. Briefly discuss the trade-offs each design makes.
@@ -48,7 +90,6 @@ I noticed that several junior developers were consistently missing coding standa
 - **2026-12-19 [PM]** [Behavioral](questions/2026-12-19-pm-behavioral.md): Describe a situation where you had to balance your personal learning objectives (e.g., mastering a new technology) with the immediate deliverables required by your project. How did you prioritize, and what was the result?
 - **2026-12-18 [PM]** [CSE Core](questions/2026-12-18-pm-cse-core.md): Explain how the Clock (Second‑Chance) page replacement algorithm works and why it generally performs better than a pure FIFO approach.
 - **2026-12-18 [AM]** [DSA](questions/2026-12-18-am-dsa.md): Given a singly linked list where each node contains an integer value and a reference to the next node, determine whether the list contains a cycle. If a cycle exists, return the node at which the cycle begins; otherwise, return null.
-- **2026-12-17 [PM]** [AIML](questions/2026-12-17-pm-aiml.md): How would you compute the Expected Calibration Error (ECE) for a probabilistic classifier, and how can ECE be used to detect overconfidence in the model’s predictions?
 
 Full history in [`data/questions.json`](data/questions.json). All past questions live in [`questions/`](questions/).
 

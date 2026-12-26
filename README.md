@@ -24,16 +24,37 @@ A standard solution uses a depth‑first search. For each node u, maintain an ar
 
 </details>
 
+---
+
+### 🌙 Evening (2026-12-26) — CSE Core
+
+**What is two-phase locking (2PL) in database transaction management, and how does it guarantee serializability? Explain the difference between strict 2PL and regular 2PL, and a scenario where strict 2PL prevents cascading aborts.**
+
+<details>
+<summary>💡 Hint</summary>
+
+Consider the phases a transaction goes through when acquiring and releasing locks, and how holding locks until commit affects other transactions.
+
+</details>
+
+<details>
+<summary>✅ Answer</summary>
+
+Two‑phase locking (2PL) requires a transaction to acquire all locks it needs during a growing phase, and it may not acquire any new locks after it starts releasing locks in a shrinking phase. By ensuring that all locks are held until the transaction commits or aborts, 2PL guarantees that the resulting schedule is conflict‑serializable. Strict 2PL is a stricter variant where all locks (both read and write) are held until the transaction commits, which eliminates cascading aborts because no transaction can read a value that was written by an uncommitted transaction. In contrast, regular 2PL may release read locks early, allowing other transactions to see intermediate values and potentially abort later if a conflict occurs. A classic example is two transactions T1 and T2 where T1 writes x and then commits; if T2 reads x before T1 commits under strict 2PL, T2 will be forced to wait, preventing a cascading abort if T1 later aborts.
+
+</details>
+
 
 ---
 
 ## 📊 Stats
 
-- Total questions logged: **228**
-- DSA: 57 · AI/ML: 56 · CSE Core: 58 · Behavioral: 57
+- Total questions logged: **229**
+- DSA: 57 · AI/ML: 56 · CSE Core: 59 · Behavioral: 57
 
 ## 🗂️ Recent Questions
 
+- **2026-12-26 [PM]** [CSE Core](questions/2026-12-26-pm-cse-core.md): What is two-phase locking (2PL) in database transaction management, and how does it guarantee serializability? Explain the difference between strict 2PL and regular 2PL, and a scenario where strict 2PL prevents cascading aborts.
 - **2026-12-26 [AM]** [DSA](questions/2026-12-26-am-dsa.md): You are given an undirected tree with N nodes (1-indexed). Each node i has an integer weight w[i]. A subtree is defined as a connected subgraph of the tree (not necessarily rooted). For a given integer K (1 ≤ K ≤ N), find the maximum possible sum of node weights over all subtrees that contain exactly K nodes. Return this maximum sum. If no such subtree exists, return -1.
 - **2026-12-25 [PM]** [AIML](questions/2026-12-25-pm-aiml.md): You are building a binary classifier for loan approval. How would you assess whether the model treats different demographic groups (e.g., gender) fairly? Define demographic parity, equal opportunity, and disparate impact. Provide a Python snippet that calculates these metrics given true labels, predictions, and a protected attribute vector.
 - **2026-12-25 [AM]** [Behavioral](questions/2026-12-25-am-behavioral.md): Describe a situation where you identified that junior members in your team were struggling with code quality and decided to implement a mentorship program. How did you structure the program, ensure buy-in from senior engineers, and measure its effectiveness over time?
@@ -48,7 +69,6 @@ A standard solution uses a depth‑first search. For each node u, maintain an ar
 - **2026-12-20 [PM]** [DSA](questions/2026-12-20-pm-dsa.md): Given a 2D grid of characters where each cell is either '1' (land) or '0' (water), count the number of distinct islands. An island is a group of adjacent '1's connected horizontally or vertically. The grid dimensions are m × n. Aim for O(m·n) time and O(1) additional space (you may modify the input grid).
 - **2026-12-20 [AM]** [CSE Core](questions/2026-12-20-am-cse-core.md): Describe the Write‑Ahead Logging (WAL) protocol used in relational database systems to ensure durability and atomicity. How does the log differ from the database, and what steps are involved during a transaction commit and recovery?
 - **2026-12-19 [PM]** [Behavioral](questions/2026-12-19-pm-behavioral.md): Describe a situation where you had to balance your personal learning objectives (e.g., mastering a new technology) with the immediate deliverables required by your project. How did you prioritize, and what was the result?
-- **2026-12-18 [PM]** [CSE Core](questions/2026-12-18-pm-cse-core.md): Explain how the Clock (Second‑Chance) page replacement algorithm works and why it generally performs better than a pure FIFO approach.
 
 Full history in [`data/questions.json`](data/questions.json). All past questions live in [`questions/`](questions/).
 

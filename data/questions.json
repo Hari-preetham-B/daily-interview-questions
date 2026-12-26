@@ -2278,6 +2278,16 @@
       "hint": "Think of a DP on tree where you consider each node as a potential root of the subtree and track the best sums for each possible size within its subtree.",
       "answer": "A standard solution uses a depth\u2011first search. For each node u, maintain an array dp_u[s] (0 \u2264 s \u2264 size_of_subtree_u) where dp_u[s] is the maximum sum of a connected subgraph rooted at u that uses exactly s nodes from the subtree of u. Initialize dp_u[1] = w[u] and dp_u[0] = 0. When merging a child v into u, perform a knapsack\u2011style convolution: for all current sizes s in dp_u and all sizes t in dp_v, update newdp[s+t] = max(newdp[s+t], dp_u[s] + dp_v[t]). After processing all children, dp_u contains optimal sums for subtrees rooted at u. The answer is the maximum dp_u[K] over all nodes u. If the maximum remains negative (i.e., no entry for size K), return -1. This runs in O(N*K) time and O(K) space per node, which is acceptable for typical constraints.",
       "generated_at": "2026-12-26T08:52:40.239962+00:00"
+    },
+    {
+      "date": "2026-12-26",
+      "slot": "PM",
+      "category": "CSE Core",
+      "question": "What is two-phase locking (2PL) in database transaction management, and how does it guarantee serializability? Explain the difference between strict 2PL and regular 2PL, and a scenario where strict 2PL prevents cascading aborts.",
+      "difficulty": "Medium",
+      "hint": "Consider the phases a transaction goes through when acquiring and releasing locks, and how holding locks until commit affects other transactions.",
+      "answer": "Two\u2011phase locking (2PL) requires a transaction to acquire all locks it needs during a growing phase, and it may not acquire any new locks after it starts releasing locks in a shrinking phase. By ensuring that all locks are held until the transaction commits or aborts, 2PL guarantees that the resulting schedule is conflict\u2011serializable. Strict 2PL is a stricter variant where all locks (both read and write) are held until the transaction commits, which eliminates cascading aborts because no transaction can read a value that was written by an uncommitted transaction. In contrast, regular 2PL may release read locks early, allowing other transactions to see intermediate values and potentially abort later if a conflict occurs. A classic example is two transactions T1 and T2 where T1 writes x and then commits; if T2 reads x before T1 commits under strict 2PL, T2 will be forced to wait, preventing a cascading abort if T1 later aborts.",
+      "generated_at": "2026-12-26T18:59:08.767153+00:00"
     }
   ]
 }

@@ -2268,6 +2268,16 @@
       "hint": "Think about positive prediction rates within each group and how they should compare.",
       "answer": "Demographic parity measures the difference in positive prediction rates between groups. Equal opportunity looks at the true positive rates for each group. Disparate impact is the ratio of positive rates for the protected group to the majority group, typically requiring it be >0.8. In the following Python snippet, `y_true`, `y_pred`, and `protected` are NumPy arrays; the functions compute the three metrics and print them. The code uses scikit-learn's `confusion_matrix` for convenience.\n\nimport numpy as np\nfrom sklearn.metrics import confusion_matrix\n\ndef demographic_parity(y_pred, protected, protected_value=1):\n    pos_rate = np.mean(y_pred[protected==protected_value])\n    return pos_rate\n\ndef equal_opportunity(y_true, y_pred, protected, protected_value=1):\n    tp = np.sum((y_true==1) & (y_pred==1) & (protected==protected_value))\n    fn = np.sum((y_true==1) & (y_pred==0) & (protected==protected_value))\n    return tp/(tp+fn)\n\ndef disparate_impact(y_pred, protected, protected_value=1):\n    rate_p = np.mean(y_pred[protected==protected_value])\n    rate_np = np.mean(y_pred[protected!=protected_value])\n    return rate_p/rate_np\n\nprint(\"Demographic parity:\", demographic_parity(y_pred, protected))\nprint(\"Equal opportunity:\", equal_opportunity(y_true, y_pred, protected))\nprint(\"Disparate impact:\", disparate_impact(y_pred, protected))",
       "generated_at": "2026-12-25T19:59:20.971119+00:00"
+    },
+    {
+      "date": "2026-12-26",
+      "slot": "AM",
+      "category": "DSA",
+      "question": "You are given an undirected tree with N nodes (1-indexed). Each node i has an integer weight w[i]. A subtree is defined as a connected subgraph of the tree (not necessarily rooted). For a given integer K (1 \u2264 K \u2264 N), find the maximum possible sum of node weights over all subtrees that contain exactly K nodes. Return this maximum sum. If no such subtree exists, return -1.",
+      "difficulty": "Medium",
+      "hint": "Think of a DP on tree where you consider each node as a potential root of the subtree and track the best sums for each possible size within its subtree.",
+      "answer": "A standard solution uses a depth\u2011first search. For each node u, maintain an array dp_u[s] (0 \u2264 s \u2264 size_of_subtree_u) where dp_u[s] is the maximum sum of a connected subgraph rooted at u that uses exactly s nodes from the subtree of u. Initialize dp_u[1] = w[u] and dp_u[0] = 0. When merging a child v into u, perform a knapsack\u2011style convolution: for all current sizes s in dp_u and all sizes t in dp_v, update newdp[s+t] = max(newdp[s+t], dp_u[s] + dp_v[t]). After processing all children, dp_u contains optimal sums for subtrees rooted at u. The answer is the maximum dp_u[K] over all nodes u. If the maximum remains negative (i.e., no entry for size K), return -1. This runs in O(N*K) time and O(K) space per node, which is acceptable for typical constraints.",
+      "generated_at": "2026-12-26T08:52:40.239962+00:00"
     }
   ]
 }

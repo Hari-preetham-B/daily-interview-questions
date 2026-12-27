@@ -2288,6 +2288,16 @@
       "hint": "Consider the phases a transaction goes through when acquiring and releasing locks, and how holding locks until commit affects other transactions.",
       "answer": "Two\u2011phase locking (2PL) requires a transaction to acquire all locks it needs during a growing phase, and it may not acquire any new locks after it starts releasing locks in a shrinking phase. By ensuring that all locks are held until the transaction commits or aborts, 2PL guarantees that the resulting schedule is conflict\u2011serializable. Strict 2PL is a stricter variant where all locks (both read and write) are held until the transaction commits, which eliminates cascading aborts because no transaction can read a value that was written by an uncommitted transaction. In contrast, regular 2PL may release read locks early, allowing other transactions to see intermediate values and potentially abort later if a conflict occurs. A classic example is two transactions T1 and T2 where T1 writes x and then commits; if T2 reads x before T1 commits under strict 2PL, T2 will be forced to wait, preventing a cascading abort if T1 later aborts.",
       "generated_at": "2026-12-26T18:59:08.767153+00:00"
+    },
+    {
+      "date": "2026-12-27",
+      "slot": "AM",
+      "category": "AIML",
+      "question": "Explain the key differences between L1 and L2 regularization in linear models. How do they affect the sparsity of the learned coefficients, and in what scenario would you prefer one over the other?",
+      "difficulty": "Medium",
+      "hint": "Think about how each penalty behaves with respect to large coefficients and whether it encourages zeroing out features.",
+      "answer": "L1 regularization adds the sum of absolute coefficient values (\u2016w\u2016\u2081) to the loss, while L2 adds the sum of squared values (\u2016w\u2016\u2082\u00b2). The L1 penalty has a sharp kink at zero, which drives some coefficients exactly to zero and thus performs feature selection, producing sparse models. L2 penalizes large weights smoothly, shrinking all coefficients but rarely driving them to exact zero, resulting in dense models that retain all features. Use L1 when you suspect many features are irrelevant and want a parsimonious model, such as in high\u2011dimensional text classification. Use L2 when all features are believed to contribute and you want to prevent over\u2011shrinkage; it also provides better numerical stability and is preferred in ridge regression. ",
+      "generated_at": "2026-12-27T09:07:40.865706+00:00"
     }
   ]
 }

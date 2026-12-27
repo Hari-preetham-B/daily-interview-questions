@@ -24,16 +24,37 @@ L1 regularization adds the sum of absolute coefficient values (‖w‖₁) to th
 
 </details>
 
+---
+
+### 🌙 Evening (2026-12-27) — Behavioral
+
+**Can you describe a scenario where a major feature you were developing faced significant technical obstacles, causing a delay, and explain how you communicated the new timeline to stakeholders and kept the project on track?**
+
+<details>
+<summary>💡 Hint</summary>
+
+Focus on transparency, data-backed estimates, and proactive mitigation steps.
+
+</details>
+
+<details>
+<summary>✅ Answer</summary>
+
+I was leading the development of a real‑time analytics dashboard when I discovered that the data ingestion pipeline was unable to handle the volume required by the new feature. I immediately documented the performance bottlenecks, quantified the impact on the release date, and prepared a revised timeline that included a phased rollout. I scheduled a meeting with product owners and engineering leads, presented the technical findings, and proposed a risk mitigation plan that involved scaling the ingestion layer and deferring some non‑critical visualizations. Stakeholders appreciated the honesty and the clear plan, and the project stayed on track because we re‑prioritized tasks, added a temporary performance monitor, and communicated progress weekly through a shared dashboard. The feature was released on the new schedule with minimal impact on the overall roadmap.
+
+</details>
+
 
 ---
 
 ## 📊 Stats
 
-- Total questions logged: **230**
-- DSA: 57 · AI/ML: 57 · CSE Core: 59 · Behavioral: 57
+- Total questions logged: **231**
+- DSA: 57 · AI/ML: 57 · CSE Core: 59 · Behavioral: 58
 
 ## 🗂️ Recent Questions
 
+- **2026-12-27 [PM]** [Behavioral](questions/2026-12-27-pm-behavioral.md): Can you describe a scenario where a major feature you were developing faced significant technical obstacles, causing a delay, and explain how you communicated the new timeline to stakeholders and kept the project on track?
 - **2026-12-27 [AM]** [AIML](questions/2026-12-27-am-aiml.md): Explain the key differences between L1 and L2 regularization in linear models. How do they affect the sparsity of the learned coefficients, and in what scenario would you prefer one over the other?
 - **2026-12-26 [PM]** [CSE Core](questions/2026-12-26-pm-cse-core.md): What is two-phase locking (2PL) in database transaction management, and how does it guarantee serializability? Explain the difference between strict 2PL and regular 2PL, and a scenario where strict 2PL prevents cascading aborts.
 - **2026-12-26 [AM]** [DSA](questions/2026-12-26-am-dsa.md): You are given an undirected tree with N nodes (1-indexed). Each node i has an integer weight w[i]. A subtree is defined as a connected subgraph of the tree (not necessarily rooted). For a given integer K (1 ≤ K ≤ N), find the maximum possible sum of node weights over all subtrees that contain exactly K nodes. Return this maximum sum. If no such subtree exists, return -1.
@@ -48,7 +69,6 @@ L1 regularization adds the sum of absolute coefficient values (‖w‖₁) to th
 - **2026-12-21 [PM]** [AIML](questions/2026-12-21-pm-aiml.md): In Transformer models, how is positional information incorporated into the input embeddings to allow the network to capture token order, and what are two common strategies for positional encoding? Discuss the pros and cons of each approach.
 - **2026-12-21 [AM]** [Behavioral](questions/2026-12-21-am-behavioral.md): Can you describe a time when you had to lead your team through an unexpected outage in a production system, outlining how you coordinated the incident response, communicated with stakeholders, and implemented lessons learned to prevent recurrence?
 - **2026-12-20 [PM]** [DSA](questions/2026-12-20-pm-dsa.md): Given a 2D grid of characters where each cell is either '1' (land) or '0' (water), count the number of distinct islands. An island is a group of adjacent '1's connected horizontally or vertically. The grid dimensions are m × n. Aim for O(m·n) time and O(1) additional space (you may modify the input grid).
-- **2026-12-20 [AM]** [CSE Core](questions/2026-12-20-am-cse-core.md): Describe the Write‑Ahead Logging (WAL) protocol used in relational database systems to ensure durability and atomicity. How does the log differ from the database, and what steps are involved during a transaction commit and recovery?
 
 Full history in [`data/questions.json`](data/questions.json). All past questions live in [`questions/`](questions/).
 

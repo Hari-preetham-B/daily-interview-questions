@@ -2308,6 +2308,16 @@
       "hint": "Focus on transparency, data-backed estimates, and proactive mitigation steps.",
       "answer": "I was leading the development of a real\u2011time analytics dashboard when I discovered that the data ingestion pipeline was unable to handle the volume required by the new feature. I immediately documented the performance bottlenecks, quantified the impact on the release date, and prepared a revised timeline that included a phased rollout. I scheduled a meeting with product owners and engineering leads, presented the technical findings, and proposed a risk mitigation plan that involved scaling the ingestion layer and deferring some non\u2011critical visualizations. Stakeholders appreciated the honesty and the clear plan, and the project stayed on track because we re\u2011prioritized tasks, added a temporary performance monitor, and communicated progress weekly through a shared dashboard. The feature was released on the new schedule with minimal impact on the overall roadmap.",
       "generated_at": "2026-12-27T18:59:58.372778+00:00"
+    },
+    {
+      "date": "2026-12-28",
+      "slot": "AM",
+      "category": "CSE Core",
+      "question": "What is copy\u2011on\u2011write (COW) in virtual memory, how does the kernel implement it during fork(), and what are its performance benefits and potential pitfalls?",
+      "difficulty": "Medium",
+      "hint": "Consider how the kernel can delay copying pages until a write occurs.",
+      "answer": "During fork(), the kernel creates a new process with a copy of the parent\u2019s page tables but marks all shared pages as read\u2011only. Both the parent and child therefore share the same physical pages. When either process attempts to write to a shared page, a page\u2011fault occurs; the kernel then allocates a private copy of that page, updates the faulting process\u2019s page table to point to the new page, and restores write permission. This lazy copying avoids duplicating the entire address space, saving memory and reducing fork time. However, if many pages are modified, the copy\u2011on\u2011write overhead can approach that of a full copy, and the read\u2011only marking can trigger costly page faults.",
+      "generated_at": "2026-12-28T10:04:12.680684+00:00"
     }
   ]
 }

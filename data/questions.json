@@ -2318,6 +2318,16 @@
       "hint": "Consider how the kernel can delay copying pages until a write occurs.",
       "answer": "During fork(), the kernel creates a new process with a copy of the parent\u2019s page tables but marks all shared pages as read\u2011only. Both the parent and child therefore share the same physical pages. When either process attempts to write to a shared page, a page\u2011fault occurs; the kernel then allocates a private copy of that page, updates the faulting process\u2019s page table to point to the new page, and restores write permission. This lazy copying avoids duplicating the entire address space, saving memory and reducing fork time. However, if many pages are modified, the copy\u2011on\u2011write overhead can approach that of a full copy, and the read\u2011only marking can trigger costly page faults.",
       "generated_at": "2026-12-28T10:04:12.680684+00:00"
+    },
+    {
+      "date": "2026-12-28",
+      "slot": "PM",
+      "category": "DSA",
+      "question": "Given an integer array nums, you may delete at most one element from the array. After performing at most one deletion, find the maximum possible sum of any contiguous subarray. If all numbers are negative, you may choose to delete none and take the maximum single element as the answer.",
+      "difficulty": "Medium",
+      "hint": "Run Kadane's algorithm twice\u2014once forward to compute max subarray sum ending at each index, and once backward for sums starting at each index. Then, for each index i, consider removing nums[i] by adding the best sum to the left of i and the best sum to the right of i.",
+      "answer": "python\n# Compute max subarray sum ending at each index (forward)\nmax_end = [0]*len(nums)\ncurr = 0\nfor i,n in enumerate(nums):\n    curr = max(n, curr+n)\n    max_end[i] = curr\n# Compute max subarray sum starting at each index (backward)\nmax_start = [0]*len(nums)\ncurr = 0\nfor i in range(len(nums)-1,-1,-1):\n    n = nums[i]\n    curr = max(n, curr+n)\n    max_start[i] = curr\n# Find best sum with at most one deletion\nbest = max(max_end)  # no deletion\nfor i in range(len(nums)):\n    left = max_end[i-1] if i>0 else 0\n    right = max_start[i+1] if i+1<len(nums) else 0\n    best = max(best, left+right)\nprint(best)\n",
+      "generated_at": "2026-12-28T23:53:42.395134+00:00"
     }
   ]
 }

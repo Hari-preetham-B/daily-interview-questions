@@ -24,16 +24,58 @@ During fork(), the kernel creates a new process with a copy of the parent’s pa
 
 </details>
 
+---
+
+### 🌙 Evening (2026-12-28) — DSA
+
+**Given an integer array nums, you may delete at most one element from the array. After performing at most one deletion, find the maximum possible sum of any contiguous subarray. If all numbers are negative, you may choose to delete none and take the maximum single element as the answer.**
+
+<details>
+<summary>💡 Hint</summary>
+
+Run Kadane's algorithm twice—once forward to compute max subarray sum ending at each index, and once backward for sums starting at each index. Then, for each index i, consider removing nums[i] by adding the best sum to the left of i and the best sum to the right of i.
+
+</details>
+
+<details>
+<summary>✅ Answer</summary>
+
+python
+# Compute max subarray sum ending at each index (forward)
+max_end = [0]*len(nums)
+curr = 0
+for i,n in enumerate(nums):
+    curr = max(n, curr+n)
+    max_end[i] = curr
+# Compute max subarray sum starting at each index (backward)
+max_start = [0]*len(nums)
+curr = 0
+for i in range(len(nums)-1,-1,-1):
+    n = nums[i]
+    curr = max(n, curr+n)
+    max_start[i] = curr
+# Find best sum with at most one deletion
+best = max(max_end)  # no deletion
+for i in range(len(nums)):
+    left = max_end[i-1] if i>0 else 0
+    right = max_start[i+1] if i+1<len(nums) else 0
+    best = max(best, left+right)
+print(best)
+
+
+</details>
+
 
 ---
 
 ## 📊 Stats
 
-- Total questions logged: **232**
-- DSA: 57 · AI/ML: 57 · CSE Core: 60 · Behavioral: 58
+- Total questions logged: **233**
+- DSA: 58 · AI/ML: 57 · CSE Core: 60 · Behavioral: 58
 
 ## 🗂️ Recent Questions
 
+- **2026-12-28 [PM]** [DSA](questions/2026-12-28-pm-dsa.md): Given an integer array nums, you may delete at most one element from the array. After performing at most one deletion, find the maximum possible sum of any contiguous subarray. If all numbers are negative, you may choose to delete none and take the maximum single element as the answer.
 - **2026-12-28 [AM]** [CSE Core](questions/2026-12-28-am-cse-core.md): What is copy‑on‑write (COW) in virtual memory, how does the kernel implement it during fork(), and what are its performance benefits and potential pitfalls?
 - **2026-12-27 [PM]** [Behavioral](questions/2026-12-27-pm-behavioral.md): Can you describe a scenario where a major feature you were developing faced significant technical obstacles, causing a delay, and explain how you communicated the new timeline to stakeholders and kept the project on track?
 - **2026-12-27 [AM]** [AIML](questions/2026-12-27-am-aiml.md): Explain the key differences between L1 and L2 regularization in linear models. How do they affect the sparsity of the learned coefficients, and in what scenario would you prefer one over the other?
@@ -48,7 +90,6 @@ During fork(), the kernel creates a new process with a copy of the parent’s pa
 - **2026-12-22 [PM]** [CSE Core](questions/2026-12-22-pm-cse-core.md): What is the difference between logical and physical replication in relational databases, and in which scenarios would each be preferred?
 - **2026-12-22 [AM]** [DSA](questions/2026-12-22-am-dsa.md): You are given a directed graph with N vertices labeled 0..N-1, represented as an adjacency list `adj`. Compute the size (number of vertices) of the largest strongly connected component (SCC) in the graph. The graph may contain self-loops and multiple edges. Return 0 if the graph is empty.
 - **2026-12-21 [PM]** [AIML](questions/2026-12-21-pm-aiml.md): In Transformer models, how is positional information incorporated into the input embeddings to allow the network to capture token order, and what are two common strategies for positional encoding? Discuss the pros and cons of each approach.
-- **2026-12-21 [AM]** [Behavioral](questions/2026-12-21-am-behavioral.md): Can you describe a time when you had to lead your team through an unexpected outage in a production system, outlining how you coordinated the incident response, communicated with stakeholders, and implemented lessons learned to prevent recurrence?
 
 Full history in [`data/questions.json`](data/questions.json). All past questions live in [`questions/`](questions/).
 

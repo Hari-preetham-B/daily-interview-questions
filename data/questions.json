@@ -2338,6 +2338,16 @@
       "hint": "Consider how you balanced listening, facts gathering, and facilitating discussion to find a solution acceptable to both sides.",
       "answer": "I noticed that two senior developers were at odds over whether to use a monolithic or micro\u2011service architecture for a new module. I first met with each individually to understand their technical concerns and the business implications they were prioritizing. I then organized a joint session where I presented a side\u2011by\u2011side comparison of the pros and cons, including performance metrics and maintenance estimates. By encouraging open dialogue, I helped them identify shared goals, such as scalability and quick delivery. We agreed on a hybrid approach that leveraged micro\u2011services for the most critical components while keeping the rest monolithic. I documented the decision and updated the roadmap so everyone was aligned, and we stayed on schedule for the release.",
       "generated_at": "2026-12-29T09:48:59.093722+00:00"
+    },
+    {
+      "date": "2026-12-29",
+      "slot": "PM",
+      "category": "AIML",
+      "question": "Explain the role of weight initialization in training deep neural networks. How do Xavier (Glorot) and He initialization strategies differ, and why are they tailored to specific activation functions like tanh/sigmoid versus ReLU?",
+      "difficulty": "Medium",
+      "hint": "Think about preserving the variance of activations and gradients across layers when weights are sampled. Consider how different activation functions scale the variance of their outputs.",
+      "answer": "Weight initialization is crucial for avoiding exploding or vanishing gradients. Xavier/Glorot initialization samples weights from a distribution with variance 2/(n_in+n_out), which keeps the variance of activations roughly constant for symmetric activations such as tanh or sigmoid. He initialization, on the other hand, uses a variance of 2/n_in (e.g., a normal distribution with std\u202f=\u202f\u221a(2/n_in) or a uniform distribution with range\u202f\u00b1\u221a(6/n_in)), which compensates for the fact that ReLU outputs are zero half the time, thus preserving variance for ReLU-based networks. By matching the variance to the activation\u2019s behavior, these initializers enable stable and efficient training of deep models.",
+      "generated_at": "2026-12-29T21:25:36.132026+00:00"
     }
   ]
 }

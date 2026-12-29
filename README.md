@@ -24,16 +24,37 @@ I noticed that two senior developers were at odds over whether to use a monolith
 
 </details>
 
+---
+
+### 🌙 Evening (2026-12-29) — AIML
+
+**Explain the role of weight initialization in training deep neural networks. How do Xavier (Glorot) and He initialization strategies differ, and why are they tailored to specific activation functions like tanh/sigmoid versus ReLU?**
+
+<details>
+<summary>💡 Hint</summary>
+
+Think about preserving the variance of activations and gradients across layers when weights are sampled. Consider how different activation functions scale the variance of their outputs.
+
+</details>
+
+<details>
+<summary>✅ Answer</summary>
+
+Weight initialization is crucial for avoiding exploding or vanishing gradients. Xavier/Glorot initialization samples weights from a distribution with variance 2/(n_in+n_out), which keeps the variance of activations roughly constant for symmetric activations such as tanh or sigmoid. He initialization, on the other hand, uses a variance of 2/n_in (e.g., a normal distribution with std = √(2/n_in) or a uniform distribution with range ±√(6/n_in)), which compensates for the fact that ReLU outputs are zero half the time, thus preserving variance for ReLU-based networks. By matching the variance to the activation’s behavior, these initializers enable stable and efficient training of deep models.
+
+</details>
+
 
 ---
 
 ## 📊 Stats
 
-- Total questions logged: **234**
-- DSA: 58 · AI/ML: 57 · CSE Core: 60 · Behavioral: 59
+- Total questions logged: **235**
+- DSA: 58 · AI/ML: 58 · CSE Core: 60 · Behavioral: 59
 
 ## 🗂️ Recent Questions
 
+- **2026-12-29 [PM]** [AIML](questions/2026-12-29-pm-aiml.md): Explain the role of weight initialization in training deep neural networks. How do Xavier (Glorot) and He initialization strategies differ, and why are they tailored to specific activation functions like tanh/sigmoid versus ReLU?
 - **2026-12-29 [AM]** [Behavioral](questions/2026-12-29-am-behavioral.md): Describe a time when you had to mediate a disagreement between two senior developers over the architectural choice for a new module, and how you helped the team reach a consensus without delaying the release.
 - **2026-12-28 [PM]** [DSA](questions/2026-12-28-pm-dsa.md): Given an integer array nums, you may delete at most one element from the array. After performing at most one deletion, find the maximum possible sum of any contiguous subarray. If all numbers are negative, you may choose to delete none and take the maximum single element as the answer.
 - **2026-12-28 [AM]** [CSE Core](questions/2026-12-28-am-cse-core.md): What is copy‑on‑write (COW) in virtual memory, how does the kernel implement it during fork(), and what are its performance benefits and potential pitfalls?
@@ -48,7 +69,6 @@ I noticed that two senior developers were at odds over whether to use a monolith
 - **2026-12-23 [PM]** [Behavioral](questions/2026-12-23-pm-behavioral.md): Describe a time when you noticed a teammate consistently missed deadlines and failed to attend scheduled meetings, and you had to address the situation to keep the project on track without damaging team morale.
 - **2026-12-23 [AM]** [AIML](questions/2026-12-23-am-aiml.md): How can mutual information be used for feature selection in a classification problem? Provide the formula for computing mutual information between a feature and the target, and give a short example of how it would guide the ranking of features.
 - **2026-12-22 [PM]** [CSE Core](questions/2026-12-22-pm-cse-core.md): What is the difference between logical and physical replication in relational databases, and in which scenarios would each be preferred?
-- **2026-12-22 [AM]** [DSA](questions/2026-12-22-am-dsa.md): You are given a directed graph with N vertices labeled 0..N-1, represented as an adjacency list `adj`. Compute the size (number of vertices) of the largest strongly connected component (SCC) in the graph. The graph may contain self-loops and multiple edges. Return 0 if the graph is empty.
 
 Full history in [`data/questions.json`](data/questions.json). All past questions live in [`questions/`](questions/).
 

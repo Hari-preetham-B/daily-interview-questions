@@ -2358,6 +2358,16 @@
       "hint": "Group the numbers by their remainder modulo k; pairs that sum to a multiple of k come from complementary remainders.",
       "answer": "Compute the remainder of each element modulo k and keep a frequency array cnt of size k. For each remainder r, its complement that makes a sum divisible by k is (k - r) % k. For r less than complement, add cnt[r] * cnt[complement] to the result. For r equal to complement (this happens when r == 0 or k is even and r == k/2), add cnt[r] * (cnt[r] - 1) / 2. The total number of pairs is the sum of these contributions. The algorithm runs in O(n + k) time and uses O(k) extra space.",
       "generated_at": "2026-12-30T09:40:18.219917+00:00"
+    },
+    {
+      "date": "2026-12-30",
+      "slot": "PM",
+      "category": "CSE Core",
+      "question": "In database systems, Bloom filters are often used to accelerate query processing. Explain how a Bloom filter works, how it is constructed, and how it is employed during query execution. What are the trade\u2011offs in terms of false positives and storage overhead?",
+      "difficulty": "Medium",
+      "hint": "Think about using multiple hash functions to set bits in a fixed\u2011size array, and how this structure can quickly indicate non\u2011membership.",
+      "answer": "A Bloom filter consists of a bit array of length m and k independent hash functions. To add an element, each hash function maps the element to a bit position and sets that bit to 1. To test membership, the k hash functions are applied; if all corresponding bits are 1, the element is *probably* in the set, otherwise it is definitely not. Bloom filters are used in query execution to pre\u2011filter tuples or blocks before expensive disk I/O; for example, a Bloom filter on a column can eliminate blocks that cannot contain a desired value. The main trade\u2011off is that Bloom filters can return false positives\u2014reporting an element as present when it is not\u2014which leads to unnecessary work, but they never produce false negatives. The storage cost is small (m bits per filter) compared to the data size, and the probability of false positives can be tuned by choosing m and k relative to the expected number of elements.",
+      "generated_at": "2026-12-30T20:50:21.171448+00:00"
     }
   ]
 }

@@ -24,16 +24,37 @@ Compute the remainder of each element modulo k and keep a frequency array cnt of
 
 </details>
 
+---
+
+### 🌙 Evening (2026-12-30) — CSE Core
+
+**In database systems, Bloom filters are often used to accelerate query processing. Explain how a Bloom filter works, how it is constructed, and how it is employed during query execution. What are the trade‑offs in terms of false positives and storage overhead?**
+
+<details>
+<summary>💡 Hint</summary>
+
+Think about using multiple hash functions to set bits in a fixed‑size array, and how this structure can quickly indicate non‑membership.
+
+</details>
+
+<details>
+<summary>✅ Answer</summary>
+
+A Bloom filter consists of a bit array of length m and k independent hash functions. To add an element, each hash function maps the element to a bit position and sets that bit to 1. To test membership, the k hash functions are applied; if all corresponding bits are 1, the element is *probably* in the set, otherwise it is definitely not. Bloom filters are used in query execution to pre‑filter tuples or blocks before expensive disk I/O; for example, a Bloom filter on a column can eliminate blocks that cannot contain a desired value. The main trade‑off is that Bloom filters can return false positives—reporting an element as present when it is not—which leads to unnecessary work, but they never produce false negatives. The storage cost is small (m bits per filter) compared to the data size, and the probability of false positives can be tuned by choosing m and k relative to the expected number of elements.
+
+</details>
+
 
 ---
 
 ## 📊 Stats
 
-- Total questions logged: **236**
-- DSA: 59 · AI/ML: 58 · CSE Core: 60 · Behavioral: 59
+- Total questions logged: **237**
+- DSA: 59 · AI/ML: 58 · CSE Core: 61 · Behavioral: 59
 
 ## 🗂️ Recent Questions
 
+- **2026-12-30 [PM]** [CSE Core](questions/2026-12-30-pm-cse-core.md): In database systems, Bloom filters are often used to accelerate query processing. Explain how a Bloom filter works, how it is constructed, and how it is employed during query execution. What are the trade‑offs in terms of false positives and storage overhead?
 - **2026-12-30 [AM]** [DSA](questions/2026-12-30-am-dsa.md): Given an integer array nums and an integer k, count the number of pairs of indices (i, j) with i < j such that (nums[i] + nums[j]) is divisible by k.
 - **2026-12-29 [PM]** [AIML](questions/2026-12-29-pm-aiml.md): Explain the role of weight initialization in training deep neural networks. How do Xavier (Glorot) and He initialization strategies differ, and why are they tailored to specific activation functions like tanh/sigmoid versus ReLU?
 - **2026-12-29 [AM]** [Behavioral](questions/2026-12-29-am-behavioral.md): Describe a time when you had to mediate a disagreement between two senior developers over the architectural choice for a new module, and how you helped the team reach a consensus without delaying the release.
@@ -48,7 +69,6 @@ Compute the remainder of each element modulo k and keep a frequency array cnt of
 - **2026-12-24 [PM]** [DSA](questions/2026-12-24-pm-dsa.md): Given an integer array nums and an integer k, find the length of the longest contiguous subarray such that the difference between the maximum and minimum element in that subarray is at most k. Return 0 if no such subarray exists.
 - **2026-12-24 [AM]** [CSE Core](questions/2026-12-24-am-cse-core.md): Explain the CAP theorem in the context of distributed databases. Identify one real-world database system that prioritizes Consistency over Availability and another that prioritizes Availability over Consistency. Briefly discuss the trade-offs each design makes.
 - **2026-12-23 [PM]** [Behavioral](questions/2026-12-23-pm-behavioral.md): Describe a time when you noticed a teammate consistently missed deadlines and failed to attend scheduled meetings, and you had to address the situation to keep the project on track without damaging team morale.
-- **2026-12-23 [AM]** [AIML](questions/2026-12-23-am-aiml.md): How can mutual information be used for feature selection in a classification problem? Provide the formula for computing mutual information between a feature and the target, and give a short example of how it would guide the ranking of features.
 
 Full history in [`data/questions.json`](data/questions.json). All past questions live in [`questions/`](questions/).
 

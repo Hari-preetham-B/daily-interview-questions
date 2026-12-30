@@ -2348,6 +2348,16 @@
       "hint": "Think about preserving the variance of activations and gradients across layers when weights are sampled. Consider how different activation functions scale the variance of their outputs.",
       "answer": "Weight initialization is crucial for avoiding exploding or vanishing gradients. Xavier/Glorot initialization samples weights from a distribution with variance 2/(n_in+n_out), which keeps the variance of activations roughly constant for symmetric activations such as tanh or sigmoid. He initialization, on the other hand, uses a variance of 2/n_in (e.g., a normal distribution with std\u202f=\u202f\u221a(2/n_in) or a uniform distribution with range\u202f\u00b1\u221a(6/n_in)), which compensates for the fact that ReLU outputs are zero half the time, thus preserving variance for ReLU-based networks. By matching the variance to the activation\u2019s behavior, these initializers enable stable and efficient training of deep models.",
       "generated_at": "2026-12-29T21:25:36.132026+00:00"
+    },
+    {
+      "date": "2026-12-30",
+      "slot": "AM",
+      "category": "DSA",
+      "question": "Given an integer array nums and an integer k, count the number of pairs of indices (i, j) with i < j such that (nums[i] + nums[j]) is divisible by k.",
+      "difficulty": "Medium",
+      "hint": "Group the numbers by their remainder modulo k; pairs that sum to a multiple of k come from complementary remainders.",
+      "answer": "Compute the remainder of each element modulo k and keep a frequency array cnt of size k. For each remainder r, its complement that makes a sum divisible by k is (k - r) % k. For r less than complement, add cnt[r] * cnt[complement] to the result. For r equal to complement (this happens when r == 0 or k is even and r == k/2), add cnt[r] * (cnt[r] - 1) / 2. The total number of pairs is the sum of these contributions. The algorithm runs in O(n + k) time and uses O(k) extra space.",
+      "generated_at": "2026-12-30T09:40:18.219917+00:00"
     }
   ]
 }

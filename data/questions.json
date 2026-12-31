@@ -2368,6 +2368,16 @@
       "hint": "Think about using multiple hash functions to set bits in a fixed\u2011size array, and how this structure can quickly indicate non\u2011membership.",
       "answer": "A Bloom filter consists of a bit array of length m and k independent hash functions. To add an element, each hash function maps the element to a bit position and sets that bit to 1. To test membership, the k hash functions are applied; if all corresponding bits are 1, the element is *probably* in the set, otherwise it is definitely not. Bloom filters are used in query execution to pre\u2011filter tuples or blocks before expensive disk I/O; for example, a Bloom filter on a column can eliminate blocks that cannot contain a desired value. The main trade\u2011off is that Bloom filters can return false positives\u2014reporting an element as present when it is not\u2014which leads to unnecessary work, but they never produce false negatives. The storage cost is small (m bits per filter) compared to the data size, and the probability of false positives can be tuned by choosing m and k relative to the expected number of elements.",
       "generated_at": "2026-12-30T20:50:21.171448+00:00"
+    },
+    {
+      "date": "2026-12-31",
+      "slot": "AM",
+      "category": "AIML",
+      "question": "What are adversarial examples in deep learning, and how can they be generated and defended against? Provide a concrete example of an attack algorithm and a common defense strategy.",
+      "difficulty": "Medium",
+      "hint": "Think about how small input perturbations can change a model\u2019s prediction and recall the fast gradient sign method.",
+      "answer": "Adversarial examples are inputs that have been subtly modified\u2014often by adding a small, carefully chosen perturbation\u2014to fool a neural network into making incorrect predictions while remaining visually (or perceptually) similar to the original input. One common generation method is the Fast Gradient Sign Method (FGSM), where the perturbation is computed as \n\ndelta = epsilon * sign(\u2207_x L(f(x), y)),\n\nwith epsilon controlling the perturbation magnitude. A typical defense is adversarial training, which augments the training set with adversarial examples and retrains the model to be robust to such perturbations. Other defenses include defensive distillation, input preprocessing (e.g., JPEG compression), and randomized smoothing, but adversarial training remains the most effective and widely used approach for improving robustness against FGSM and more powerful iterative attacks like Projected Gradient Descent (PGD).",
+      "generated_at": "2026-12-31T09:41:29.749216+00:00"
     }
   ]
 }

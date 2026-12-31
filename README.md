@@ -28,16 +28,37 @@ with epsilon controlling the perturbation magnitude. A typical defense is advers
 
 </details>
 
+---
+
+### 🌙 Evening (2026-12-31) — Behavioral
+
+**Tell me about a time when you had to convince a non‑technical stakeholder to adopt a new process or technology that you believed would benefit the project, and how you handled their concerns.**
+
+<details>
+<summary>💡 Hint</summary>
+
+Think about how you translate technical benefits into business value and address resistance.
+
+</details>
+
+<details>
+<summary>✅ Answer</summary>
+
+In my senior project I introduced GitHub Actions to automate CI/CD, but the product owner was concerned about learning curve and costs. I first gathered data on the time savings from past sprint reviews, then scheduled a short demo showing the automated test runs and how failures were caught early. I addressed concerns by proposing a phased rollout, starting with a single feature branch. After the pilot, the owner saw a 30% reduction in integration bugs and approved full adoption.
+
+</details>
+
 
 ---
 
 ## 📊 Stats
 
-- Total questions logged: **238**
-- DSA: 59 · AI/ML: 59 · CSE Core: 61 · Behavioral: 59
+- Total questions logged: **239**
+- DSA: 59 · AI/ML: 59 · CSE Core: 61 · Behavioral: 60
 
 ## 🗂️ Recent Questions
 
+- **2026-12-31 [PM]** [Behavioral](questions/2026-12-31-pm-behavioral.md): Tell me about a time when you had to convince a non‑technical stakeholder to adopt a new process or technology that you believed would benefit the project, and how you handled their concerns.
 - **2026-12-31 [AM]** [AIML](questions/2026-12-31-am-aiml.md): What are adversarial examples in deep learning, and how can they be generated and defended against? Provide a concrete example of an attack algorithm and a common defense strategy.
 - **2026-12-30 [PM]** [CSE Core](questions/2026-12-30-pm-cse-core.md): In database systems, Bloom filters are often used to accelerate query processing. Explain how a Bloom filter works, how it is constructed, and how it is employed during query execution. What are the trade‑offs in terms of false positives and storage overhead?
 - **2026-12-30 [AM]** [DSA](questions/2026-12-30-am-dsa.md): Given an integer array nums and an integer k, count the number of pairs of indices (i, j) with i < j such that (nums[i] + nums[j]) is divisible by k.
@@ -52,7 +73,6 @@ with epsilon controlling the perturbation magnitude. A typical defense is advers
 - **2026-12-25 [PM]** [AIML](questions/2026-12-25-pm-aiml.md): You are building a binary classifier for loan approval. How would you assess whether the model treats different demographic groups (e.g., gender) fairly? Define demographic parity, equal opportunity, and disparate impact. Provide a Python snippet that calculates these metrics given true labels, predictions, and a protected attribute vector.
 - **2026-12-25 [AM]** [Behavioral](questions/2026-12-25-am-behavioral.md): Describe a situation where you identified that junior members in your team were struggling with code quality and decided to implement a mentorship program. How did you structure the program, ensure buy-in from senior engineers, and measure its effectiveness over time?
 - **2026-12-24 [PM]** [DSA](questions/2026-12-24-pm-dsa.md): Given an integer array nums and an integer k, find the length of the longest contiguous subarray such that the difference between the maximum and minimum element in that subarray is at most k. Return 0 if no such subarray exists.
-- **2026-12-24 [AM]** [CSE Core](questions/2026-12-24-am-cse-core.md): Explain the CAP theorem in the context of distributed databases. Identify one real-world database system that prioritizes Consistency over Availability and another that prioritizes Availability over Consistency. Briefly discuss the trade-offs each design makes.
 
 Full history in [`data/questions.json`](data/questions.json). All past questions live in [`questions/`](questions/).
 

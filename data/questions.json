@@ -2378,6 +2378,16 @@
       "hint": "Think about how small input perturbations can change a model\u2019s prediction and recall the fast gradient sign method.",
       "answer": "Adversarial examples are inputs that have been subtly modified\u2014often by adding a small, carefully chosen perturbation\u2014to fool a neural network into making incorrect predictions while remaining visually (or perceptually) similar to the original input. One common generation method is the Fast Gradient Sign Method (FGSM), where the perturbation is computed as \n\ndelta = epsilon * sign(\u2207_x L(f(x), y)),\n\nwith epsilon controlling the perturbation magnitude. A typical defense is adversarial training, which augments the training set with adversarial examples and retrains the model to be robust to such perturbations. Other defenses include defensive distillation, input preprocessing (e.g., JPEG compression), and randomized smoothing, but adversarial training remains the most effective and widely used approach for improving robustness against FGSM and more powerful iterative attacks like Projected Gradient Descent (PGD).",
       "generated_at": "2026-12-31T09:41:29.749216+00:00"
+    },
+    {
+      "date": "2026-12-31",
+      "slot": "PM",
+      "category": "Behavioral",
+      "question": "Tell me about a time when you had to convince a non\u2011technical stakeholder to adopt a new process or technology that you believed would benefit the project, and how you handled their concerns.",
+      "difficulty": "Medium",
+      "hint": "Think about how you translate technical benefits into business value and address resistance.",
+      "answer": "In my senior project I introduced GitHub Actions to automate CI/CD, but the product owner was concerned about learning curve and costs. I first gathered data on the time savings from past sprint reviews, then scheduled a short demo showing the automated test runs and how failures were caught early. I addressed concerns by proposing a phased rollout, starting with a single feature branch. After the pilot, the owner saw a 30% reduction in integration bugs and approved full adoption.",
+      "generated_at": "2026-12-31T20:59:00.601174+00:00"
     }
   ]
 }

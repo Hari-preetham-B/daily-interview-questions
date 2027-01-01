@@ -2388,6 +2388,16 @@
       "hint": "Think about how you translate technical benefits into business value and address resistance.",
       "answer": "In my senior project I introduced GitHub Actions to automate CI/CD, but the product owner was concerned about learning curve and costs. I first gathered data on the time savings from past sprint reviews, then scheduled a short demo showing the automated test runs and how failures were caught early. I addressed concerns by proposing a phased rollout, starting with a single feature branch. After the pilot, the owner saw a 30% reduction in integration bugs and approved full adoption.",
       "generated_at": "2026-12-31T20:59:00.601174+00:00"
+    },
+    {
+      "date": "2027-01-01",
+      "slot": "AM",
+      "category": "AIML",
+      "question": "Explain how early stopping works as a regularization technique when training deep neural networks. Include how validation loss is monitored, how the stopping point affects bias\u2011variance trade\u2011off, and what common pitfalls to watch out for.",
+      "difficulty": "Medium",
+      "hint": "Think about using a held\u2011out validation set to decide when to stop updates, and how stopping too early or too late can change model capacity and overfitting.",
+      "answer": "Early stopping tracks a performance metric (typically validation loss or accuracy) after each epoch and halts training when the metric stops improving for a predefined patience period. By stopping before the model fully converges on the training data, it prevents the network from fitting noise, acting as an implicit regularizer that reduces variance while slightly increasing bias. The chosen patience and minimum improvement thresholds control the bias\u2011variance balance: aggressive stopping yields higher bias, whereas lenient stopping risks overfitting. Common pitfalls include using the test set for early\u2011stopping decisions (leaking information), selecting a validation set that is not representative of the test distribution, and failing to restore the model parameters from the epoch with the best validation score.",
+      "generated_at": "2027-01-01T09:58:56.740088+00:00"
     }
   ]
 }

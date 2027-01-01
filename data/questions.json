@@ -2398,6 +2398,16 @@
       "hint": "Think about using a held\u2011out validation set to decide when to stop updates, and how stopping too early or too late can change model capacity and overfitting.",
       "answer": "Early stopping tracks a performance metric (typically validation loss or accuracy) after each epoch and halts training when the metric stops improving for a predefined patience period. By stopping before the model fully converges on the training data, it prevents the network from fitting noise, acting as an implicit regularizer that reduces variance while slightly increasing bias. The chosen patience and minimum improvement thresholds control the bias\u2011variance balance: aggressive stopping yields higher bias, whereas lenient stopping risks overfitting. Common pitfalls include using the test set for early\u2011stopping decisions (leaking information), selecting a validation set that is not representative of the test distribution, and failing to restore the model parameters from the epoch with the best validation score.",
       "generated_at": "2027-01-01T09:58:56.740088+00:00"
+    },
+    {
+      "date": "2027-01-01",
+      "slot": "PM",
+      "category": "Behavioral",
+      "question": "Describe a situation where you had to shift a teammate's responsibilities to another project mid-way, and how you managed the transition while maintaining team morale and project timelines.",
+      "difficulty": "Medium",
+      "hint": "Consider the communication steps you took and how you supported both the departing and receiving team members.",
+      "answer": "During my internship, a senior engineer had to leave a project abruptly to join another team. I first documented the key deliverables and created a detailed handover guide. I organized a knowledge\u2011transfer session with the remaining team members, assigning clear ownership of the tasks the engineer was responsible for. I also met individually with the departing engineer to ensure a smooth transition of responsibilities and with the receiving team to set realistic expectations. By maintaining open communication, providing support, and celebrating the team\u2019s adaptability, we kept the project on schedule and preserved high morale.",
+      "generated_at": "2027-01-01T21:24:51.719216+00:00"
     }
   ]
 }

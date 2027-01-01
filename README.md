@@ -24,16 +24,37 @@ Early stopping tracks a performance metric (typically validation loss or accurac
 
 </details>
 
+---
+
+### 🌙 Evening (2027-01-01) — Behavioral
+
+**Describe a situation where you had to shift a teammate's responsibilities to another project mid-way, and how you managed the transition while maintaining team morale and project timelines.**
+
+<details>
+<summary>💡 Hint</summary>
+
+Consider the communication steps you took and how you supported both the departing and receiving team members.
+
+</details>
+
+<details>
+<summary>✅ Answer</summary>
+
+During my internship, a senior engineer had to leave a project abruptly to join another team. I first documented the key deliverables and created a detailed handover guide. I organized a knowledge‑transfer session with the remaining team members, assigning clear ownership of the tasks the engineer was responsible for. I also met individually with the departing engineer to ensure a smooth transition of responsibilities and with the receiving team to set realistic expectations. By maintaining open communication, providing support, and celebrating the team’s adaptability, we kept the project on schedule and preserved high morale.
+
+</details>
+
 
 ---
 
 ## 📊 Stats
 
-- Total questions logged: **240**
-- DSA: 59 · AI/ML: 60 · CSE Core: 61 · Behavioral: 60
+- Total questions logged: **241**
+- DSA: 59 · AI/ML: 60 · CSE Core: 61 · Behavioral: 61
 
 ## 🗂️ Recent Questions
 
+- **2027-01-01 [PM]** [Behavioral](questions/2027-01-01-pm-behavioral.md): Describe a situation where you had to shift a teammate's responsibilities to another project mid-way, and how you managed the transition while maintaining team morale and project timelines.
 - **2027-01-01 [AM]** [AIML](questions/2027-01-01-am-aiml.md): Explain how early stopping works as a regularization technique when training deep neural networks. Include how validation loss is monitored, how the stopping point affects bias‑variance trade‑off, and what common pitfalls to watch out for.
 - **2026-12-31 [PM]** [Behavioral](questions/2026-12-31-pm-behavioral.md): Tell me about a time when you had to convince a non‑technical stakeholder to adopt a new process or technology that you believed would benefit the project, and how you handled their concerns.
 - **2026-12-31 [AM]** [AIML](questions/2026-12-31-am-aiml.md): What are adversarial examples in deep learning, and how can they be generated and defended against? Provide a concrete example of an attack algorithm and a common defense strategy.
@@ -48,7 +69,6 @@ Early stopping tracks a performance metric (typically validation loss or accurac
 - **2026-12-26 [PM]** [CSE Core](questions/2026-12-26-pm-cse-core.md): What is two-phase locking (2PL) in database transaction management, and how does it guarantee serializability? Explain the difference between strict 2PL and regular 2PL, and a scenario where strict 2PL prevents cascading aborts.
 - **2026-12-26 [AM]** [DSA](questions/2026-12-26-am-dsa.md): You are given an undirected tree with N nodes (1-indexed). Each node i has an integer weight w[i]. A subtree is defined as a connected subgraph of the tree (not necessarily rooted). For a given integer K (1 ≤ K ≤ N), find the maximum possible sum of node weights over all subtrees that contain exactly K nodes. Return this maximum sum. If no such subtree exists, return -1.
 - **2026-12-25 [PM]** [AIML](questions/2026-12-25-pm-aiml.md): You are building a binary classifier for loan approval. How would you assess whether the model treats different demographic groups (e.g., gender) fairly? Define demographic parity, equal opportunity, and disparate impact. Provide a Python snippet that calculates these metrics given true labels, predictions, and a protected attribute vector.
-- **2026-12-25 [AM]** [Behavioral](questions/2026-12-25-am-behavioral.md): Describe a situation where you identified that junior members in your team were struggling with code quality and decided to implement a mentorship program. How did you structure the program, ensure buy-in from senior engineers, and measure its effectiveness over time?
 
 Full history in [`data/questions.json`](data/questions.json). All past questions live in [`questions/`](questions/).
 
